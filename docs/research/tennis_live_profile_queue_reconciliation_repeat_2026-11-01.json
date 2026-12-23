@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-11-01T20:50:02.513388+00:00",
+  "mode": "dry_run",
+  "scope": "single live tennis participants last seen within the configured freshness window",
+  "live_age_seconds": 90,
+  "changes": [
+    {
+      "participant_id": "1f454edc-c772-4682-a54b-7f4cb5f25440",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "2e772962-5c8a-49db-be69-b57d532804d9",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    }
+  ],
+  "fresh_live_events": 11,
+  "fresh_live_participants": 22,
+  "summary": {
+    "candidates": 2,
+    "applied": 0,
+    "status_changes": {
+      "not_found": 2
+    }
+  }
+}

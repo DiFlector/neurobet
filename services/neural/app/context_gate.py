@@ -46,6 +46,7 @@ def context_scores(
     odds_a: Optional[float],
     odds_b: Optional[float],
     allow_llm_request: bool = True,
+    include_abstract: bool = True,
 ) -> tuple[Optional[Dict[str, float]], bool]:
     """
     (None, False) while search is still running or the LLM call is deferred.
@@ -56,11 +57,12 @@ def context_scores(
         return None, False
     stored = _stored_scores(session, event.id)
     if stored is not None:
-        return _overlay_abstract(session, event, stored), False
+        return (_overlay_abstract(session, event, stored) if include_abstract else stored), False
     if not allow_llm_request:
         return None, False
     fresh = _ask_llm(session, event, odds_a, odds_b, with_sources=state == "ready")
-    return _overlay_abstract(session, event, fresh or dict(NEUTRAL_CONTEXT)), True
+    scores = fresh or dict(NEUTRAL_CONTEXT)
+    return (_overlay_abstract(session, event, scores) if include_abstract else scores), True
 
 
 def context_side_from_event(event) -> Optional[float]:

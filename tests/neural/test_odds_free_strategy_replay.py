@@ -32,7 +32,7 @@ def _fixtures(count=3):
             "model_name": "tennis_score_baseline", "model_version": "tennis_v1.0.0",
             "observed_at": at.isoformat(), "calculated_at": (at + timedelta(seconds=1)).isoformat(),
             "forecast_available": True, "probabilities": {"match_a": 0.65, "current_set_a": 0.65},
-            "state": {"sets_a": 1, "sets_b": 0}, "data_quality": 0.8,
+            "state": {"sets_a": 1, "sets_b": 0, "games_a": index, "games_b": 0}, "data_quality": 0.8,
         })
         quote_at = at + timedelta(seconds=0.5)
         for market, line in (("match_winner", None), ("set_winner", 2)):
@@ -111,6 +111,35 @@ def test_duplicate_timestamp_does_not_satisfy_multiple_confirmations():
     result = replay_odds_free_forecasts(forecasts, odds, policy=_policy(confirmations=2))
     assert result["signals"] == []
     assert result["counts"].get("DUPLICATE_OR_OUT_OF_ORDER_FORECAST") == 2
+
+
+def test_same_state_at_a_later_poll_time_does_not_confirm_twice():
+    start, forecasts, odds = _fixtures(count=2)
+    forecasts[1] = {
+        **forecasts[0],
+        "forecast_id": "new-poll-same-state",
+        "observed_at": (start + timedelta(seconds=30)).isoformat(),
+        "calculated_at": (start + timedelta(seconds=31)).isoformat(),
+    }
+    result = replay_odds_free_forecasts(forecasts, odds, policy=_policy(confirmations=2))
+    assert result["signals"] == []
+    assert result["counts"].get("REPEATED_IDENTICAL_FORECAST_STATE") == 2
+
+
+def test_distinct_state_after_repeated_poll_completes_confirmation():
+    start, forecasts, odds = _fixtures(count=3)
+    forecasts[1] = {
+        **forecasts[0],
+        "forecast_id": "new-poll-same-state",
+        "observed_at": (start + timedelta(seconds=30)).isoformat(),
+        "calculated_at": (start + timedelta(seconds=31)).isoformat(),
+    }
+    result = replay_odds_free_forecasts(forecasts, odds, policy=_policy(confirmations=2))
+    assert [(row["market"], row["outcome"]) for row in result["signals"]] == [
+        ("match_winner", "player_a"), ("set_winner:2", "player_a")
+    ]
+    assert all(row["confirmations"] == 2 for row in result["signals"])
+    assert result["counts"].get("REPEATED_IDENTICAL_FORECAST_STATE") == 2
 
 
 def test_live_event_filter_ignores_schedule_and_includes_prematch_through_six_hours():

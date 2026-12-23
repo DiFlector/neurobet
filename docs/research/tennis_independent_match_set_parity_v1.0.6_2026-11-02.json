@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-02T12:58:27.042703+00:00",
+  "dataset": "/app/models/checkpoints/tennis_independent_match_set_examples_2026-11-02.jsonl",
+  "dataset_sha256": "a76352dd91bf6eceacaef3144feca56e98744e1fdb34fa1dd516ccbe87742cd4",
+  "checkpoint": "/app/models/checkpoints/tennis_independent_match_set_2026-11-02-v1.0.6/winner.joblib",
+  "checkpoint_sha256": "b0e84b4447f61b342dabaf83031975f3f76969534dea273d1b53aa52c6e2488b",
+  "feature_contract": "tennis_independent_match_set_v1",
+  "feature_count": 59,
+  "rows_read": 62185,
+  "rows_materialized_and_pit_checked": 62185,
+  "unique_matches": 4796,
+  "replay_matches": 100,
+  "unique_snapshots_replayed": 1189,
+  "terminal_match_snapshots_skipped": 0,
+  "max_probability_abs_delta": {
+    "match_a": 0.0,
+    "current_set_a": 0.0
+  },
+  "assertions": [
+    "shared 59-field materializer reproduces every stored PIT vector",
+    "checkpoint predict and live inference reproduce both calibrated probabilities at every as-of snapshot",
+    "full histories are passed to inference and snapshots after as_of are excluded"
+  ],
+  "scope_limit": "Development-corpus parity only; future SHADOW holdout and active-vs-candidate quality remain sealed."
+}

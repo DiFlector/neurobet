@@ -44,6 +44,8 @@ TML_HISTORICAL_START_YEAR = {"atp": 1967, "wta": 1990, "challenger": 1978}
 TML_HISTORICAL_TOURS = ("atp", "wta", "challenger")
 TENNIS_EXPLORER_PROFILE_DAILY_BUDGET_DEFAULT = 20
 API_TENNIS_OFFLINE_BATCHES_PER_TICK_DEFAULT = 5
+LIVE_TENNIS_PROFILE_BATCH_LIMIT = 6
+LIVE_TENNIS_PROFILE_DAILY_CALL_BUDGET = 28
 
 
 def _live_catalog_format(row: Any) -> int | None:
@@ -1886,12 +1888,12 @@ class ExternalTennisSourcesWorker:
         self._save_source_snapshot("live_tennis_api", state_key, checkpoint)
         return False
 
-    async def _fetch_live_tennis_profiles(self, *, limit: int = 2) -> dict[str, int]:
+    async def _fetch_live_tennis_profiles(self, *, limit: int = LIVE_TENNIS_PROFILE_BATCH_LIMIT) -> dict[str, int]:
         """Fetch only due current-match player profiles within the shared FREE quota."""
         key = _secret("LIVE_TENNIS_API_KEY")
         if not key:
             return {"attempted": 0, "saved": 0, "skipped": 0}
-        limit = max(0, min(int(limit), 2))
+        limit = max(0, min(int(limit), LIVE_TENNIS_PROFILE_BATCH_LIMIT))
         if not limit:
             return {"attempted": 0, "saved": 0, "skipped": 0}
         with self.archive.engine.connect() as conn:
@@ -1969,7 +1971,7 @@ class ExternalTennisSourcesWorker:
                 "match_data_authority": "fonbet",
             }
             if not self._reserve_daily_call("live_tennis_api", 80, minute_budget=24,
-                                            category="profile", category_budget=28):
+                                            category="profile", category_budget=LIVE_TENNIS_PROFILE_DAILY_CALL_BUDGET):
                 break
             attempted += 1
             headers = {"Authorization": f"Bearer {key}", "Accept": "application/json"}
@@ -2004,7 +2006,7 @@ class ExternalTennisSourcesWorker:
                 player_id = str(selected["id"])
                 state["player_id"] = player_id
                 if self._reserve_daily_call("live_tennis_api", 80, minute_budget=24,
-                                           category="profile", category_budget=28):
+                                           category="profile", category_budget=LIVE_TENNIS_PROFILE_DAILY_CALL_BUDGET):
                     profile_url = f"{LIVE_TENNIS_BASE}/players/{player_id}"
                     state["profile_url"] = profile_url
                     detail = await self._archive_external_get(
@@ -2330,7 +2332,9 @@ class ExternalTennisSourcesWorker:
                 if time.monotonic() - last_live_profiles >= 3600:
                     profile_result = {"attempted": 0}
                     try:
-                        profile_result = await self._fetch_live_tennis_profiles(limit=2)
+                        profile_result = await self._fetch_live_tennis_profiles(
+                            limit=LIVE_TENNIS_PROFILE_BATCH_LIMIT
+                        )
                     except Exception:
                         logger.exception("Live tennis profile refresh failed; retaining offline catalog replay")
                     try:
@@ -2343,7 +2347,8 @@ class ExternalTennisSourcesWorker:
                     if not profile_result.get("attempted"):
                         quota = self._read_source_snapshot("live_tennis_api", "quota")
                         retry_delay = _live_tennis_quota_retry_delay_seconds(
-                            quota, datetime.now(UTC), category="profile", category_budget=28,
+                            quota, datetime.now(UTC), category="profile",
+                            category_budget=LIVE_TENNIS_PROFILE_DAILY_CALL_BUDGET,
                         )
                         if retry_delay is not None:
                             last_live_profiles = time.monotonic() - 3600 + min(3600, retry_delay)

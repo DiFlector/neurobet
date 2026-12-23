@@ -101,6 +101,28 @@ def _price_pair(
     }, None
 
 
+def _confirmation_fingerprint(row: Mapping[str, Any]) -> str:
+    """Identify a distinct model input state without poll timestamps or source IDs.
+
+    A new polling timestamp alone does not make the same state an independent
+    confirmation. Include the complete active feature vector, canonical game
+    state and probabilities so a meaningful input transition can confirm.
+    """
+    detail = row.get("data_quality_detail")
+    if not isinstance(detail, Mapping):
+        detail = {}
+    payload = {
+        "feature_version": row.get("feature_version"),
+        "feature_vector": detail.get("feature_vector"),
+        "state": row.get("state") if isinstance(row.get("state"), Mapping) else {},
+        "probabilities": row.get("probabilities") if isinstance(row.get("probabilities"), Mapping) else {},
+        "forecast_available": row.get("forecast_available") is not False,
+    }
+    return hashlib.sha256(json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), default=str,
+    ).encode()).hexdigest()
+
+
 def replay_odds_free_forecasts(
     forecasts: Iterable[Mapping[str, Any]],
     odds_snapshots: Iterable[Mapping[str, Any]],
@@ -230,8 +252,16 @@ def replay_odds_free_forecasts(
             if prior and as_of <= prior["last_at"]:
                 counts["DUPLICATE_OR_OUT_OF_ORDER_FORECAST"] += 1
                 continue
+            confirmation_fingerprint = _confirmation_fingerprint(row)
+            if prior and confirmation_fingerprint == prior["last_fingerprint"]:
+                # Polling the same input again refreshes the chronology guard,
+                # but it cannot advance the independent confirmation count.
+                prior["last_at"] = as_of
+                counts["REPEATED_IDENTICAL_FORECAST_STATE"] += 1
+                continue
             count = int(prior["count"]) + 1 if prior and prior["side"] == candidate["side"] else 1
-            watches[key] = {"side": candidate["side"], "count": count, "last_at": as_of}
+            watches[key] = {"side": candidate["side"], "count": count, "last_at": as_of,
+                            "last_fingerprint": confirmation_fingerprint}
             counts["CONFIRMATION_SLICES"] += 1
             if count < limits["confirmations"]:
                 continue

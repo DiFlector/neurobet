@@ -1,0 +1,2147 @@
+{
+  "coverage": {
+    "match_format_known": {
+      "count": 0,
+      "denominator": 5,
+      "share": 0.0
+    },
+    "player_metrics_missing_a": {
+      "count": 4,
+      "denominator": 5,
+      "share": 0.8
+    },
+    "player_metrics_missing_b": {
+      "count": 3,
+      "denominator": 5,
+      "share": 0.6
+    },
+    "positive_history_matches_a": {
+      "count": 1,
+      "denominator": 5,
+      "share": 0.2
+    },
+    "positive_history_matches_b": {
+      "count": 2,
+      "denominator": 5,
+      "share": 0.4
+    },
+    "serve_observed_a": {
+      "count": 0,
+      "denominator": 5,
+      "share": 0.0
+    },
+    "serve_observed_b": {
+      "count": 1,
+      "denominator": 5,
+      "share": 0.2
+    },
+    "server_known": {
+      "count": 5,
+      "denominator": 5,
+      "share": 1.0
+    }
+  },
+  "events": [
+    {
+      "available": true,
+      "decision_cutoff": "2026-11-02T05:38:59.851216+00:00",
+      "event_id": "e90c2dc4-7bb4-4c65-9db0-b6b82b61e542",
+      "latest_state_at": "2026-11-02T05:38:59.851216+00:00",
+      "match_count_a": 0,
+      "match_count_b": 0,
+      "match_format_known": false,
+      "participant_a_id": "cdcdebae-155d-481a-a87f-1d620237c2af",
+      "participant_b_id": "53ebb8cb-2b00-419f-8253-55ff42cd1df5",
+      "player_metrics_missing_a": true,
+      "player_metrics_missing_b": true,
+      "serve_sample_weight_a": 0.0,
+      "serve_sample_weight_b": 0.0,
+      "server_known": true,
+      "source_event_id": "69536482",
+      "source_observations": [
+        {
+          "attribute": "best_of",
+          "kind": "missing_event_attribute",
+          "reason": "no_confirmed_point_in_time_match_format"
+        },
+        {
+          "kind": "missing_player_metrics",
+          "participant_id": "cdcdebae-155d-481a-a87f-1d620237c2af",
+          "reason": "no_confirmed_point_in_time_player_metric",
+          "side": "a"
+        },
+        {
+          "kind": "missing_player_metrics",
+          "participant_id": "53ebb8cb-2b00-419f-8253-55ff42cd1df5",
+          "reason": "no_confirmed_point_in_time_player_metric",
+          "side": "b"
+        },
+        {
+          "available_at": "2026-11-02T05:38:59.851216+00:00",
+          "contract_version": "tennis_odds_free_v3_candidate",
+          "feature_names": [
+            "elo_overall_a",
+            "elo_overall_b",
+            "elo_overall_diff",
+            "elo_overall_missing_a",
+            "elo_overall_missing_b",
+            "elo_surface_a",
+            "elo_surface_b",
+            "elo_surface_diff",
+            "elo_surface_missing_a",
+            "elo_surface_missing_b",
+            "history_missing_a",
+            "history_missing_b",
+            "history_matches_a",
+            "history_matches_b",
+            "form_90d_missing_a",
+            "form_90d_missing_b",
+            "form_90d_wins_a",
+            "form_90d_wins_b",
+            "form_90d_matches_a",
+            "form_90d_matches_b",
+            "surface_form_wins_a",
+            "surface_form_wins_b",
+            "surface_form_matches_a",
+            "surface_form_matches_b",
+            "surface_form_missing_a",
+            "surface_form_missing_b",
+            "serve_adjusted_rate_a",
+            "serve_adjusted_rate_b",
+            "serve_sample_points_a",
+            "serve_sample_points_b",
+            "serve_missing_a",
+            "serve_missing_b",
+            "return_adjusted_rate_a",
+            "return_adjusted_rate_b",
+            "return_sample_points_a",
+            "return_sample_points_b",
+            "return_missing_a",
+            "return_missing_b",
+            "rank_a",
+            "rank_b",
+            "rank_missing_a",
+            "rank_missing_b",
+            "surface_known",
+            "surface_hard",
+            "surface_clay",
+            "surface_grass",
+            "surface_carpet"
+          ],
+          "feature_vector": {
+            "elo_overall_a": 1500.0,
+            "elo_overall_b": 1500.0,
+            "elo_overall_diff": 0.0,
+            "elo_overall_missing_a": 1.0,
+            "elo_overall_missing_b": 1.0,
+            "elo_surface_a": 1500.0,
+            "elo_surface_b": 1500.0,
+            "elo_surface_diff": 0.0,
+            "elo_surface_missing_a": 1.0,
+            "elo_surface_missing_b": 1.0,
+            "form_90d_matches_a": 0.0,
+            "form_90d_matches_b": 0.0,
+            "form_90d_missing_a": 1.0,
+            "form_90d_missing_b": 1.0,
+            "form_90d_wins_a": 0.0,
+            "form_90d_wins_b": 0.0,
+            "history_matches_a": 0.0,
+            "history_matches_b": 0.0,
+            "history_missing_a": 1.0,
+            "history_missing_b": 1.0,
+            "rank_a": 0.0,
+            "rank_b": 0.0,
+            "rank_missing_a": 1.0,
+            "rank_missing_b": 1.0,
+            "return_adjusted_rate_a": 0.38,
+            "return_adjusted_rate_b": 0.38,
+            "return_missing_a": 1.0,
+            "return_missing_b": 1.0,
+            "return_sample_points_a": 0.0,
+            "return_sample_points_b": 0.0,
+            "serve_adjusted_rate_a": 0.62,
+            "serve_adjusted_rate_b": 0.62,
+            "serve_missing_a": 1.0,
+            "serve_missing_b": 1.0,
+            "serve_sample_points_a": 0.0,
+            "serve_sample_points_b": 0.0,
+            "surface_carpet": 0.0,
+            "surface_clay": 0.0,
+            "surface_form_matches_a": 0.0,
+            "surface_form_matches_b": 0.0,
+            "surface_form_missing_a": 1.0,
+            "surface_form_missing_b": 1.0,
+            "surface_form_wins_a": 0.0,
+            "surface_form_wins_b": 0.0,
+            "surface_grass": 0.0,
+            "surface_hard": 0.0,
+            "surface_known": 0.0
+          },
+          "kind": "research_candidate_feature_vector",
+          "missingness": {
+            "surface_unknown": true
+          },
+          "source_observations": [
+            {
+              "available_at": null,
+              "history_digest": null,
+              "reason": "no_confirmed_canonical_metric_snapshot",
+              "side": "a",
+              "snapshot_id": null
+            },
+            {
+              "available_at": null,
+              "history_digest": null,
+              "reason": "no_confirmed_canonical_metric_snapshot",
+              "side": "b",
+              "snapshot_id": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "available": true,
+      "decision_cutoff": "2026-11-02T05:38:59.851216+00:00",
+      "event_id": "f099f4c3-0f71-4837-904c-54bd0d449e95",
+      "latest_state_at": "2026-11-02T05:38:59.851216+00:00",
+      "match_count_a": 0,
+      "match_count_b": 0,
+      "match_format_known": false,
+      "participant_a_id": "2b684522-51e0-4ab0-ac65-fc420e3ff77c",
+      "participant_b_id": "5bf6ebec-ca10-4b3b-9a1d-75a3516bc6f5",
+      "player_metrics_missing_a": true,
+      "player_metrics_missing_b": true,
+      "serve_sample_weight_a": 0.0,
+      "serve_sample_weight_b": 0.0,
+      "server_known": true,
+      "source_event_id": "69540435",
+      "source_observations": [
+        {
+          "attribute": "best_of",
+          "kind": "missing_event_attribute",
+          "reason": "no_confirmed_point_in_time_match_format"
+        },
+        {
+          "kind": "missing_player_metrics",
+          "participant_id": "2b684522-51e0-4ab0-ac65-fc420e3ff77c",
+          "reason": "no_confirmed_point_in_time_player_metric",
+          "side": "a"
+        },
+        {
+          "kind": "missing_player_metrics",
+          "participant_id": "5bf6ebec-ca10-4b3b-9a1d-75a3516bc6f5",
+          "reason": "no_confirmed_point_in_time_player_metric",
+          "side": "b"
+        },
+        {
+          "available_at": "2026-11-02T05:38:59.851216+00:00",
+          "contract_version": "tennis_odds_free_v3_candidate",
+          "feature_names": [
+            "elo_overall_a",
+            "elo_overall_b",
+            "elo_overall_diff",
+            "elo_overall_missing_a",
+            "elo_overall_missing_b",
+            "elo_surface_a",
+            "elo_surface_b",
+            "elo_surface_diff",
+            "elo_surface_missing_a",
+            "elo_surface_missing_b",
+            "history_missing_a",
+            "history_missing_b",
+            "history_matches_a",
+            "history_matches_b",
+            "form_90d_missing_a",
+            "form_90d_missing_b",
+            "form_90d_wins_a",
+            "form_90d_wins_b",
+            "form_90d_matches_a",
+            "form_90d_matches_b",
+            "surface_form_wins_a",
+            "surface_form_wins_b",
+            "surface_form_matches_a",
+            "surface_form_matches_b",
+            "surface_form_missing_a",
+            "surface_form_missing_b",
+            "serve_adjusted_rate_a",
+            "serve_adjusted_rate_b",
+            "serve_sample_points_a",
+            "serve_sample_points_b",
+            "serve_missing_a",
+            "serve_missing_b",
+            "return_adjusted_rate_a",
+            "return_adjusted_rate_b",
+            "return_sample_points_a",
+            "return_sample_points_b",
+            "return_missing_a",
+            "return_missing_b",
+            "rank_a",
+            "rank_b",
+            "rank_missing_a",
+            "rank_missing_b",
+            "surface_known",
+            "surface_hard",
+            "surface_clay",
+            "surface_grass",
+            "surface_carpet"
+          ],
+          "feature_vector": {
+            "elo_overall_a": 1500.0,
+            "elo_overall_b": 1500.0,
+            "elo_overall_diff": 0.0,
+            "elo_overall_missing_a": 1.0,
+            "elo_overall_missing_b": 1.0,
+            "elo_surface_a": 1500.0,
+            "elo_surface_b": 1500.0,
+            "elo_surface_diff": 0.0,
+            "elo_surface_missing_a": 1.0,
+            "elo_surface_missing_b": 1.0,
+            "form_90d_matches_a": 0.0,
+            "form_90d_matches_b": 0.0,
+            "form_90d_missing_a": 1.0,
+            "form_90d_missing_b": 1.0,
+            "form_90d_wins_a": 0.0,
+            "form_90d_wins_b": 0.0,
+            "history_matches_a": 0.0,
+            "history_matches_b": 0.0,
+            "history_missing_a": 1.0,
+            "history_missing_b": 1.0,
+            "rank_a": 0.0,
+            "rank_b": 0.0,
+            "rank_missing_a": 1.0,
+            "rank_missing_b": 1.0,
+            "return_adjusted_rate_a": 0.38,
+            "return_adjusted_rate_b": 0.38,
+            "return_missing_a": 1.0,
+            "return_missing_b": 1.0,
+            "return_sample_points_a": 0.0,
+            "return_sample_points_b": 0.0,
+            "serve_adjusted_rate_a": 0.62,
+            "serve_adjusted_rate_b": 0.62,
+            "serve_missing_a": 1.0,
+            "serve_missing_b": 1.0,
+            "serve_sample_points_a": 0.0,
+            "serve_sample_points_b": 0.0,
+            "surface_carpet": 0.0,
+            "surface_clay": 0.0,
+            "surface_form_matches_a": 0.0,
+            "surface_form_matches_b": 0.0,
+            "surface_form_missing_a": 1.0,
+            "surface_form_missing_b": 1.0,
+            "surface_form_wins_a": 0.0,
+            "surface_form_wins_b": 0.0,
+            "surface_grass": 0.0,
+            "surface_hard": 0.0,
+            "surface_known": 0.0
+          },
+          "kind": "research_candidate_feature_vector",
+          "missingness": {
+            "surface_unknown": true
+          },
+          "source_observations": [
+            {
+              "available_at": null,
+              "history_digest": null,
+              "reason": "no_confirmed_canonical_metric_snapshot",
+              "side": "a",
+              "snapshot_id": null
+            },
+            {
+              "available_at": null,
+              "history_digest": null,
+              "reason": "no_confirmed_canonical_metric_snapshot",
+              "side": "b",
+              "snapshot_id": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "available": true,
+      "decision_cutoff": "2026-11-02T05:38:59.851216+00:00",
+      "event_id": "ad6a6980-ad49-4683-bee2-9a5c96d3aba0",
+      "latest_state_at": "2026-11-02T05:38:59.851216+00:00",
+      "match_count_a": 0,
+      "match_count_b": 225,
+      "match_format_known": false,
+      "participant_a_id": "2a85c4ef-0376-4a28-8512-d8bb0a113a0d",
+      "participant_b_id": "da871ec1-f57a-4ff7-bb22-d3b1f85cabf0",
+      "player_metrics_missing_a": true,
+      "player_metrics_missing_b": false,
+      "serve_sample_weight_a": 0.0,
+      "serve_sample_weight_b": 0.2537313432835821,
+      "server_known": true,
+      "source_event_id": "69500771",
+      "source_observations": [
+        {
+          "attribute": "best_of",
+          "kind": "missing_event_attribute",
+          "reason": "no_confirmed_point_in_time_match_format"
+        },
+        {
+          "kind": "missing_player_metrics",
+          "participant_id": "2a85c4ef-0376-4a28-8512-d8bb0a113a0d",
+          "reason": "no_confirmed_point_in_time_player_metric",
+          "side": "a"
+        },
+        {
+          "available_at": "2026-11-02T04:45:30.815877+00:00",
+          "kind": "confirmed_player_identity",
+          "side": "b",
+          "source": "flashscore",
+          "source_player_id": "UPNUJjU4"
+        },
+        {
+          "available_at": "2026-11-01T03:26:48.088700+00:00",
+          "history_digest": "1baf5f0668cd28e4f9d527c45095240b37a8c0a6184973295de0d2a9a728e79f",
+          "id": "0b375295-0ac1-4cd3-a308-4ece33f2e65c",
+          "kind": "player_metric_snapshot",
+          "side": "b",
+          "source_player_id": "UPNUJjU4"
+        },
+        {
+          "available_at": "2026-11-02T05:38:59.851216+00:00",
+          "contract_version": "tennis_odds_free_v3_candidate",
+          "feature_names": [
+            "elo_overall_a",
+            "elo_overall_b",
+            "elo_overall_diff",
+            "elo_overall_missing_a",
+            "elo_overall_missing_b",
+            "elo_surface_a",
+            "elo_surface_b",
+            "elo_surface_diff",
+            "elo_surface_missing_a",
+            "elo_surface_missing_b",
+            "history_missing_a",
+            "history_missing_b",
+            "history_matches_a",
+            "history_matches_b",
+            "form_90d_missing_a",
+            "form_90d_missing_b",
+            "form_90d_wins_a",
+            "form_90d_wins_b",
+            "form_90d_matches_a",
+            "form_90d_matches_b",
+            "surface_form_wins_a",
+            "surface_form_wins_b",
+            "surface_form_matches_a",
+            "surface_form_matches_b",
+            "surface_form_missing_a",
+            "surface_form_missing_b",
+            "serve_adjusted_rate_a",
+            "serve_adjusted_rate_b",
+            "serve_sample_points_a",
+            "serve_sample_points_b",
+            "serve_missing_a",
+            "serve_missing_b",
+            "return_adjusted_rate_a",
+            "return_adjusted_rate_b",
+            "return_sample_points_a",
+            "return_sample_points_b",
+            "return_missing_a",
+            "return_missing_b",
+            "rank_a",
+            "rank_b",
+            "rank_missing_a",
+            "rank_missing_b",
+            "surface_known",
+            "surface_hard",
+            "surface_clay",
+            "surface_grass",
+            "surface_carpet"
+          ],
+          "feature_vector": {
+            "elo_overall_a": 1500.0,
+            "elo_overall_b": 1500.0,
+            "elo_overall_diff": 0.0,
+            "elo_overall_missing_a": 1.0,
+            "elo_overall_missing_b": 1.0,
+            "elo_surface_a": 1500.0,
+            "elo_surface_b": 1500.0,
+            "elo_surface_diff": 0.0,
+            "elo_surface_missing_a": 1.0,
+            "elo_surface_missing_b": 1.0,
+            "form_90d_matches_a": 0.0,
+            "form_90d_matches_b": 0.0,
+            "form_90d_missing_a": 1.0,
+            "form_90d_missing_b": 1.0,
+            "form_90d_wins_a": 0.0,
+            "form_90d_wins_b": 0.0,
+            "history_matches_a": 0.0,
+            "history_matches_b": 0.0,
+            "history_missing_a": 1.0,
+            "history_missing_b": 1.0,
+            "rank_a": 0.0,
+            "rank_b": 0.0,
+            "rank_missing_a": 1.0,
+            "rank_missing_b": 1.0,
+            "return_adjusted_rate_a": 0.38,
+            "return_adjusted_rate_b": 0.38,
+            "return_missing_a": 1.0,
+            "return_missing_b": 1.0,
+            "return_sample_points_a": 0.0,
+            "return_sample_points_b": 0.0,
+            "serve_adjusted_rate_a": 0.62,
+            "serve_adjusted_rate_b": 0.62,
+            "serve_missing_a": 1.0,
+            "serve_missing_b": 1.0,
+            "serve_sample_points_a": 0.0,
+            "serve_sample_points_b": 0.0,
+            "surface_carpet": 0.0,
+            "surface_clay": 0.0,
+            "surface_form_matches_a": 0.0,
+            "surface_form_matches_b": 0.0,
+            "surface_form_missing_a": 1.0,
+            "surface_form_missing_b": 1.0,
+            "surface_form_wins_a": 0.0,
+            "surface_form_wins_b": 0.0,
+            "surface_grass": 0.0,
+            "surface_hard": 0.0,
+            "surface_known": 0.0
+          },
+          "kind": "research_candidate_feature_vector",
+          "missingness": {
+            "surface_unknown": true
+          },
+          "source_observations": [
+            {
+              "available_at": null,
+              "history_digest": null,
+              "reason": "no_confirmed_canonical_metric_snapshot",
+              "side": "a",
+              "snapshot_id": null
+            },
+            {
+              "available_at": null,
+              "history_digest": null,
+              "reason": "no_confirmed_canonical_metric_snapshot",
+              "side": "b",
+              "snapshot_id": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "available": true,
+      "decision_cutoff": "2026-11-02T05:38:59.851216+00:00",
+      "event_id": "c113073f-e6c1-4e61-bc82-7f1ad1ad4d8f",
+      "latest_state_at": "2026-11-02T05:38:59.851216+00:00",
+      "match_count_a": 105,
+      "match_count_b": 18,
+      "match_format_known": false,
+      "participant_a_id": "b30ca9da-7b3d-42a8-a6dd-5b244d8b6d17",
+      "participant_b_id": "5708a4f1-05e7-4d4e-a154-92116d12e491",
+      "player_metrics_missing_a": false,
+      "player_metrics_missing_b": false,
+      "serve_sample_weight_a": 0.0,
+      "serve_sample_weight_b": 0.0,
+      "server_known": true,
+      "source_event_id": "69541519",
+      "source_observations": [
+        {
+          "attribute": "best_of",
+          "kind": "missing_event_attribute",
+          "reason": "no_confirmed_point_in_time_match_format"
+        },
+        {
+          "available_at": "2026-10-27T06:33:28.110236+00:00",
+          "kind": "confirmed_player_identity",
+          "side": "a",
+          "source": "flashscore",
+          "source_player_id": "noRs7fM6"
+        },
+        {
+          "available_at": "2026-10-27T06:46:28.880534+00:00",
+          "history_digest": "3f0aabaf1962990445f33adca346cf709b00946e55387c7a109d5f215eb11bf7",
+          "id": "d1240675-6a7d-4dd2-9800-c6a9985b7514",
+          "kind": "player_metric_snapshot",
+          "side": "a",
+          "source_player_id": "noRs7fM6"
+        },
+        {
+          "available_at": "2026-11-01T20:12:18.499925+00:00",
+          "kind": "confirmed_player_identity",
+          "side": "b",
+          "source": "flashscore",
+          "source_player_id": "W0xG57j0"
+        },
+        {
+          "available_at": "2026-11-01T20:12:31.570502+00:00",
+          "history_digest": "8beca5567f76e595cfcd21a2980d8eb08d6e0d261fe7e354ac35ebedce4be9d0",
+          "id": "100e22d1-68c6-4e5c-925d-89f34ed150f5",
+          "kind": "player_metric_snapshot",
+          "side": "b",
+          "source_player_id": "W0xG57j0"
+        },
+        {
+          "available_at": "2026-11-02T05:38:59.851216+00:00",
+          "contract_version": "tennis_odds_free_v3_candidate",
+          "feature_names": [
+            "elo_overall_a",
+            "elo_overall_b",
+            "elo_overall_diff",
+            "elo_overall_missing_a",
+            "elo_overall_missing_b",
+            "elo_surface_a",
+            "elo_surface_b",
+            "elo_surface_diff",
+            "elo_surface_missing_a",
+            "elo_surface_missing_b",
+            "history_missing_a",
+            "history_missing_b",
+            "history_matches_a",
+            "history_matches_b",
+            "form_90d_missing_a",
+            "form_90d_missing_b",
+            "form_90d_wins_a",
+            "form_90d_wins_b",
+            "form_90d_matches_a",
+            "form_90d_matches_b",
+            "surface_form_wins_a",
+            "surface_form_wins_b",
+            "surface_form_matches_a",
+            "surface_form_matches_b",
+            "surface_form_missing_a",
+            "surface_form_missing_b",
+            "serve_adjusted_rate_a",
+            "serve_adjusted_rate_b",
+            "serve_sample_points_a",
+            "serve_sample_points_b",
+            "serve_missing_a",
+            "serve_missing_b",
+            "return_adjusted_rate_a",
+            "return_adjusted_rate_b",
+            "return_sample_points_a",
+            "return_sample_points_b",
+            "return_missing_a",
+            "return_missing_b",
+            "rank_a",
+            "rank_b",
+            "rank_missing_a",
+            "rank_missing_b",
+            "surface_known",
+            "surface_hard",
+            "surface_clay",
+            "surface_grass",
+            "surface_carpet"
+          ],
+          "feature_vector": {
+            "elo_overall_a": 1500.0,
+            "elo_overall_b": 1500.0,
+            "elo_overall_diff": 0.0,
+            "elo_overall_missing_a": 1.0,
+            "elo_overall_missing_b": 1.0,
+            "elo_surface_a": 1500.0,
+            "elo_surface_b": 1500.0,
+            "elo_surface_diff": 0.0,
+            "elo_surface_missing_a": 1.0,
+            "elo_surface_missing_b": 1.0,
+            "form_90d_matches_a": 0.0,
+            "form_90d_matches_b": 0.0,
+            "form_90d_missing_a": 1.0,
+            "form_90d_missing_b": 1.0,
+            "form_90d_wins_a": 0.0,
+            "form_90d_wins_b": 0.0,
+            "history_matches_a": 0.0,
+            "history_matches_b": 0.0,
+            "history_missing_a": 1.0,
+            "history_missing_b": 1.0,
+            "rank_a": 0.0,
+            "rank_b": 0.0,
+            "rank_missing_a": 1.0,
+            "rank_missing_b": 1.0,
+            "return_adjusted_rate_a": 0.38,
+            "return_adjusted_rate_b": 0.38,
+            "return_missing_a": 1.0,
+            "return_missing_b": 1.0,
+            "return_sample_points_a": 0.0,
+            "return_sample_points_b": 0.0,
+            "serve_adjusted_rate_a": 0.62,
+            "serve_adjusted_rate_b": 0.62,
+            "serve_missing_a": 1.0,
+            "serve_missing_b": 1.0,
+            "serve_sample_points_a": 0.0,
+            "serve_sample_points_b": 0.0,
+            "surface_carpet": 0.0,
+            "surface_clay": 0.0,
+            "surface_form_matches_a": 0.0,
+            "surface_form_matches_b": 0.0,
+            "surface_form_missing_a": 1.0,
+            "surface_form_missing_b": 1.0,
+            "surface_form_wins_a": 0.0,
+            "surface_form_wins_b": 0.0,
+            "surface_grass": 0.0,
+            "surface_hard": 0.0,
+            "surface_known": 0.0
+          },
+          "kind": "research_candidate_feature_vector",
+          "missingness": {
+            "surface_unknown": true
+          },
+          "source_observations": [
+            {
+              "available_at": null,
+              "history_digest": null,
+              "reason": "no_confirmed_canonical_metric_snapshot",
+              "side": "a",
+              "snapshot_id": null
+            },
+            {
+              "available_at": null,
+              "history_digest": null,
+              "reason": "no_confirmed_canonical_metric_snapshot",
+              "side": "b",
+              "snapshot_id": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "available": false,
+      "event_id": "c1734515-8dd7-49df-a268-fc8182c96a37",
+      "latest_state_at": "2026-11-02T05:38:59.851216+00:00",
+      "participant_a_id": "a3252d37-66c3-4bf3-8038-57010026c1a5",
+      "participant_b_id": "62ea5f8b-354a-4340-8c64-2bcd3108d76c",
+      "source_event_id": "69541526",
+      "unavailable_reason": "incomplete_state"
+    },
+    {
+      "available": true,
+      "decision_cutoff": "2026-11-02T05:38:59.851216+00:00",
+      "event_id": "aa54c368-ff94-4927-bea0-fc00f2515e67",
+      "latest_state_at": "2026-11-02T05:38:59.851216+00:00",
+      "match_count_a": 0,
+      "match_count_b": 0,
+      "match_format_known": false,
+      "participant_a_id": "76e9cf9d-9967-4e06-b254-45227e6052fa",
+      "participant_b_id": "c85ca423-4515-4e6b-b534-21fada3a9707",
+      "player_metrics_missing_a": true,
+      "player_metrics_missing_b": true,
+      "serve_sample_weight_a": 0.0,
+      "serve_sample_weight_b": 0.0,
+      "server_known": true,
+      "source_event_id": "69497641",
+      "source_observations": [
+        {
+          "attribute": "best_of",
+          "kind": "missing_event_attribute",
+          "reason": "no_confirmed_point_in_time_match_format"
+        },
+        {
+          "kind": "missing_player_metrics",
+          "participant_id": "76e9cf9d-9967-4e06-b254-45227e6052fa",
+          "reason": "no_confirmed_point_in_time_player_metric",
+          "side": "a"
+        },
+        {
+          "kind": "missing_player_metrics",
+          "participant_id": "c85ca423-4515-4e6b-b534-21fada3a9707",
+          "reason": "no_confirmed_point_in_time_player_metric",
+          "side": "b"
+        },
+        {
+          "available_at": "2026-11-02T05:38:59.851216+00:00",
+          "contract_version": "tennis_odds_free_v3_candidate",
+          "feature_names": [
+            "elo_overall_a",
+            "elo_overall_b",
+            "elo_overall_diff",
+            "elo_overall_missing_a",
+            "elo_overall_missing_b",
+            "elo_surface_a",
+            "elo_surface_b",
+            "elo_surface_diff",
+            "elo_surface_missing_a",
+            "elo_surface_missing_b",
+            "history_missing_a",
+            "history_missing_b",
+            "history_matches_a",
+            "history_matches_b",
+            "form_90d_missing_a",
+            "form_90d_missing_b",
+            "form_90d_wins_a",
+            "form_90d_wins_b",
+            "form_90d_matches_a",
+            "form_90d_matches_b",
+            "surface_form_wins_a",
+            "surface_form_wins_b",
+            "surface_form_matches_a",
+            "surface_form_matches_b",
+            "surface_form_missing_a",
+            "surface_form_missing_b",
+            "serve_adjusted_rate_a",
+            "serve_adjusted_rate_b",
+            "serve_sample_points_a",
+            "serve_sample_points_b",
+            "serve_missing_a",
+            "serve_missing_b",
+            "return_adjusted_rate_a",
+            "return_adjusted_rate_b",
+            "return_sample_points_a",
+            "return_sample_points_b",
+            "return_missing_a",
+            "return_missing_b",
+            "rank_a",
+            "rank_b",
+            "rank_missing_a",
+            "rank_missing_b",
+            "surface_known",
+            "surface_hard",
+            "surface_clay",
+            "surface_grass",
+            "surface_carpet"
+          ],
+          "feature_vector": {
+            "elo_overall_a": 1500.0,
+            "elo_overall_b": 1500.0,
+            "elo_overall_diff": 0.0,
+            "elo_overall_missing_a": 1.0,
+            "elo_overall_missing_b": 1.0,
+            "elo_surface_a": 1500.0,
+            "elo_surface_b": 1500.0,
+            "elo_surface_diff": 0.0,
+            "elo_surface_missing_a": 1.0,
+            "elo_surface_missing_b": 1.0,
+            "form_90d_matches_a": 0.0,
+            "form_90d_matches_b": 0.0,
+            "form_90d_missing_a": 1.0,
+            "form_90d_missing_b": 1.0,
+            "form_90d_wins_a": 0.0,
+            "form_90d_wins_b": 0.0,
+            "history_matches_a": 0.0,
+            "history_matches_b": 0.0,
+            "history_missing_a": 1.0,
+            "history_missing_b": 1.0,
+            "rank_a": 0.0,
+            "rank_b": 0.0,
+            "rank_missing_a": 1.0,
+            "rank_missing_b": 1.0,
+            "return_adjusted_rate_a": 0.38,
+            "return_adjusted_rate_b": 0.38,
+            "return_missing_a": 1.0,
+            "return_missing_b": 1.0,
+            "return_sample_points_a": 0.0,
+            "return_sample_points_b": 0.0,
+            "serve_adjusted_rate_a": 0.62,
+            "serve_adjusted_rate_b": 0.62,
+            "serve_missing_a": 1.0,
+            "serve_missing_b": 1.0,
+            "serve_sample_points_a": 0.0,
+            "serve_sample_points_b": 0.0,
+            "surface_carpet": 0.0,
+            "surface_clay": 0.0,
+            "surface_form_matches_a": 0.0,
+            "surface_form_matches_b": 0.0,
+            "surface_form_missing_a": 1.0,
+            "surface_form_missing_b": 1.0,
+            "surface_form_wins_a": 0.0,
+            "surface_form_wins_b": 0.0,
+            "surface_grass": 0.0,
+            "surface_hard": 0.0,
+            "surface_known": 0.0
+          },
+          "kind": "research_candidate_feature_vector",
+          "missingness": {
+            "surface_unknown": true
+          },
+          "source_observations": [
+            {
+              "available_at": null,
+              "history_digest": null,
+              "reason": "no_confirmed_canonical_metric_snapshot",
+              "side": "a",
+              "snapshot_id": null
+            },
+            {
+              "available_at": null,
+              "history_digest": null,
+              "reason": "no_confirmed_canonical_metric_snapshot",
+              "side": "b",
+              "snapshot_id": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "available": false,
+      "event_id": "822e4efa-dca2-4bed-8f11-4b8ef665ab37",
+      "latest_state_at": "2026-10-25T05:26:19.042662+00:00",
+      "participant_a_id": null,
+      "participant_b_id": null,
+      "source_event_id": "ext_822e4efa",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "3f84b94f-987c-44b1-8e0d-d2aa04bcd733",
+      "latest_state_at": null,
+      "participant_a_id": null,
+      "participant_b_id": null,
+      "source_event_id": "ext_3f84b94f",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "d4584201-e623-402e-87d2-bf7785b1af36",
+      "latest_state_at": "2026-10-24T15:45:53.539313+00:00",
+      "participant_a_id": null,
+      "participant_b_id": null,
+      "source_event_id": "ext_d4584201",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "ca1bb3f2-17ec-4312-84c8-b40b399a8c96",
+      "latest_state_at": null,
+      "participant_a_id": null,
+      "participant_b_id": null,
+      "source_event_id": "ext_ca1bb3f2",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "05e458a2-ae81-40b6-b69d-52d8656819de",
+      "latest_state_at": "2026-10-24T07:05:14.398332+00:00",
+      "participant_a_id": null,
+      "participant_b_id": null,
+      "source_event_id": "ext_05e458a2",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "0f7d3c86-f8a9-45bc-856e-c7cec2f47b91",
+      "latest_state_at": null,
+      "participant_a_id": null,
+      "participant_b_id": null,
+      "source_event_id": "ext_0f7d3c86",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "ae39df72-a919-401e-8960-b7e89b5db890",
+      "latest_state_at": "2026-10-24T04:02:43.350822+00:00",
+      "participant_a_id": null,
+      "participant_b_id": null,
+      "source_event_id": "ext_ae39df72",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "3fe5b858-98c1-47d3-84b1-098d78086d6b",
+      "latest_state_at": null,
+      "participant_a_id": null,
+      "participant_b_id": null,
+      "source_event_id": "ext_3fe5b858",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "686b02b2-cfa9-445a-a9b5-efecf05463f4",
+      "latest_state_at": "2026-10-20T21:44:46.824785+00:00",
+      "participant_a_id": "42b2d592-b7e2-4384-a442-ea526ef4c4a2",
+      "participant_b_id": "bbe45762-0587-4d6a-8524-82970454ac7d",
+      "source_event_id": "ext_686b02b2",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "dd8af9d1-03ea-4a9d-8369-de181ab60041",
+      "latest_state_at": null,
+      "participant_a_id": "5e438bab-8428-4cb4-b75e-abf5d934259c",
+      "participant_b_id": "44c0faf3-1bbb-4634-9ce4-2a07769bb223",
+      "source_event_id": "ext_dd8af9d1",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "583d2844-b0e6-45b3-b830-88b4fb23649d",
+      "latest_state_at": "2026-10-20T20:55:20.529868+00:00",
+      "participant_a_id": "42b2d592-b7e2-4384-a442-ea526ef4c4a2",
+      "participant_b_id": "bbe45762-0587-4d6a-8524-82970454ac7d",
+      "source_event_id": "ext_583d2844",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "006abc81-31a6-4615-881c-20191b41a70f",
+      "latest_state_at": null,
+      "participant_a_id": "5e438bab-8428-4cb4-b75e-abf5d934259c",
+      "participant_b_id": "44c0faf3-1bbb-4634-9ce4-2a07769bb223",
+      "source_event_id": "ext_006abc81",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "6d18c8d6-bf94-4c35-8a12-e1ff8bdcf151",
+      "latest_state_at": "2026-10-20T19:16:10.512398+00:00",
+      "participant_a_id": "42b2d592-b7e2-4384-a442-ea526ef4c4a2",
+      "participant_b_id": "bbe45762-0587-4d6a-8524-82970454ac7d",
+      "source_event_id": "ext_6d18c8d6",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "4fe52ac7-03d6-4898-9ee3-22959046a26a",
+      "latest_state_at": null,
+      "participant_a_id": "5e438bab-8428-4cb4-b75e-abf5d934259c",
+      "participant_b_id": "44c0faf3-1bbb-4634-9ce4-2a07769bb223",
+      "source_event_id": "ext_4fe52ac7",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "13497480-624b-4458-9b5f-1883416f6375",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_35a7a044",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "e92080e6-281f-426d-8fab-18fdd6249978",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_5d007ec1",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "320141a0-35a7-4cc1-8e74-5378af1faa75",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_6dffc86c",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "8875351d-c613-40a2-b61e-19dfc75033d1",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_f655740f",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "4e8cd5cc-5e61-4ba1-a237-62a865ac4482",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_a8429bcc",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "b7a58266-06f3-4f6c-908b-1beda0cfb4fa",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_94eb5a9f",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "52b0de99-2a3b-4194-8c8b-d6c8aaa72b4c",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_bda17fa6",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "ad389752-d203-46b7-ae1e-3db4a3422829",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_92929ae6",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "daf99fad-de0a-432d-bfbb-dd2223c9123f",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_04f087b5",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "586ac1b0-7080-4fde-b10f-2c9a8612a7c5",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_776b6a0e",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "d5cae3b6-0756-40e1-ab0b-299b5903862d",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_0868e2c7",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "b2f702e9-246c-4cf2-837c-134a52d8248b",
+      "latest_state_at": "2026-10-19T13:01:16.775088+00:00",
+      "participant_a_id": "42b2d592-b7e2-4384-a442-ea526ef4c4a2",
+      "participant_b_id": "bbe45762-0587-4d6a-8524-82970454ac7d",
+      "source_event_id": "ext_b2f702e9",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "c66d55c1-5a4b-4884-b156-56a2af47453a",
+      "latest_state_at": null,
+      "participant_a_id": "5e438bab-8428-4cb4-b75e-abf5d934259c",
+      "participant_b_id": "44c0faf3-1bbb-4634-9ce4-2a07769bb223",
+      "source_event_id": "ext_c66d55c1",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "b690bb05-bd69-4276-869a-2faa2b1ec2f5",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_d16b1b2b",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "aa9491d1-5717-40ee-8614-2894f6df6724",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_b6d7ff50",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "9fb7a7a8-4c47-456a-9151-7cd5406d72fd",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_7306c03a",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "3f48116d-61c6-400a-b4d8-876203d53ddf",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_b932298c",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "1d697073-1aa7-4ec1-a0c5-27b4721816c9",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_c5b4d5da",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "d269adc4-e556-4ad7-965f-e9780b440c65",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_cb7fefea",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "61bc652c-851b-4c73-b1ea-f13c5444eeb1",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_c847f516",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "4a957a4b-f6da-4215-8ec9-67ad72c87706",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_bc262126",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "0e661bae-b422-4a7c-8c0a-86aeb5a663ab",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_a2e5c90e",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "1ea9a2d9-e5d0-455f-82ed-d9a1c4ed3ed6",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_bc360f40",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "2f12ba0f-60b7-4109-8aa3-15291c8e5fe9",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_bd0ea65b",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "3e16fa9c-4597-497d-930d-8919b3118398",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_a70bd1c1",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "e8742c32-6428-44bf-986f-b2e71e7711de",
+      "latest_state_at": "2026-10-19T12:32:25.120737+00:00",
+      "participant_a_id": "42b2d592-b7e2-4384-a442-ea526ef4c4a2",
+      "participant_b_id": "bbe45762-0587-4d6a-8524-82970454ac7d",
+      "source_event_id": "ext_e8742c32",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "92cd37a3-1033-465b-9ed6-67db8b6490f0",
+      "latest_state_at": null,
+      "participant_a_id": "5e438bab-8428-4cb4-b75e-abf5d934259c",
+      "participant_b_id": "44c0faf3-1bbb-4634-9ce4-2a07769bb223",
+      "source_event_id": "ext_92cd37a3",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "c22b0cd9-c47d-4d19-aa31-ed2d392eece4",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_925fb8ab",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "a83f0f44-746f-4bbd-b5e0-16bc233c7716",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_f2e2efe6",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "b3f85214-c126-41b6-a009-310637ed0f70",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_31b77b3d",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "8a08dc3f-f4e5-4ca6-9cf7-d7f882b5f8dc",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_86aacade",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "2eaae11d-d7ce-44a5-bc47-eac088bc27e4",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_b80f3b8e",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "1c16de8a-33e1-4b0d-9637-be52fa14bc25",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_2731c8e0",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "d846e46f-9bcd-493c-b5c2-5822af4959ad",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_faaef8a5",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "165313dd-1eef-489d-b5d9-44a12ec612a5",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_c2f0de7a",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "88ae03ad-3059-49ab-9977-d1815e98f49b",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_a0179214",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "6b6b3260-dc89-4a54-8dc1-64695d228fa3",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_5956e652",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "e3543b52-7bf1-48b0-9315-69aa8bd7c874",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_700b35f3",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "7f76ecc1-9025-482f-9ccb-6b2b00c08ee9",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_4379ba43",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "e955abff-de60-421e-9841-f2f35bd5928d",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_1ab2a354",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "632f4829-b825-49e7-885e-e784f9a757eb",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_23bea13d",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "9ca8b5b3-f842-4c05-8cd0-30635bc505b0",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_da0c65e0",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "4a9cb38c-ef54-484a-85fa-5453da98420b",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_8aa39c88",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "276be529-11b2-412a-8e38-09c9482d8abd",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_cce4236f",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "c5026806-1b2d-41d8-b62c-84ff12b182da",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_919c655f",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "2f593c37-c86f-42fa-8575-15567271c713",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_40e45684",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "ec53f69f-10a6-4c4f-89e6-c1d649e55396",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_63da02d4",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "d7556dc1-144a-40cd-8b2d-2aa5545b05bd",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_6b395f6c",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "d028b947-60f0-4aeb-843f-a6dc29c5a2b3",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_27aa7784",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "38ea92ae-2909-4f29-b164-aaea19bb1e02",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_27fb7f41",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "777884ba-9061-40a8-9235-e142ce50ccec",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_3c5a3073",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "88ed508d-ae87-4843-abbd-4538f45b11f0",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_bc78b682",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "5cc8c43e-e696-4b26-ac03-10072a9dca79",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_371560e7",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "c42e5dc8-16b7-4b9a-9a46-766b5fa74bc2",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_3227f82b",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "02b47bca-fb35-4269-a74a-f09ea459053c",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_4e3bcd42",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "e73d4172-69d4-43e3-929e-a6bd2a5f58d9",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_50c78116",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "4c8182d2-86ea-46fe-b671-dbef9be01cd7",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_66c28dcc",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "b52e6f74-df70-4b49-ac12-cf7f2b30e289",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_70dc461c",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "1cd1e982-f4da-40c0-a2f4-56b9828701a4",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_b8303a4e",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "0dfc5e0a-dee2-4625-a0a4-2746f2364931",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_d4a1ace3",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "d6b5a51a-d615-4691-9b15-52365d05ec96",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_bb15ca9f",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "8ba8a364-90ec-4601-b9b7-566e16bee6aa",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_8f1cbdaf",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "22deaa8d-e97a-4388-a340-83a52159e781",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_c1e693b3",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "9967c605-0776-431a-8854-83a50e68c80a",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_10b8999a",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "ce8f640b-0178-4156-9f70-d4cf71243331",
+      "latest_state_at": "2026-10-19T02:03:26.747365+00:00",
+      "participant_a_id": "42b2d592-b7e2-4384-a442-ea526ef4c4a2",
+      "participant_b_id": "bbe45762-0587-4d6a-8524-82970454ac7d",
+      "source_event_id": "ext_ce8f640b",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "2e1d7bab-897d-4197-98a5-bd91bcba4eed",
+      "latest_state_at": null,
+      "participant_a_id": "5e438bab-8428-4cb4-b75e-abf5d934259c",
+      "participant_b_id": "44c0faf3-1bbb-4634-9ce4-2a07769bb223",
+      "source_event_id": "ext_2e1d7bab",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "fc5f4cd0-a26c-4376-93aa-25e7a4a2ee0e",
+      "latest_state_at": "2026-10-19T01:38:32.271049+00:00",
+      "participant_a_id": "42b2d592-b7e2-4384-a442-ea526ef4c4a2",
+      "participant_b_id": "bbe45762-0587-4d6a-8524-82970454ac7d",
+      "source_event_id": "ext_fc5f4cd0",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "bff85dc9-15bb-4a12-b38d-7bdbb1ae9f84",
+      "latest_state_at": null,
+      "participant_a_id": "5e438bab-8428-4cb4-b75e-abf5d934259c",
+      "participant_b_id": "44c0faf3-1bbb-4634-9ce4-2a07769bb223",
+      "source_event_id": "ext_bff85dc9",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "082152e6-ff7f-433b-a6ec-c166700c7767",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_3411c38b",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "513c1556-219f-4a3c-b95c-f64770d72043",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_f1f67f5c",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "5f7edce6-e0cd-417f-beff-705b1d361cc0",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_8aa44ab6",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "bf8c4b56-5c3a-4e6b-bfbf-41d37eb9cc80",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_4d527a97",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "70d2b701-3600-4364-b8ec-7d2073156f58",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_cfec5b4f",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "bf9094e9-54b6-4195-8b4f-4c8e9edb599b",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_3c2d0795",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "149eaaa7-9342-43fb-83b6-399f4fe76135",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_cacf1d58",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "2f5ef5e3-de0b-42c8-a4f4-ab4d4e4cb152",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_5dc4da32",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "ad036ed5-5284-4427-89f9-4887ab3401d9",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_45239aea",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "30ae6bea-b8e1-42c5-8614-86877ee62d97",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_0c1fdf2f",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "15f10f16-43cc-438c-a301-b758e065d18c",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_e82c152b",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "531412f8-14d5-490e-8913-dee8c375b379",
+      "latest_state_at": "2026-10-18T23:36:38.938982+00:00",
+      "participant_a_id": "42b2d592-b7e2-4384-a442-ea526ef4c4a2",
+      "participant_b_id": "bbe45762-0587-4d6a-8524-82970454ac7d",
+      "source_event_id": "ext_531412f8",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "aacab21d-7e03-4b16-9c77-d8230917a11c",
+      "latest_state_at": null,
+      "participant_a_id": "5e438bab-8428-4cb4-b75e-abf5d934259c",
+      "participant_b_id": "44c0faf3-1bbb-4634-9ce4-2a07769bb223",
+      "source_event_id": "ext_aacab21d",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "216c1a64-3c7b-4e39-8f8b-891ed1ffeb5a",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_ed506c90",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "5486e3fe-85be-4ad2-97ce-924a8e681d28",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_e5059ce9",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "fa448aac-5323-43da-8c52-504690985d3c",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_776ba4ae",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "858b39a5-7c2f-4875-99ab-554bb3f954f5",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_5ddef67e",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "6bfa146e-625d-44c5-b7f3-f8d066b87160",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_bf874bdf",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "827039f7-d5b3-495f-b21d-9a3818e73fa3",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_49c78dce",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "5d8c6aaf-552c-435f-955d-18a5b3716fab",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_78cb28ce",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "5660bfdb-9918-47d7-a035-701677973f12",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_00ed213e",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "dd847d1a-0588-4c72-9f33-15195bb95f84",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_7becb753",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "dd66e39e-a252-428b-a71d-b367ca879014",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_f5e8c37e",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "3a4a38e5-9caa-4951-98a8-de1cd7eb0221",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_593a280f",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "2d84381f-73f4-4f9c-bc90-b7dcb1648c46",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_1933483a",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "c01cc44c-d107-4ce6-a2c5-27e82afb186b",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_auto_e6fc2715",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "be2b4647-3022-4d03-b77d-27758474f87d",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_auto_29273010",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "ea28bfb5-bb5a-499b-8184-b8e0b4b17001",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_d060229f",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "b0efdfab-6f6e-42c6-8bed-5b2646cd5557",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_31ea3bb2",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "4cbaa54f-48d0-482d-a46a-bd9ef9aa637c",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_e2eacb1f",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "98d901a0-a1b4-4daf-84e1-7731eb33651a",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_35f87734",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "881054a1-94b0-42ea-bc20-7cd2bb11c3de",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_9c09157a",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "f1a5b485-4809-4f4d-99a8-d4d64bcf8f15",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_1da47f51",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "1f1becb1-9ecb-455b-a1ec-a191d89e5707",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_ab12c208",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "0cdcf77d-8a7c-4c43-a4c0-9dd64af75e95",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_a2f2611c",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "af227a76-2723-49d8-8adb-12d3f10ce269",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_4dbba682",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "2bad50db-922b-4aca-8327-a0ba49aec631",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_0a7ec004",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "60a45f22-a1b2-43dd-94f6-b872c9a3d882",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_auto_d7c1a929",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "735d1600-a482-4494-bddd-a9b7a9e0c09b",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_auto_2c3fd8a8",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "734cb47f-475b-49a7-82e1-62b7238508db",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_c9585b4d",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "4c38574d-f44c-450a-aa64-dd3a698c19a4",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_d8f26636",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "9bf9f5ea-4301-425f-b139-23966d6e720f",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_2ac182f5",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "624735a0-2e09-4fae-bfac-94ebdd1365b2",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_auto_35ee5777",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "c919d87a-8a63-4cb0-8834-17262a93f087",
+      "latest_state_at": "2026-10-15T01:28:48.862229+00:00",
+      "participant_a_id": "42b2d592-b7e2-4384-a442-ea526ef4c4a2",
+      "participant_b_id": "bbe45762-0587-4d6a-8524-82970454ac7d",
+      "source_event_id": "ext_c919d87a",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "7c2e435e-5cd7-48c3-b889-5f74278b2d73",
+      "latest_state_at": null,
+      "participant_a_id": "5e438bab-8428-4cb4-b75e-abf5d934259c",
+      "participant_b_id": "44c0faf3-1bbb-4634-9ce4-2a07769bb223",
+      "source_event_id": "ext_7c2e435e",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "29e5a4a3-28d2-4921-8fc0-56ad0a9ea9e4",
+      "latest_state_at": "2026-10-14T23:46:14.564252+00:00",
+      "participant_a_id": "42b2d592-b7e2-4384-a442-ea526ef4c4a2",
+      "participant_b_id": "bbe45762-0587-4d6a-8524-82970454ac7d",
+      "source_event_id": "ext_29e5a4a3",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "592ec099-cf90-4c5f-ad9a-b1f3d5cb110e",
+      "latest_state_at": null,
+      "participant_a_id": "5e438bab-8428-4cb4-b75e-abf5d934259c",
+      "participant_b_id": "44c0faf3-1bbb-4634-9ce4-2a07769bb223",
+      "source_event_id": "ext_592ec099",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "dfe231a0-f68c-406e-9bad-9cbad3bb34d6",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_f7a96b78",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "97093cdf-7f5c-4a57-aac9-f98b4a4c2c61",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_a7570f04",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "55f1caaa-b036-4b2d-a47a-24c6a4301d79",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_9e2c56b7",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "b12f6861-23f3-42a0-92fd-ca19b0f08936",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_a6f0b388",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "1dcf1544-1650-4d87-9a19-0379b8ce8465",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_1b42aaae",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "edc02a9f-febd-486f-a3a6-3d6d6b26dea7",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_7de6da5a",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "20f91f08-e438-4b13-b74b-aecc4d36492c",
+      "latest_state_at": null,
+      "participant_a_id": "45512f71-467e-4392-9954-a716dfb7e9d2",
+      "participant_b_id": "c7a3ba89-358b-4485-a9c5-eb379815a6db",
+      "source_event_id": "evt_bm_0673db69",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "8b0aa88b-2d8c-4ecb-9bcd-f249c0267c1b",
+      "latest_state_at": "2026-10-13T13:44:25.737174+00:00",
+      "participant_a_id": "42b2d592-b7e2-4384-a442-ea526ef4c4a2",
+      "participant_b_id": "bbe45762-0587-4d6a-8524-82970454ac7d",
+      "source_event_id": "ext_8b0aa88b",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "b6fe9add-93e5-423d-a527-7a4460ba47da",
+      "latest_state_at": null,
+      "participant_a_id": "5e438bab-8428-4cb4-b75e-abf5d934259c",
+      "participant_b_id": "44c0faf3-1bbb-4634-9ce4-2a07769bb223",
+      "source_event_id": "ext_b6fe9add",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "69aa7473-2677-4350-a9a0-0bb3194b9d60",
+      "latest_state_at": "2026-10-13T13:36:28.645882+00:00",
+      "participant_a_id": "42b2d592-b7e2-4384-a442-ea526ef4c4a2",
+      "participant_b_id": "bbe45762-0587-4d6a-8524-82970454ac7d",
+      "source_event_id": "ext_69aa7473",
+      "unavailable_reason": "not_supported_live_singles"
+    },
+    {
+      "available": false,
+      "event_id": "15abf064-ff55-45f1-a857-3e0207a51a71",
+      "latest_state_at": null,
+      "participant_a_id": "5e438bab-8428-4cb4-b75e-abf5d934259c",
+      "participant_b_id": "44c0faf3-1bbb-4634-9ce4-2a07769bb223",
+      "source_event_id": "ext_15abf064",
+      "unavailable_reason": "not_supported_live_singles"
+    }
+  ],
+  "events_scored_for_coverage": 5,
+  "events_seen": 146,
+  "generated_at": "2026-11-02T05:39:07.021615+00:00",
+  "scope": "currently_live_fonbet_singles",
+  "source_counts": {
+    "confirmed_player_identity": 3,
+    "missing_event_attribute": 5,
+    "missing_player_metrics": 7,
+    "player_metric_snapshot": 3,
+    "research_candidate_feature_vector": 5
+  },
+  "unavailable_reasons": {
+    "incomplete_state": 1,
+    "not_supported_live_singles": 140
+  }
+}

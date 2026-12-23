@@ -10,7 +10,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Optional, Sequence
 
-from ..confirmation import next_watch_action
+from ..confirmation import input_fingerprint, next_watch_action
 from tennis_adapter.policy import TennisPolicy, windows_allow
 from .bankroll import ReplayBankroll
 
@@ -199,6 +199,15 @@ def simulate_gates(
                 eligible, reason = _range_allows(probability, odds, params)
             else:
                 eligible, reason = windows_allow(probability, odds, family, policy)
+        features = row.get("feature_vector")
+        if not isinstance(features, dict):
+            features = row.get("state") if isinstance(row.get("state"), dict) else None
+        fingerprint = input_fingerprint(
+            str(row.get("feature_version") or "") or None,
+            features,
+            side,
+            {"selected": probability},
+        ) if features is not None else None
         action, detail = next_watch_action(
             watches.get(key),
             str(row["snapshot_at"]),
@@ -206,6 +215,7 @@ def simulate_gates(
             eligible,
             reason,
             required=policy.confirmations,
+            fingerprint=fingerprint,
         )
         watches[key] = detail
         if action != "commit" or not side:

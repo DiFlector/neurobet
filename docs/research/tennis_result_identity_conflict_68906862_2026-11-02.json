@@ -1,0 +1,87 @@
+{
+  "event_id": "54aeb67d-dfb9-4f20-b484-fc6dbe078a19",
+  "decisions": [
+    {
+      "market": "set_winner:1",
+      "status": "pending",
+      "winner": null,
+      "decided_at": "2026-10-14T07:09:34.793691+00:00",
+      "journal_id": "216b1ad2-5e4e-4f1c-8789-31f8ed6efbfe",
+      "settled_at": null
+    },
+    {
+      "market": "set_winner:1",
+      "status": "pending",
+      "winner": null,
+      "decided_at": "2026-10-14T07:10:51.576615+00:00",
+      "journal_id": "edf4bb21-5bfd-4b35-ab89-ba42d463c907",
+      "settled_at": null
+    }
+  ],
+  "assessment": "Exact Fonbet source event ID is present, but side B name has no confirmed alias or provider identity link; no post-decision timestamped set snapshot exists. The result does not currently satisfy exact participant identity/order policy.",
+  "generated_at": "2026-11-02T06:04:21.86454+00:00",
+  "source_event_id": "68906862",
+  "confirmed_aliases": [],
+  "fonbet_participants": [
+    "Сиедат Ф",
+    "Фумагалли C-c"
+  ],
+  "player_identity_links": [],
+  "current_official_result": {
+    "status": "FINISHED",
+    "winner": "player_a",
+    "comments": "",
+    "timestamp": "2026-11-02T05:57:49.965490Z",
+    "is_retired": false,
+    "sport_code": "tennis",
+    "tournament": "World Tennis. Женщины. Италия",
+    "final_score": "2:0 (6-3 6-2)",
+    "is_walkover": false,
+    "available_at": "2026-10-21T12:14:26.367508Z",
+    "participant_a": "Сиедат Ф",
+    "participant_b": "Свева-Фумагалли C",
+    "schema_version": "1.0.0",
+    "source_event_id": "68906862"
+  },
+  "official_result_observations": [
+    {
+      "result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-10-21T12:10:06.530772Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Италия",
+        "final_score": "2:0 (6-3 6-2)",
+        "is_walkover": false,
+        "available_at": "2026-10-21T12:11:30.011838Z",
+        "participant_a": "Сиедат Ф",
+        "participant_b": "Свева-Фумагалли C",
+        "schema_version": "1.0.0",
+        "source_event_id": "68906862"
+      },
+      "available_at": "2026-10-21T12:11:30.011838Z"
+    },
+    {
+      "result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-10-21T12:12:58.681525Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Италия",
+        "final_score": "2:0 (6-3 6-2)",
+        "is_walkover": false,
+        "available_at": "2026-10-21T12:14:26.367508Z",
+        "participant_a": "Сиедат Ф",
+        "participant_b": "Свева-Фумагалли C",
+        "schema_version": "1.0.0",
+        "source_event_id": "68906862"
+      },
+      "available_at": "2026-10-21T12:14:26.367508Z"
+    }
+  ],
+  "timestamped_snapshots_after_decisions": 0
+}

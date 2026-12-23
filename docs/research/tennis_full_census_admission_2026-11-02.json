@@ -1,0 +1,2880 @@
+{
+  "alignment_policy": "confirmed_pre_game_score_v1",
+  "audit_format_version": 6,
+  "audit_scope": {
+    "as_of": "2026-11-01T21:37:08+00:00",
+    "completed_batches": 2424,
+    "discipline_scope": "singles",
+    "event_as_of_predicate": "events.created_at <= cutoff",
+    "frozen_event_ids_sha256": "842bdadb2b62ece2eb751deaa7c9cd2a21eca1b4d31c0410ea1d5a5ac7b8ed86",
+    "full_database_census": true,
+    "mode": "full_database",
+    "scanned_event_rows": 7270,
+    "snapshot_as_of_predicate": "event.first_seen_at <= observed_at <= cutoff",
+    "snapshot_payload_read_strategy": "chronological_pages_then_local_event_index",
+    "status": "complete",
+    "total_events": 7270
+  },
+  "by_competition": {
+    "ATP Tour": {
+      "events": 130,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 124
+    },
+    "ATP Челленджер. Братислава 2. Квалификация": {
+      "events": 17,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1187,
+      "valid_match_labels": 11
+    },
+    "ATP Челленджер. Братислава-2": {
+      "events": 11,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "ATP Челленджер. Брест": {
+      "events": 32,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3984,
+      "valid_match_labels": 31
+    },
+    "ATP Челленджер. Брест. Квалификация": {
+      "events": 16,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1885,
+      "valid_match_labels": 16
+    },
+    "ATP Челленджер. Вилья-Мария": {
+      "events": 10,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "ATP Челленджер. Вилья-Мария. Квалификация": {
+      "events": 18,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1099,
+      "valid_match_labels": 12
+    },
+    "ATP Челленджер. Гуанчжоу": {
+      "events": 29,
+      "game_examples": 20,
+      "point_examples": 94,
+      "set_examples": 4075,
+      "valid_match_labels": 29
+    },
+    "ATP Челленджер. Гуанчжоу. Квалификация": {
+      "events": 18,
+      "game_examples": 20,
+      "point_examples": 101,
+      "set_examples": 2267,
+      "valid_match_labels": 18
+    },
+    "ATP Челленджер. Гуаякиль": {
+      "events": 31,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3489,
+      "valid_match_labels": 30
+    },
+    "ATP Челленджер. Гуаякиль. Квалификация": {
+      "events": 15,
+      "game_examples": 49,
+      "point_examples": 223,
+      "set_examples": 1592,
+      "valid_match_labels": 15
+    },
+    "ATP Челленджер. Кали": {
+      "events": 29,
+      "game_examples": 35,
+      "point_examples": 148,
+      "set_examples": 4076,
+      "valid_match_labels": 29
+    },
+    "ATP Челленджер. Кали. Квалификация": {
+      "events": 18,
+      "game_examples": 55,
+      "point_examples": 285,
+      "set_examples": 1952,
+      "valid_match_labels": 18
+    },
+    "ATP Челленджер. Катания": {
+      "events": 29,
+      "game_examples": 24,
+      "point_examples": 119,
+      "set_examples": 3709,
+      "valid_match_labels": 29
+    },
+    "ATP Челленджер. Коста-ду-Сауипе": {
+      "events": 10,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "ATP Челленджер. Коста-ду-Сауипе. Квалификация": {
+      "events": 7,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 290,
+      "valid_match_labels": 7
+    },
+    "ATP Челленджер. Лиссабон": {
+      "events": 30,
+      "game_examples": 55,
+      "point_examples": 309,
+      "set_examples": 3698,
+      "valid_match_labels": 30
+    },
+    "ATP Челленджер. Лиссабон. Квалификация": {
+      "events": 15,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1895,
+      "valid_match_labels": 15
+    },
+    "ATP Челленджер. Майя": {
+      "events": 31,
+      "game_examples": 62,
+      "point_examples": 297,
+      "set_examples": 3819,
+      "valid_match_labels": 31
+    },
+    "ATP Челленджер. Нинбо": {
+      "events": 31,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 4407,
+      "valid_match_labels": 31
+    },
+    "ATP Челленджер. Нинбо. Квалификация": {
+      "events": 16,
+      "game_examples": 19,
+      "point_examples": 110,
+      "set_examples": 2139,
+      "valid_match_labels": 16
+    },
+    "ATP Челленджер. Ольбия": {
+      "events": 28,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3415,
+      "valid_match_labels": 28
+    },
+    "ATP Челленджер. Роан": {
+      "events": 29,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3696,
+      "valid_match_labels": 29
+    },
+    "ATP Челленджер. Санта-Крус 2": {
+      "events": 30,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3608,
+      "valid_match_labels": 30
+    },
+    "ATP Челленджер. Санта-Крус 2. Квалификация": {
+      "events": 3,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 8,
+      "valid_match_labels": 3
+    },
+    "ATP Челленджер. Сеул": {
+      "events": 31,
+      "game_examples": 32,
+      "point_examples": 153,
+      "set_examples": 3345,
+      "valid_match_labels": 31
+    },
+    "ATP Челленджер. Сеул. Квалификация": {
+      "events": 12,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1303,
+      "valid_match_labels": 12
+    },
+    "ATP Челленджер. Су-Фолс": {
+      "events": 32,
+      "game_examples": 14,
+      "point_examples": 57,
+      "set_examples": 3943,
+      "valid_match_labels": 31
+    },
+    "ATP Челленджер. Су-Фолс. Квалификация": {
+      "events": 18,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2476,
+      "valid_match_labels": 18
+    },
+    "ATP Челленджер. Тайбэй": {
+      "events": 11,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "ATP Челленджер. Тайбэй. Квалификация": {
+      "events": 18,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1181,
+      "valid_match_labels": 12
+    },
+    "ATP Челленджер. Таранто": {
+      "events": 11,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "ATP Челленджер. Таранто. Квалификация": {
+      "events": 19,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1242,
+      "valid_match_labels": 12
+    },
+    "ATP Челленджер. Флоренция": {
+      "events": 31,
+      "game_examples": 31,
+      "point_examples": 160,
+      "set_examples": 4167,
+      "valid_match_labels": 31
+    },
+    "ATP Челленджер. Флоренция. Квалификация": {
+      "events": 14,
+      "game_examples": 19,
+      "point_examples": 88,
+      "set_examples": 1786,
+      "valid_match_labels": 14
+    },
+    "ATP Челленджер. Форт-Уэрт": {
+      "events": 29,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3915,
+      "valid_match_labels": 29
+    },
+    "ATP Челленджер. Форт-Уэрт. Квалификация": {
+      "events": 18,
+      "game_examples": 79,
+      "point_examples": 343,
+      "set_examples": 2769,
+      "valid_match_labels": 18
+    },
+    "ATP Челленджер. Цзинань": {
+      "events": 31,
+      "game_examples": 16,
+      "point_examples": 77,
+      "set_examples": 3862,
+      "valid_match_labels": 31
+    },
+    "ATP Челленджер. Цзинань. Квалификация": {
+      "events": 3,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 379,
+      "valid_match_labels": 3
+    },
+    "ATP Челленджер. Шарлоттсвилл": {
+      "events": 10,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "ATP Челленджер. Шарлоттсвилл. Квалификация": {
+      "events": 16,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 728,
+      "valid_match_labels": 9
+    },
+    "ATP. Алматы. Хард": {
+      "events": 25,
+      "game_examples": 147,
+      "point_examples": 699,
+      "set_examples": 3523,
+      "valid_match_labels": 25
+    },
+    "ATP. Алматы. Хард. Квалификация": {
+      "events": 12,
+      "game_examples": 103,
+      "point_examples": 464,
+      "set_examples": 1609,
+      "valid_match_labels": 12
+    },
+    "ATP. Базель. Хард": {
+      "events": 31,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 4236,
+      "valid_match_labels": 31
+    },
+    "ATP. Базель. Хард. Квалификация": {
+      "events": 11,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1426,
+      "valid_match_labels": 11
+    },
+    "ATP. Брюссель. Хард": {
+      "events": 25,
+      "game_examples": 21,
+      "point_examples": 109,
+      "set_examples": 3236,
+      "valid_match_labels": 25
+    },
+    "ATP. Брюссель. Хард. Квалификация": {
+      "events": 12,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1821,
+      "valid_match_labels": 12
+    },
+    "ATP. Вена. Хард": {
+      "events": 31,
+      "game_examples": 36,
+      "point_examples": 181,
+      "set_examples": 3570,
+      "valid_match_labels": 31
+    },
+    "ATP. Вена. Хард. Квалификация": {
+      "events": 9,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1155,
+      "valid_match_labels": 9
+    },
+    "ATP. Лион. Хард": {
+      "events": 27,
+      "game_examples": 34,
+      "point_examples": 148,
+      "set_examples": 3895,
+      "valid_match_labels": 27
+    },
+    "ATP. Лион. Хард. Квалификация": {
+      "events": 12,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1786,
+      "valid_match_labels": 12
+    },
+    "ATP. Париж. Хард": {
+      "events": 24,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "ATP. Париж. Хард. Квалификация": {
+      "events": 21,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2923,
+      "valid_match_labels": 21
+    },
+    "ATP. Шанхай. Хард": {
+      "events": 15,
+      "game_examples": 41,
+      "point_examples": 187,
+      "set_examples": 2086,
+      "valid_match_labels": 15
+    },
+    "UTR Pro. Женщины. Колумбия (Миссури)": {
+      "events": 21,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1021,
+      "valid_match_labels": 20
+    },
+    "UTR Pro. Женщины. Ноксвилл": {
+      "events": 33,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 33,
+      "valid_match_labels": 33
+    },
+    "UTR Pro. Женщины. Словакия": {
+      "events": 32,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 732,
+      "valid_match_labels": 31
+    },
+    "UTR Pro. Мужчины. Индия": {
+      "events": 29,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 610,
+      "valid_match_labels": 27
+    },
+    "UTR Pro. Мужчины. Конкорд": {
+      "events": 3,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 6,
+      "valid_match_labels": 3
+    },
+    "UTR Pro. Мужчины. Ноксвилл": {
+      "events": 39,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 37,
+      "valid_match_labels": 37
+    },
+    "UTR Pro. Мужчины. Словакия": {
+      "events": 40,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 338,
+      "valid_match_labels": 40
+    },
+    "UTR Pro. Мужчины. Филадельфия": {
+      "events": 45,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2010,
+      "valid_match_labels": 40
+    },
+    "UTR Pro. Мужчины. Япония": {
+      "events": 7,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "WTA 125K. Кали. Квалификация": {
+      "events": 5,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 379,
+      "valid_match_labels": 3
+    },
+    "WTA 125K. Керетаро": {
+      "events": 28,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3230,
+      "valid_match_labels": 27
+    },
+    "WTA 125K. Керетаро. Квалификация": {
+      "events": 10,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 981,
+      "valid_match_labels": 10
+    },
+    "WTA 125K. Куритиба": {
+      "events": 31,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3569,
+      "valid_match_labels": 31
+    },
+    "WTA 125K. Куритиба. Квалификация": {
+      "events": 3,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 252,
+      "valid_match_labels": 3
+    },
+    "WTA 125K. Курмайер": {
+      "events": 31,
+      "game_examples": 17,
+      "point_examples": 60,
+      "set_examples": 3522,
+      "valid_match_labels": 30
+    },
+    "WTA 125K. Курмайер. Квалификация": {
+      "events": 7,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 871,
+      "valid_match_labels": 7
+    },
+    "WTA 125K. Лиссабон": {
+      "events": 27,
+      "game_examples": 32,
+      "point_examples": 158,
+      "set_examples": 3326,
+      "valid_match_labels": 27
+    },
+    "WTA 125K. Луанда": {
+      "events": 12,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "WTA 125K. Луанда. Квалификация": {
+      "events": 6,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 346,
+      "valid_match_labels": 3
+    },
+    "WTA 125K. Мальорка": {
+      "events": 26,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3147,
+      "valid_match_labels": 26
+    },
+    "WTA 125K. Роверето": {
+      "events": 27,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3004,
+      "valid_match_labels": 27
+    },
+    "WTA. Гонконг. Хард": {
+      "events": 18,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "WTA. Гонконг. Хард. Квалификация": {
+      "events": 12,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1307,
+      "valid_match_labels": 12
+    },
+    "WTA. Гуанчжоу. Хард": {
+      "events": 31,
+      "game_examples": 77,
+      "point_examples": 395,
+      "set_examples": 4132,
+      "valid_match_labels": 30
+    },
+    "WTA. Гуанчжоу. Хард. Квалификация": {
+      "events": 16,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2089,
+      "valid_match_labels": 16
+    },
+    "WTA. Нинбо. Хард": {
+      "events": 27,
+      "game_examples": 84,
+      "point_examples": 419,
+      "set_examples": 3156,
+      "valid_match_labels": 26
+    },
+    "WTA. Нинбо. Хард. Квалификация": {
+      "events": 18,
+      "game_examples": 84,
+      "point_examples": 424,
+      "set_examples": 1772,
+      "valid_match_labels": 18
+    },
+    "WTA. Осака. Хард": {
+      "events": 31,
+      "game_examples": 61,
+      "point_examples": 292,
+      "set_examples": 3686,
+      "valid_match_labels": 31
+    },
+    "WTA. Осака. Хард. Квалификация": {
+      "events": 18,
+      "game_examples": 22,
+      "point_examples": 122,
+      "set_examples": 2014,
+      "valid_match_labels": 18
+    },
+    "WTA. Токио. Хард": {
+      "events": 27,
+      "game_examples": 143,
+      "point_examples": 712,
+      "set_examples": 3518,
+      "valid_match_labels": 26
+    },
+    "WTA. Токио. Хард. Квалификация": {
+      "events": 15,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1831,
+      "valid_match_labels": 15
+    },
+    "WTA. Ухань. Хард": {
+      "events": 43,
+      "game_examples": 96,
+      "point_examples": 466,
+      "set_examples": 6065,
+      "valid_match_labels": 43
+    },
+    "WTA. Ченнай. Хард": {
+      "events": 18,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "WTA. Ченнай. Хард. Квалификация": {
+      "events": 11,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1388,
+      "valid_match_labels": 11
+    },
+    "World Tennis. Женщины. Австралия": {
+      "events": 60,
+      "game_examples": 112,
+      "point_examples": 542,
+      "set_examples": 7023,
+      "valid_match_labels": 60
+    },
+    "World Tennis. Женщины. Австралия. Квалификация": {
+      "events": 15,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1583,
+      "valid_match_labels": 15
+    },
+    "World Tennis. Женщины. Аргентина": {
+      "events": 30,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3135,
+      "valid_match_labels": 30
+    },
+    "World Tennis. Женщины. Аргентина. Квалификация": {
+      "events": 13,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 599,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Женщины. Бразилия": {
+      "events": 58,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 6167,
+      "valid_match_labels": 57
+    },
+    "World Tennis. Женщины. Бразилия. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 420,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Женщины. Великобритания": {
+      "events": 31,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3702,
+      "valid_match_labels": 31
+    },
+    "World Tennis. Женщины. Венгрия. Квалификация": {
+      "events": 7,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "World Tennis. Женщины. Германия": {
+      "events": 31,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3584,
+      "valid_match_labels": 31
+    },
+    "World Tennis. Женщины. Германия. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 746,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Женщины. Глазго": {
+      "events": 31,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3502,
+      "valid_match_labels": 31
+    },
+    "World Tennis. Женщины. Глазго. Квалификация": {
+      "events": 20,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2344,
+      "valid_match_labels": 20
+    },
+    "World Tennis. Женщины. Греция": {
+      "events": 30,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3132,
+      "valid_match_labels": 30
+    },
+    "World Tennis. Женщины. Греция. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 844,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Женщины. Египет": {
+      "events": 88,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 10761,
+      "valid_match_labels": 87
+    },
+    "World Tennis. Женщины. Египет. Квалификация": {
+      "events": 20,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2206,
+      "valid_match_labels": 20
+    },
+    "World Tennis. Женщины. Инчхон. Квалификация": {
+      "events": 7,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "World Tennis. Женщины. Ираклион": {
+      "events": 7,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "World Tennis. Женщины. Ираклион. Квалификация": {
+      "events": 23,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1334,
+      "valid_match_labels": 15
+    },
+    "World Tennis. Женщины. Испания": {
+      "events": 30,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3447,
+      "valid_match_labels": 30
+    },
+    "World Tennis. Женщины. Испания. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1011,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Женщины. Италия": {
+      "events": 62,
+      "game_examples": 46,
+      "point_examples": 241,
+      "set_examples": 7382,
+      "valid_match_labels": 61
+    },
+    "World Tennis. Женщины. Италия. Квалификация": {
+      "events": 15,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1784,
+      "valid_match_labels": 15
+    },
+    "World Tennis. Женщины. Квебек": {
+      "events": 31,
+      "game_examples": 45,
+      "point_examples": 210,
+      "set_examples": 3997,
+      "valid_match_labels": 30
+    },
+    "World Tennis. Женщины. Квебек. Квалификация": {
+      "events": 6,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 10,
+      "valid_match_labels": 6
+    },
+    "World Tennis. Женщины. Китай": {
+      "events": 87,
+      "game_examples": 62,
+      "point_examples": 319,
+      "set_examples": 9966,
+      "valid_match_labels": 87
+    },
+    "World Tennis. Женщины. Китай. Квалификация": {
+      "events": 36,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3747,
+      "valid_match_labels": 36
+    },
+    "World Tennis. Женщины. Мальта": {
+      "events": 31,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2901,
+      "valid_match_labels": 31
+    },
+    "World Tennis. Женщины. Мальта. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 929,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Женщины. Молдова": {
+      "events": 31,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3594,
+      "valid_match_labels": 31
+    },
+    "World Tennis. Женщины. Морелия": {
+      "events": 27,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2342,
+      "valid_match_labels": 27
+    },
+    "World Tennis. Женщины. Морелия. Квалификация": {
+      "events": 2,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 241,
+      "valid_match_labels": 2
+    },
+    "World Tennis. Женщины. Нью-Браунфелс": {
+      "events": 31,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3546,
+      "valid_match_labels": 31
+    },
+    "World Tennis. Женщины. Нью-Браунфелс. Квалификация": {
+      "events": 18,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1959,
+      "valid_match_labels": 18
+    },
+    "World Tennis. Женщины. Остин": {
+      "events": 29,
+      "game_examples": 100,
+      "point_examples": 474,
+      "set_examples": 3809,
+      "valid_match_labels": 29
+    },
+    "World Tennis. Женщины. Остин. Квалификация": {
+      "events": 23,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3058,
+      "valid_match_labels": 23
+    },
+    "World Tennis. Женщины. Пакистан": {
+      "events": 19,
+      "game_examples": 12,
+      "point_examples": 52,
+      "set_examples": 2068,
+      "valid_match_labels": 18
+    },
+    "World Tennis. Женщины. Петанж. Квалификация": {
+      "events": 21,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1316,
+      "valid_match_labels": 16
+    },
+    "World Tennis. Женщины. Португалия": {
+      "events": 29,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3303,
+      "valid_match_labels": 29
+    },
+    "World Tennis. Женщины. Португалия. Квалификация": {
+      "events": 7,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 704,
+      "valid_match_labels": 7
+    },
+    "World Tennis. Женщины. Пуатье": {
+      "events": 32,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3257,
+      "valid_match_labels": 31
+    },
+    "World Tennis. Женщины. Пуатье. Квалификация": {
+      "events": 15,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1628,
+      "valid_match_labels": 15
+    },
+    "World Tennis. Женщины. Рексем": {
+      "events": 31,
+      "game_examples": 17,
+      "point_examples": 87,
+      "set_examples": 3922,
+      "valid_match_labels": 31
+    },
+    "World Tennis. Женщины. Рексем. Квалификация": {
+      "events": 24,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3001,
+      "valid_match_labels": 24
+    },
+    "World Tennis. Женщины. США": {
+      "events": 59,
+      "game_examples": 137,
+      "point_examples": 694,
+      "set_examples": 6607,
+      "valid_match_labels": 58
+    },
+    "World Tennis. Женщины. США. Квалификация": {
+      "events": 15,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1480,
+      "valid_match_labels": 15
+    },
+    "World Tennis. Женщины. США. Норман": {
+      "events": 32,
+      "game_examples": 40,
+      "point_examples": 178,
+      "set_examples": 3656,
+      "valid_match_labels": 31
+    },
+    "World Tennis. Женщины. США. Норман. Квалификация": {
+      "events": 10,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 928,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Женщины. США. Самтер": {
+      "events": 33,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3670,
+      "valid_match_labels": 31
+    },
+    "World Tennis. Женщины. США. Самтер. Квалификация": {
+      "events": 7,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 739,
+      "valid_match_labels": 7
+    },
+    "World Tennis. Женщины. Сагеней": {
+      "events": 29,
+      "game_examples": 31,
+      "point_examples": 151,
+      "set_examples": 3688,
+      "valid_match_labels": 29
+    },
+    "World Tennis. Женщины. Сагеней. Квалификация": {
+      "events": 21,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2909,
+      "valid_match_labels": 21
+    },
+    "World Tennis. Женщины. Сингапур": {
+      "events": 54,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 6030,
+      "valid_match_labels": 54
+    },
+    "World Tennis. Женщины. Сингапур. Квалификация": {
+      "events": 15,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1504,
+      "valid_match_labels": 15
+    },
+    "World Tennis. Женщины. Стамбул": {
+      "events": 30,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3465,
+      "valid_match_labels": 30
+    },
+    "World Tennis. Женщины. Стамбул. Квалификация": {
+      "events": 18,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1757,
+      "valid_match_labels": 18
+    },
+    "World Tennis. Женщины. Стара-Загора": {
+      "events": 30,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3399,
+      "valid_match_labels": 29
+    },
+    "World Tennis. Женщины. Торонто": {
+      "events": 31,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3686,
+      "valid_match_labels": 31
+    },
+    "World Tennis. Женщины. Торонто. Квалификация": {
+      "events": 23,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2174,
+      "valid_match_labels": 23
+    },
+    "World Tennis. Женщины. Тунис": {
+      "events": 92,
+      "game_examples": 212,
+      "point_examples": 915,
+      "set_examples": 10921,
+      "valid_match_labels": 91
+    },
+    "World Tennis. Женщины. Тунис. Квалификация": {
+      "events": 23,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2311,
+      "valid_match_labels": 23
+    },
+    "World Tennis. Женщины. Уамантла. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 424,
+      "valid_match_labels": 5
+    },
+    "World Tennis. Женщины. Хорватия": {
+      "events": 62,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 6545,
+      "valid_match_labels": 61
+    },
+    "World Tennis. Женщины. Хорватия. Квалификация": {
+      "events": 15,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1664,
+      "valid_match_labels": 15
+    },
+    "World Tennis. Женщины. Чехия": {
+      "events": 29,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3353,
+      "valid_match_labels": 29
+    },
+    "World Tennis. Женщины. Чехия. Квалификация": {
+      "events": 13,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 657,
+      "valid_match_labels": 6
+    },
+    "World Tennis. Женщины. Швеция": {
+      "events": 29,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3460,
+      "valid_match_labels": 29
+    },
+    "World Tennis. Женщины. Швеция. Квалификация": {
+      "events": 19,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2059,
+      "valid_match_labels": 19
+    },
+    "World Tennis. Женщины. Шербур-ан-Котантен": {
+      "events": 31,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3451,
+      "valid_match_labels": 31
+    },
+    "World Tennis. Женщины. Шербур-ан-Котантен. Квалификация": {
+      "events": 22,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2610,
+      "valid_match_labels": 22
+    },
+    "World Tennis. Женщины. Эдмонд": {
+      "events": 30,
+      "game_examples": 67,
+      "point_examples": 353,
+      "set_examples": 4029,
+      "valid_match_labels": 30
+    },
+    "World Tennis. Женщины. Эдмонд. Квалификация": {
+      "events": 17,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 963,
+      "valid_match_labels": 17
+    },
+    "World Tennis. Женщины. Япония. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "World Tennis. Мужчины Ангола. Квалификация": {
+      "events": 2,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 172,
+      "valid_match_labels": 2
+    },
+    "World Tennis. Мужчины.  США. Норман": {
+      "events": 32,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3547,
+      "valid_match_labels": 30
+    },
+    "World Tennis. Мужчины. Австралия": {
+      "events": 61,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 6607,
+      "valid_match_labels": 60
+    },
+    "World Tennis. Мужчины. Австралия. Квалификация": {
+      "events": 16,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1185,
+      "valid_match_labels": 16
+    },
+    "World Tennis. Мужчины. Ангола": {
+      "events": 57,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 5760,
+      "valid_match_labels": 57
+    },
+    "World Tennis. Мужчины. Бермуды": {
+      "events": 29,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 117,
+      "valid_match_labels": 28
+    },
+    "World Tennis. Мужчины. Бермуды. Квалификация": {
+      "events": 6,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 6,
+      "valid_match_labels": 6
+    },
+    "World Tennis. Мужчины. Бразилия": {
+      "events": 84,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 10033,
+      "valid_match_labels": 83
+    },
+    "World Tennis. Мужчины. Бразилия. Квалификация": {
+      "events": 33,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3077,
+      "valid_match_labels": 33
+    },
+    "World Tennis. Мужчины. Великобритания": {
+      "events": 63,
+      "game_examples": 26,
+      "point_examples": 153,
+      "set_examples": 7404,
+      "valid_match_labels": 61
+    },
+    "World Tennis. Мужчины. Великобритания. Квалификация": {
+      "events": 44,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 5193,
+      "valid_match_labels": 44
+    },
+    "World Tennis. Мужчины. Венгрия": {
+      "events": 30,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3817,
+      "valid_match_labels": 30
+    },
+    "World Tennis. Мужчины. Германия": {
+      "events": 25,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3429,
+      "valid_match_labels": 25
+    },
+    "World Tennis. Мужчины. Греция": {
+      "events": 91,
+      "game_examples": 19,
+      "point_examples": 80,
+      "set_examples": 9713,
+      "valid_match_labels": 89
+    },
+    "World Tennis. Мужчины. Греция. Квалификация": {
+      "events": 23,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2428,
+      "valid_match_labels": 23
+    },
+    "World Tennis. Мужчины. Египет": {
+      "events": 79,
+      "game_examples": 80,
+      "point_examples": 389,
+      "set_examples": 9473,
+      "valid_match_labels": 79
+    },
+    "World Tennis. Мужчины. Египет. Квалификация": {
+      "events": 21,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2298,
+      "valid_match_labels": 21
+    },
+    "World Tennis. Мужчины. Индия": {
+      "events": 61,
+      "game_examples": 211,
+      "point_examples": 1079,
+      "set_examples": 7240,
+      "valid_match_labels": 61
+    },
+    "World Tennis. Мужчины. Индия. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 916,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Мужчины. Италия": {
+      "events": 90,
+      "game_examples": 25,
+      "point_examples": 106,
+      "set_examples": 10272,
+      "valid_match_labels": 89
+    },
+    "World Tennis. Мужчины. Италия. Квалификация": {
+      "events": 19,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2287,
+      "valid_match_labels": 19
+    },
+    "World Tennis. Мужчины. Канада. Квалификация": {
+      "events": 1,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 1
+    },
+    "World Tennis. Мужчины. Китай": {
+      "events": 57,
+      "game_examples": 85,
+      "point_examples": 384,
+      "set_examples": 6218,
+      "valid_match_labels": 57
+    },
+    "World Tennis. Мужчины. Китай. Квалификация": {
+      "events": 6,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 616,
+      "valid_match_labels": 6
+    },
+    "World Tennis. Мужчины. Мальта": {
+      "events": 28,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3347,
+      "valid_match_labels": 28
+    },
+    "World Tennis. Мужчины. Мальта. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 864,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Мужчины. Мексика": {
+      "events": 30,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3084,
+      "valid_match_labels": 30
+    },
+    "World Tennis. Мужчины. Мексика. Квалификация": {
+      "events": 6,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 524,
+      "valid_match_labels": 6
+    },
+    "World Tennis. Мужчины. США": {
+      "events": 29,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3310,
+      "valid_match_labels": 29
+    },
+    "World Tennis. Мужчины. США. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 895,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Мужчины. США. Лас-Вегас": {
+      "events": 31,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3601,
+      "valid_match_labels": 30
+    },
+    "World Tennis. Мужчины. США. Лас-Вегас. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 829,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Мужчины. США. Лексингтон": {
+      "events": 29,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 3405,
+      "valid_match_labels": 29
+    },
+    "World Tennis. Мужчины. США. Лексингтон. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 952,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Мужчины. США. Норман. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 921,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Мужчины. США. Остин": {
+      "events": 30,
+      "game_examples": 37,
+      "point_examples": 176,
+      "set_examples": 3813,
+      "valid_match_labels": 30
+    },
+    "World Tennis. Мужчины. США. Остин. Квалификация": {
+      "events": 8,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 934,
+      "valid_match_labels": 8
+    },
+    "World Tennis. Мужчины. Сингапур": {
+      "events": 58,
+      "game_examples": 38,
+      "point_examples": 174,
+      "set_examples": 6797,
+      "valid_match_labels": 58
+    },
+    "World Tennis. Мужчины. Сингапур. Квалификация": {
+      "events": 26,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2437,
+      "valid_match_labels": 26
+    },
+    "World Tennis. Мужчины. Тунис": {
+      "events": 87,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 9453,
+      "valid_match_labels": 86
+    },
+    "World Tennis. Мужчины. Тунис. Квалификация": {
+      "events": 22,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2495,
+      "valid_match_labels": 22
+    },
+    "World Tennis. Мужчины. Узбекистан": {
+      "events": 27,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2861,
+      "valid_match_labels": 27
+    },
+    "World Tennis. Мужчины. Узбекистан. Квалификация": {
+      "events": 4,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 150,
+      "valid_match_labels": 4
+    },
+    "World Tennis. Мужчины. Франция": {
+      "events": 29,
+      "game_examples": 18,
+      "point_examples": 77,
+      "set_examples": 3820,
+      "valid_match_labels": 29
+    },
+    "World Tennis. Мужчины. Франция. Квалификация": {
+      "events": 20,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2079,
+      "valid_match_labels": 20
+    },
+    "World Tennis. Мужчины. Хорватия": {
+      "events": 48,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 5748,
+      "valid_match_labels": 48
+    },
+    "World Tennis. Мужчины. Хорватия. Квалификация": {
+      "events": 14,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1622,
+      "valid_match_labels": 14
+    },
+    "World Tennis. Мужчины. Эквадор": {
+      "events": 20,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 2735,
+      "valid_match_labels": 20
+    },
+    "World Tennis. Мужчины. Эквадор. Квалификация": {
+      "events": 6,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 12,
+      "valid_match_labels": 6
+    },
+    "World Tennis. Мужчины. Япония": {
+      "events": 61,
+      "game_examples": 65,
+      "point_examples": 322,
+      "set_examples": 7046,
+      "valid_match_labels": 61
+    },
+    "World Tennis. Мужчины. Япония. Квалификация": {
+      "events": 16,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 1534,
+      "valid_match_labels": 16
+    },
+    "unknown": {
+      "events": 12,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 0
+    },
+    "Открытый турнир Лига Про. Мужчины. Балашиха": {
+      "events": 40,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 4691,
+      "valid_match_labels": 40
+    },
+    "Теннис. Турнир": {
+      "events": 24,
+      "game_examples": 0,
+      "point_examples": 0,
+      "set_examples": 0,
+      "valid_match_labels": 24
+    }
+  },
+  "by_discipline": {
+    "singles": {
+      "events": 5575,
+      "game_examples": 3013,
+      "point_examples": 14556,
+      "set_examples": 570934,
+      "valid_match_labels": 5275
+    }
+  },
+  "by_tour": {
+    "atp": {
+      "events": 385,
+      "game_examples": 382,
+      "point_examples": 1788,
+      "set_examples": 31266,
+      "valid_match_labels": 355
+    },
+    "challenger": {
+      "events": 807,
+      "game_examples": 530,
+      "point_examples": 2564,
+      "set_examples": 87386,
+      "valid_match_labels": 709
+    },
+    "itf": {
+      "events": 172,
+      "game_examples": 1011,
+      "point_examples": 4857,
+      "set_examples": 21118,
+      "valid_match_labels": 172
+    },
+    "unknown": {
+      "events": 3713,
+      "game_examples": 474,
+      "point_examples": 2299,
+      "set_examples": 377579,
+      "valid_match_labels": 3599
+    },
+    "wta": {
+      "events": 498,
+      "game_examples": 616,
+      "point_examples": 3048,
+      "set_examples": 53585,
+      "valid_match_labels": 440
+    }
+  },
+  "candidate_targets": {
+    "game": {
+      "class_a": 1522,
+      "class_b": 1491,
+      "eligible_matches": 5575,
+      "labelled_matches": 147,
+      "observed_examples": 349,
+      "parsed_labels": 6928,
+      "retrospective_examples": 6644,
+      "training_examples": 3013
+    },
+    "match": {
+      "class_a": 2507,
+      "class_b": 2349,
+      "eligible_matches": 5575,
+      "labelled_matches": 4856,
+      "observed_examples": 0,
+      "parsed_labels": 5275,
+      "retrospective_examples": 0,
+      "training_examples": 4856
+    },
+    "point": {
+      "class_a": 7345,
+      "class_b": 7211,
+      "eligible_matches": 5575,
+      "labelled_matches": 147,
+      "observed_examples": 1851,
+      "parsed_labels": 37042,
+      "retrospective_examples": 35193,
+      "training_examples": 14556
+    },
+    "set": {
+      "class_a": 291253,
+      "class_b": 279681,
+      "eligible_matches": 5575,
+      "labelled_matches": 5103,
+      "observed_examples": 5,
+      "parsed_labels": 12090,
+      "retrospective_examples": 348,
+      "training_examples": 570934
+    }
+  },
+  "dataset_contract": "tennis_odds_free_v2",
+  "example_filter": {
+    "candidate_examples": 593359,
+    "rejected_feature_examples": 1892,
+    "usable_examples": 591467
+  },
+  "exclusions": {
+    "ambiguous_point_transition": 1739,
+    "conflicting_source_labels": 32,
+    "doubles": 1336,
+    "invalid_terminal_game": 21,
+    "no_pre_result_live_snapshot": 263,
+    "non_numeric_fonbet_id": 359,
+    "official_pbp_set_score_conflict": 19,
+    "official_result_not_finished": 292,
+    "point_side_order_unknown": 18483,
+    "result_after_audit_cutoff": 8,
+    "set_result_time_unknown": 143,
+    "set_side_order_unknown": 3413,
+    "set_winner_disagrees_with_score": 8
+  },
+  "feature_availability": {
+    "allowed_player_prior_examples": 551578,
+    "allowed_serve_prior_examples": 580576,
+    "certified_examples": 591467,
+    "checked_examples": 591467,
+    "contract_defaulted_examples": 0,
+    "contract_version": "tennis_odds_free_v2",
+    "exclusions": {},
+    "feature_value_missing_field_counts": {},
+    "feature_values_materialized_examples": 591467,
+    "feature_values_missing_examples": 0,
+    "fully_source_observed_examples": 8143,
+    "point_in_time_definition": "certified means every source-backed feature is available by the snapshot; a documented contract prior or explicit unknown value is allowed only when its missingness/sample-weight representation is part of the feature contract",
+    "resolution_counts": {
+      "event_format:late_unknown_allowed": 427928,
+      "event_format:observed": 2823,
+      "event_format:unknown_allowed": 160716,
+      "event_state:observed_snapshot": 591467,
+      "player_metrics.a:observed_snapshot": 102446,
+      "player_metrics.a:unknown_player_history_v1": 489021,
+      "player_metrics.b:observed_snapshot": 103876,
+      "player_metrics.b:unknown_player_history_v1": 487591,
+      "serve_metrics.a:metric_snapshot": 38074,
+      "serve_metrics.a:unknown_serve_history_v1": 553393,
+      "serve_metrics.b:metric_snapshot": 33422,
+      "serve_metrics.b:unknown_serve_history_v1": 558045
+    },
+    "source_groups": {
+      "event_format": {
+        "available": 2823,
+        "contract_defaulted": 0,
+        "explicitly_unknown": 588644,
+        "missing_or_unverifiable": 0
+      },
+      "event_state": {
+        "available": 591467,
+        "contract_defaulted": 0,
+        "explicitly_unknown": 0,
+        "missing_or_unverifiable": 0
+      },
+      "player_metrics": {
+        "available": 591467,
+        "contract_defaulted": 0,
+        "explicitly_unknown": 0,
+        "missing_or_unverifiable": 0
+      },
+      "serve_metrics_a": {
+        "available": 591467,
+        "contract_defaulted": 0,
+        "explicitly_unknown": 0,
+        "missing_or_unverifiable": 0
+      },
+      "serve_metrics_b": {
+        "available": 591467,
+        "contract_defaulted": 0,
+        "explicitly_unknown": 0,
+        "missing_or_unverifiable": 0
+      }
+    },
+    "uncertified_examples": 0
+  },
+  "generated_at": "2026-11-02T03:58:49.680310+00:00",
+  "history_link_schema": "provider_scoped_links_v2",
+  "match_exclusions_manifest": {
+    "content_type": "jsonl",
+    "path": "/tmp/neurobet_census/output/checkpoint/final/tennis_match_target_diagnostics_137a7ad7c1e2.jsonl",
+    "rows": 7270,
+    "sha256": "137a7ad7c1e23a72e5273dcf40a9b339f060cb78692ca8119f48349fb2e13f3f"
+  },
+  "point_history": {
+    "availability_unknown_documents": 0,
+    "availability_unknown_versions": 0,
+    "confirmed_outcomes_total": null,
+    "current_links": 425,
+    "direct_api_links": 68,
+    "documents_linked": 7212,
+    "documents_total": 238638,
+    "global_history_scan_status": "document_and_version_counts_complete_jsonb_outcome_scan_deferred",
+    "linked_fonbet_events": 438,
+    "parsed_versions_linked": 7212,
+    "parsed_versions_total": 238804,
+    "source_matches_total": 231644
+  },
+  "rejected_example_reasons_by_target": {
+    "game": {},
+    "match": {
+      "feature_value_missing:games_a": 45,
+      "feature_value_missing:games_b": 45,
+      "feature_value_missing:is_tiebreak": 45,
+      "feature_value_missing:points_a": 45,
+      "feature_value_missing:points_b": 45,
+      "feature_value_missing:server_a": 45,
+      "feature_value_missing:server_b": 45,
+      "feature_value_missing:server_unknown": 45,
+      "feature_value_missing:sets_a": 45,
+      "feature_value_missing:sets_b": 45
+    },
+    "point": {},
+    "set": {
+      "feature_value_missing:games_a": 1847,
+      "feature_value_missing:games_b": 1847,
+      "feature_value_missing:is_tiebreak": 1847,
+      "feature_value_missing:points_a": 1847,
+      "feature_value_missing:points_b": 1847,
+      "feature_value_missing:server_a": 1847,
+      "feature_value_missing:server_b": 1847,
+      "feature_value_missing:server_unknown": 1847,
+      "feature_value_missing:sets_a": 1847,
+      "feature_value_missing:sets_b": 1847
+    }
+  },
+  "rejected_feature_examples_manifest": {
+    "examples": 1892,
+    "logical_digest": "0d5524a7e859762952b1b42f98273c81f2997d39a77ec2fcbf0f2550c9c82f97",
+    "path": "/tmp/neurobet_census/output/checkpoint/final/rejected_features/tennis_training_examples_0d5524a7e859.jsonl",
+    "sha256": "dc1632599050ef4b882feeaa7f6e4d8c7b5291838b7a2b444e7e1bb03ead2ddd"
+  },
+  "result_time_evidence": {
+    "exact_terminal_score_snapshots": 4469,
+    "labels_after_audit_cutoff": 8,
+    "snapshot_rows_returned": 4469,
+    "snapshots_preceding_metadata_time": 4194,
+    "sources": {
+      "fonbet_exact_final_score_snapshot": 4469,
+      "fonbet_official_result_metadata": 663,
+      "unavailable": 143
+    },
+    "unknown_valid_results": 143
+  },
+  "snapshot_source_coverage": {
+    "allowed_player_prior_examples": 3344285,
+    "allowed_serve_prior_examples": 3504331,
+    "certified_examples": 3567915,
+    "checked_examples": 3567915,
+    "checked_snapshots": 3567915,
+    "contract_defaulted_examples": 0,
+    "exclusions": {},
+    "fully_source_observed_examples": 47874,
+    "resolution_counts": {
+      "event_format:late_unknown_allowed": 2517868,
+      "event_format:observed": 21396,
+      "event_format:unknown_allowed": 1028651,
+      "event_state:observed_snapshot": 3567915,
+      "player_metrics.a:observed_snapshot": 612857,
+      "player_metrics.a:unknown_player_history_v1": 2955058,
+      "player_metrics.b:observed_snapshot": 627309,
+      "player_metrics.b:unknown_player_history_v1": 2940606,
+      "serve_metrics.a:metric_snapshot": 238432,
+      "serve_metrics.a:unknown_serve_history_v1": 3329483,
+      "serve_metrics.b:metric_snapshot": 211714,
+      "serve_metrics.b:unknown_serve_history_v1": 3356201
+    },
+    "skipped_outside_source_scope": 769236,
+    "source_groups": {
+      "event_format": {
+        "available": 21396,
+        "contract_defaulted": 0,
+        "explicitly_unknown": 3546519,
+        "missing_or_unverifiable": 0
+      },
+      "event_state": {
+        "available": 3567915,
+        "contract_defaulted": 0,
+        "missing_or_unverifiable": 0
+      },
+      "player_metrics": {
+        "allowed_prior": 3344285,
+        "available": 223630,
+        "contract_defaulted": 0,
+        "missing_or_unverifiable": 0
+      },
+      "serve_metrics_a": {
+        "allowed_prior": 3329483,
+        "available": 238432,
+        "contract_defaulted": 0,
+        "missing_or_unverifiable": 0
+      },
+      "serve_metrics_b": {
+        "allowed_prior": 3356201,
+        "available": 211714,
+        "contract_defaulted": 0,
+        "missing_or_unverifiable": 0
+      }
+    },
+    "uncertified_examples": 0
+  },
+  "source_scope": "numeric Fonbet finished tennis singles events; target-specific PIT",
+  "target_diagnostics": {
+    "game": {
+      "secondary_exclusions": {
+        "label_received_after_validation_boundary": 85
+      },
+      "stage_exclusions": {
+        "doubles": 1336,
+        "feature_certified_candidate": 147,
+        "history_not_authoritative": 136,
+        "match_result_invalid": 300,
+        "no_confirmed_source_link": 4829,
+        "no_snapshot_aligned_label": 1,
+        "non_numeric_fonbet_id": 359,
+        "result_after_audit_cutoff": 8,
+        "unknown_side_order": 154
+      },
+      "unique_matches_with_causal_train_labels_by_fold": [
+        29,
+        79,
+        79,
+        79
+      ],
+      "unique_matches_with_feature_certified_labels": 147,
+      "unique_matches_with_parsed_labels": 302,
+      "unique_matches_with_snapshot_aligned_labels": 147
+    },
+    "match": {
+      "secondary_exclusions": {
+        "label_received_after_validation_boundary": 177,
+        "label_time_unknown": 15
+      },
+      "stage_exclusions": {
+        "doubles": 1336,
+        "feature_certified_candidate": 4796,
+        "incomplete_state": 45,
+        "label_time_unknown": 15,
+        "match_result_invalid": 300,
+        "no_snapshot_aligned_label": 411,
+        "non_numeric_fonbet_id": 359,
+        "result_after_audit_cutoff": 8
+      },
+      "unique_matches_with_causal_train_labels_by_fold": [
+        2217,
+        2644,
+        3041,
+        3395
+      ],
+      "unique_matches_with_feature_certified_labels": 4811,
+      "unique_matches_with_parsed_labels": 5267,
+      "unique_matches_with_snapshot_aligned_labels": 4856
+    },
+    "point": {
+      "secondary_exclusions": {
+        "label_received_after_validation_boundary": 90
+      },
+      "stage_exclusions": {
+        "ambiguous_transition": 1,
+        "doubles": 1336,
+        "feature_certified_candidate": 147,
+        "history_not_authoritative": 136,
+        "match_result_invalid": 300,
+        "no_confirmed_source_link": 4829,
+        "non_numeric_fonbet_id": 359,
+        "result_after_audit_cutoff": 8,
+        "unknown_side_order": 154
+      },
+      "unique_matches_with_causal_train_labels_by_fold": [
+        26,
+        70,
+        70,
+        70
+      ],
+      "unique_matches_with_feature_certified_labels": 147,
+      "unique_matches_with_parsed_labels": 302,
+      "unique_matches_with_snapshot_aligned_labels": 147
+    },
+    "set": {
+      "secondary_exclusions": {
+        "incomplete_state": 1471,
+        "label_received_after_validation_boundary": 258
+      },
+      "stage_exclusions": {
+        "doubles": 1336,
+        "feature_certified_candidate": 4796,
+        "incomplete_state": 307,
+        "label_time_unknown": 143,
+        "match_result_invalid": 300,
+        "no_snapshot_aligned_label": 21,
+        "non_numeric_fonbet_id": 359,
+        "result_after_audit_cutoff": 8
+      },
+      "unique_matches_with_causal_train_labels_by_fold": [
+        2163,
+        2609,
+        2995,
+        3340
+      ],
+      "unique_matches_with_feature_certified_labels": 4796,
+      "unique_matches_with_parsed_labels": 5267,
+      "unique_matches_with_snapshot_aligned_labels": 5103
+    }
+  },
+  "targets": {
+    "game": {
+      "class_a": 1522,
+      "class_b": 1491,
+      "eligible_matches": 5575,
+      "labelled_matches": 147,
+      "observed_examples": 349,
+      "parsed_labels": 6928,
+      "retrospective_examples": 6644,
+      "training_examples": 3013
+    },
+    "match": {
+      "class_a": 2480,
+      "class_b": 2331,
+      "eligible_matches": 5575,
+      "labelled_matches": 4811,
+      "observed_examples": 0,
+      "parsed_labels": 5275,
+      "retrospective_examples": 0,
+      "training_examples": 4811
+    },
+    "point": {
+      "class_a": 7345,
+      "class_b": 7211,
+      "eligible_matches": 5575,
+      "labelled_matches": 147,
+      "observed_examples": 1851,
+      "parsed_labels": 37042,
+      "retrospective_examples": 35193,
+      "training_examples": 14556
+    },
+    "set": {
+      "class_a": 290320,
+      "class_b": 278767,
+      "eligible_matches": 5575,
+      "labelled_matches": 4796,
+      "observed_examples": 5,
+      "parsed_labels": 12090,
+      "retrospective_examples": 348,
+      "training_examples": 569087
+    }
+  },
+  "tour_classification_sources": {
+    "flashscore_match_archive": 247,
+    "fonbet_competition_name": 1615,
+    "unknown": 3713
+  },
+  "training_examples_manifest": {
+    "examples": 591467,
+    "logical_digest": "09463002f0ff84f8bebc87b411a06d808dcf418f09e06305ff3440391870200f",
+    "path": "/tmp/neurobet_census/output/checkpoint/final/tennis_training_examples_09463002f0ff.jsonl",
+    "sha256": "50dee8ff52ace8e595e2a334165d9c8bc067a665f465108b8e409adfc6babd59"
+  },
+  "training_gate": {
+    "base_coverage_status": "insufficient",
+    "chronology_policy": "official_result_source_time_or_exact_previously_observed_final_score_snapshot",
+    "chronology_timestamp_missing_matches": 15,
+    "coverage_by_target": {
+      "game": {
+        "aligned_unique_matches": 147,
+        "both_classes_by_fold": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "feature_certified_unique_matches": 147,
+        "holdout_both_classes": true,
+        "holdout_deficit": 192,
+        "holdout_matches": 8,
+        "initial_train_deficit": 471,
+        "initial_train_matches": 29,
+        "validation_deficits_by_fold": [
+          68,
+          90,
+          90,
+          97
+        ],
+        "validation_matches_by_fold": [
+          32,
+          10,
+          10,
+          3
+        ]
+      },
+      "match": {
+        "aligned_unique_matches": 4811,
+        "both_classes_by_fold": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "feature_certified_unique_matches": 4811,
+        "holdout_both_classes": true,
+        "holdout_deficit": 0,
+        "holdout_matches": 963,
+        "initial_train_deficit": 0,
+        "initial_train_matches": 2217,
+        "validation_deficits_by_fold": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "validation_matches_by_fold": [
+          385,
+          385,
+          385,
+          385
+        ]
+      },
+      "point": {
+        "aligned_unique_matches": 147,
+        "both_classes_by_fold": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "feature_certified_unique_matches": 147,
+        "holdout_both_classes": true,
+        "holdout_deficit": 192,
+        "holdout_matches": 8,
+        "initial_train_deficit": 474,
+        "initial_train_matches": 26,
+        "validation_deficits_by_fold": [
+          68,
+          90,
+          90,
+          97
+        ],
+        "validation_matches_by_fold": [
+          32,
+          10,
+          10,
+          3
+        ]
+      },
+      "set": {
+        "aligned_unique_matches": 4796,
+        "both_classes_by_fold": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "feature_certified_unique_matches": 4796,
+        "holdout_both_classes": true,
+        "holdout_deficit": 0,
+        "holdout_matches": 963,
+        "initial_train_deficit": 0,
+        "initial_train_matches": 2163,
+        "validation_deficits_by_fold": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "validation_matches_by_fold": [
+          385,
+          385,
+          385,
+          385
+        ]
+      }
+    },
+    "manifest": {
+      "dataset_digest": "b388cb119377c760614c30fd975691e42a068ca858cda3f53b4455dde1f7da83",
+      "development_matches": 3848,
+      "holdout_matches": 963,
+      "holdout_quality_metrics_opened": false,
+      "matches": 4811,
+      "path": "/tmp/neurobet_census/output/checkpoint/final/tennis_training_manifest.json"
+    },
+    "manifest_result_availability_certified": true,
+    "point_in_time_certified": true,
+    "reasons": [
+      "base_target_coverage_or_both_classes_missing",
+      "walk_forward_or_holdout_minimums_not_met"
+    ],
+    "required_per_target": {
+      "both_classes": true,
+      "each_validation_window_matches": 100,
+      "holdout_matches": 200,
+      "initial_train_matches": 500,
+      "point_in_time_clean": true
+    },
+    "result_availability_unknown_matches": 143,
+    "result_time_sources": {
+      "fonbet_exact_final_score_snapshot": 4469,
+      "fonbet_official_result_metadata": 663,
+      "unavailable": 143
+    },
+    "scheduled_time_used_as_chronology": 0,
+    "status": "blocked",
+    "unknown_result_time_policy": "retain evaluation candidates; purge unknown-time labels from causal training",
+    "walk_forward": {
+      "game": {
+        "development_matches": 3848,
+        "folds": [
+          {
+            "fold": 1,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-21T14:39:57.074296+00:00",
+              "latest_train_label_available_at": "2026-10-21T13:58:29.099868+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 29,
+              "class_a": 29,
+              "class_b": 29,
+              "matches": 29,
+              "meets_match_minimum": false
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 2308,
+              "class_a": 84,
+              "class_b": 83,
+              "matches": 84,
+              "meets_match_minimum": false
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 84,
+              "cutoff": "2026-10-21T14:39:57.074296+00:00",
+              "eligible_matches": 29,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 55,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 0
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 32,
+              "class_b": 32,
+              "matches": 32,
+              "meets_match_minimum": false
+            }
+          },
+          {
+            "fold": 2,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-23T11:01:21.576265+00:00",
+              "latest_train_label_available_at": "2026-10-23T02:38:49.220890+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 79,
+              "class_a": 79,
+              "class_b": 79,
+              "matches": 79,
+              "meets_match_minimum": false
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 2693,
+              "class_a": 116,
+              "class_b": 115,
+              "matches": 116,
+              "meets_match_minimum": false
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 116,
+              "cutoff": "2026-10-23T11:01:21.576265+00:00",
+              "eligible_matches": 79,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 37,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 0
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 10,
+              "class_b": 10,
+              "matches": 10,
+              "meets_match_minimum": false
+            }
+          },
+          {
+            "fold": 3,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-26T03:27:22.489133+00:00",
+              "latest_train_label_available_at": "2026-10-23T02:38:49.220890+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 79,
+              "class_a": 79,
+              "class_b": 79,
+              "matches": 79,
+              "meets_match_minimum": false
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 3078,
+              "class_a": 126,
+              "class_b": 125,
+              "matches": 126,
+              "meets_match_minimum": false
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 126,
+              "cutoff": "2026-10-26T03:27:22.489133+00:00",
+              "eligible_matches": 79,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 47,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 0
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 10,
+              "class_b": 10,
+              "matches": 10,
+              "meets_match_minimum": false
+            }
+          },
+          {
+            "fold": 4,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-27T16:04:24.070326+00:00",
+              "latest_train_label_available_at": "2026-10-23T02:38:49.220890+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 79,
+              "class_a": 79,
+              "class_b": 79,
+              "matches": 79,
+              "meets_match_minimum": false
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 3463,
+              "class_a": 136,
+              "class_b": 135,
+              "matches": 136,
+              "meets_match_minimum": false
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 136,
+              "cutoff": "2026-10-27T16:04:24.070326+00:00",
+              "eligible_matches": 79,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 57,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 0
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 3,
+              "class_b": 3,
+              "matches": 3,
+              "meets_match_minimum": false
+            }
+          }
+        ],
+        "folds_meet_minimums": false,
+        "holdout": {
+          "both_classes": true,
+          "candidate_matches": 963,
+          "class_a": 8,
+          "class_b": 8,
+          "matches": 8,
+          "meets_match_minimum": false
+        },
+        "holdout_meets_minimums": false,
+        "manifest_matches": 4811,
+        "matches_with_labels_on_manifest_timeline": 147
+      },
+      "match": {
+        "development_matches": 3848,
+        "folds": [
+          {
+            "fold": 1,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-21T14:01:44.056235+00:00",
+              "latest_train_label_available_at": "2026-10-21T13:59:58.794344+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 2217,
+              "class_a": 1140,
+              "class_b": 1077,
+              "matches": 2217,
+              "meets_match_minimum": true
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 2308,
+              "class_a": 1189,
+              "class_b": 1119,
+              "matches": 2308,
+              "meets_match_minimum": true
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 2308,
+              "cutoff": "2026-10-21T14:01:44.056235+00:00",
+              "eligible_matches": 2217,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 76,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 15
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 194,
+              "class_b": 191,
+              "matches": 385,
+              "meets_match_minimum": true
+            }
+          },
+          {
+            "fold": 2,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-23T08:40:03.792681+00:00",
+              "latest_train_label_available_at": "2026-10-23T08:39:16.347366+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 2644,
+              "class_a": 1364,
+              "class_b": 1280,
+              "matches": 2644,
+              "meets_match_minimum": true
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 2693,
+              "class_a": 1383,
+              "class_b": 1310,
+              "matches": 2693,
+              "meets_match_minimum": true
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 2693,
+              "cutoff": "2026-10-23T08:40:03.792681+00:00",
+              "eligible_matches": 2644,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 34,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 15
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 195,
+              "class_b": 190,
+              "matches": 385,
+              "meets_match_minimum": true
+            }
+          },
+          {
+            "fold": 3,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-25T20:57:02.679384+00:00",
+              "latest_train_label_available_at": "2026-10-25T20:46:37.309399+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 3041,
+              "class_a": 1560,
+              "class_b": 1481,
+              "matches": 3041,
+              "meets_match_minimum": true
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 3078,
+              "class_a": 1578,
+              "class_b": 1500,
+              "matches": 3078,
+              "meets_match_minimum": true
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 3078,
+              "cutoff": "2026-10-25T20:57:02.679384+00:00",
+              "eligible_matches": 3041,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 22,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 15
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 221,
+              "class_b": 164,
+              "matches": 385,
+              "meets_match_minimum": true
+            }
+          },
+          {
+            "fold": 4,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-27T10:07:34.909543+00:00",
+              "latest_train_label_available_at": "2026-10-27T10:06:52.109991+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 3395,
+              "class_a": 1761,
+              "class_b": 1634,
+              "matches": 3395,
+              "meets_match_minimum": true
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 3463,
+              "class_a": 1799,
+              "class_b": 1664,
+              "matches": 3463,
+              "meets_match_minimum": true
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 3463,
+              "cutoff": "2026-10-27T10:07:34.909543+00:00",
+              "eligible_matches": 3395,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 53,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 15
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 199,
+              "class_b": 186,
+              "matches": 385,
+              "meets_match_minimum": true
+            }
+          }
+        ],
+        "folds_meet_minimums": true,
+        "holdout": {
+          "both_classes": true,
+          "candidate_matches": 963,
+          "class_a": 482,
+          "class_b": 481,
+          "matches": 963,
+          "meets_match_minimum": true
+        },
+        "holdout_meets_minimums": true,
+        "manifest_matches": 4811,
+        "matches_with_labels_on_manifest_timeline": 4811
+      },
+      "point": {
+        "development_matches": 3848,
+        "folds": [
+          {
+            "fold": 1,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-21T14:39:57.074296+00:00",
+              "latest_train_label_available_at": "2026-10-21T13:58:29.099868+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 26,
+              "class_a": 26,
+              "class_b": 26,
+              "matches": 26,
+              "meets_match_minimum": false
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 2308,
+              "class_a": 84,
+              "class_b": 84,
+              "matches": 84,
+              "meets_match_minimum": false
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 84,
+              "cutoff": "2026-10-21T14:39:57.074296+00:00",
+              "eligible_matches": 26,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 58,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 0
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 32,
+              "class_b": 32,
+              "matches": 32,
+              "meets_match_minimum": false
+            }
+          },
+          {
+            "fold": 2,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-23T11:05:44.605717+00:00",
+              "latest_train_label_available_at": "2026-10-23T02:05:22.499638+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 70,
+              "class_a": 70,
+              "class_b": 70,
+              "matches": 70,
+              "meets_match_minimum": false
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 2693,
+              "class_a": 116,
+              "class_b": 116,
+              "matches": 116,
+              "meets_match_minimum": false
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 116,
+              "cutoff": "2026-10-23T11:05:44.605717+00:00",
+              "eligible_matches": 70,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 46,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 0
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 10,
+              "class_b": 10,
+              "matches": 10,
+              "meets_match_minimum": false
+            }
+          },
+          {
+            "fold": 3,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-26T03:27:22.489133+00:00",
+              "latest_train_label_available_at": "2026-10-23T02:05:22.499638+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 70,
+              "class_a": 70,
+              "class_b": 70,
+              "matches": 70,
+              "meets_match_minimum": false
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 3078,
+              "class_a": 126,
+              "class_b": 126,
+              "matches": 126,
+              "meets_match_minimum": false
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 126,
+              "cutoff": "2026-10-26T03:27:22.489133+00:00",
+              "eligible_matches": 70,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 56,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 0
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 10,
+              "class_b": 10,
+              "matches": 10,
+              "meets_match_minimum": false
+            }
+          },
+          {
+            "fold": 4,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-27T16:07:37.849838+00:00",
+              "latest_train_label_available_at": "2026-10-23T02:05:22.499638+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 70,
+              "class_a": 70,
+              "class_b": 70,
+              "matches": 70,
+              "meets_match_minimum": false
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 3463,
+              "class_a": 136,
+              "class_b": 136,
+              "matches": 136,
+              "meets_match_minimum": false
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 136,
+              "cutoff": "2026-10-27T16:07:37.849838+00:00",
+              "eligible_matches": 70,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 66,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 0
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 3,
+              "class_b": 3,
+              "matches": 3,
+              "meets_match_minimum": false
+            }
+          }
+        ],
+        "folds_meet_minimums": false,
+        "holdout": {
+          "both_classes": true,
+          "candidate_matches": 963,
+          "class_a": 8,
+          "class_b": 8,
+          "matches": 8,
+          "meets_match_minimum": false
+        },
+        "holdout_meets_minimums": false,
+        "manifest_matches": 4811,
+        "matches_with_labels_on_manifest_timeline": 147
+      },
+      "set": {
+        "development_matches": 3848,
+        "folds": [
+          {
+            "fold": 1,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-21T14:01:44.056235+00:00",
+              "latest_train_label_available_at": "2026-10-21T13:59:58.794344+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 2163,
+              "class_a": 1409,
+              "class_b": 1364,
+              "matches": 2163,
+              "meets_match_minimum": true
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 2308,
+              "class_a": 1496,
+              "class_b": 1443,
+              "matches": 2293,
+              "meets_match_minimum": true
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 2293,
+              "cutoff": "2026-10-21T14:01:44.056235+00:00",
+              "eligible_matches": 2163,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 130,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 0
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 253,
+              "class_b": 252,
+              "matches": 385,
+              "meets_match_minimum": true
+            }
+          },
+          {
+            "fold": 2,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-23T08:40:03.792681+00:00",
+              "latest_train_label_available_at": "2026-10-23T08:39:16.347366+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 2609,
+              "class_a": 1709,
+              "class_b": 1646,
+              "matches": 2609,
+              "meets_match_minimum": true
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 2693,
+              "class_a": 1749,
+              "class_b": 1695,
+              "matches": 2678,
+              "meets_match_minimum": true
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 2678,
+              "cutoff": "2026-10-23T08:40:03.792681+00:00",
+              "eligible_matches": 2609,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 69,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 0
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 257,
+              "class_b": 242,
+              "matches": 385,
+              "meets_match_minimum": true
+            }
+          },
+          {
+            "fold": 3,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-25T20:57:02.679384+00:00",
+              "latest_train_label_available_at": "2026-10-25T20:46:37.309399+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 2995,
+              "class_a": 1963,
+              "class_b": 1889,
+              "matches": 2995,
+              "meets_match_minimum": true
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 3078,
+              "class_a": 2006,
+              "class_b": 1937,
+              "matches": 3063,
+              "meets_match_minimum": true
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 3063,
+              "cutoff": "2026-10-25T20:57:02.679384+00:00",
+              "eligible_matches": 2995,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 68,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 0
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 274,
+              "class_b": 219,
+              "matches": 385,
+              "meets_match_minimum": true
+            }
+          },
+          {
+            "fold": 4,
+            "temporal_precedence": {
+              "earliest_validation_forecast_at": "2026-10-27T10:07:34.909543+00:00",
+              "latest_train_label_available_at": "2026-10-27T10:06:52.109991+00:00",
+              "missing_train_label_times": 0,
+              "missing_validation_forecast_times": 0,
+              "passed": true
+            },
+            "train": {
+              "both_classes": true,
+              "candidate_matches": 3340,
+              "class_a": 2205,
+              "class_b": 2093,
+              "matches": 3340,
+              "meets_match_minimum": true
+            },
+            "train_candidates": {
+              "both_classes": true,
+              "candidate_matches": 3463,
+              "class_a": 2280,
+              "class_b": 2156,
+              "matches": 3448,
+              "meets_match_minimum": true
+            },
+            "training_filter": {
+              "candidate_labelled_matches": 3448,
+              "cutoff": "2026-10-27T10:07:34.909543+00:00",
+              "eligible_matches": 3340,
+              "missing_validation_forecast_times": 0,
+              "purged_future_label_matches": 108,
+              "purged_no_validation_boundary_matches": 0,
+              "purged_unknown_label_time_matches": 0
+            },
+            "validation": {
+              "both_classes": true,
+              "candidate_matches": 385,
+              "class_a": 257,
+              "class_b": 241,
+              "matches": 385,
+              "meets_match_minimum": true
+            }
+          }
+        ],
+        "folds_meet_minimums": true,
+        "holdout": {
+          "both_classes": true,
+          "candidate_matches": 963,
+          "class_a": 617,
+          "class_b": 635,
+          "matches": 963,
+          "meets_match_minimum": true
+        },
+        "holdout_meets_minimums": true,
+        "manifest_matches": 4811,
+        "matches_with_labels_on_manifest_timeline": 4796
+      }
+    },
+    "windows_evaluated": true
+  }
+}

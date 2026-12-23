@@ -1,0 +1,181 @@
+{
+  "active_model": {
+    "model_name": "tennis_independent_boosting",
+    "sport_code": "tennis",
+    "version_tag": "tennis_v1.0.0"
+  },
+  "by_market": {
+    "match_winner": {
+      "accuracy": 0.375,
+      "brier_selected_side": 0.397002,
+      "calibration_bins": [
+        {
+          "decisions": 2,
+          "mean_probability": 0.66005,
+          "observed_win_rate": 1.0,
+          "predicted_probability_range": "0.6-0.7"
+        },
+        {
+          "decisions": 4,
+          "mean_probability": 0.737475,
+          "observed_win_rate": 0.0,
+          "predicted_probability_range": "0.7-0.8"
+        },
+        {
+          "decisions": 1,
+          "mean_probability": 0.8694,
+          "observed_win_rate": 0.0,
+          "predicted_probability_range": "0.8-0.9"
+        },
+        {
+          "decisions": 1,
+          "mean_probability": 0.9119,
+          "observed_win_rate": 1.0,
+          "predicted_probability_range": "0.9-1.0"
+        }
+      ],
+      "correct": 3,
+      "decisions": 8,
+      "log_loss_selected_side": 1.041742,
+      "unique_matches": 8
+    },
+    "set_winner:2": {
+      "accuracy": 0.4,
+      "brier_selected_side": 0.425135,
+      "calibration_bins": [
+        {
+          "decisions": 1,
+          "mean_probability": 0.6838,
+          "observed_win_rate": 1.0,
+          "predicted_probability_range": "0.6-0.7"
+        },
+        {
+          "decisions": 3,
+          "mean_probability": 0.7448,
+          "observed_win_rate": 0.666667,
+          "predicted_probability_range": "0.7-0.8"
+        },
+        {
+          "decisions": 6,
+          "mean_probability": 0.8279,
+          "observed_win_rate": 0.166667,
+          "predicted_probability_range": "0.8-0.9"
+        }
+      ],
+      "correct": 4,
+      "decisions": 10,
+      "log_loss_selected_side": 1.137386,
+      "unique_matches": 10
+    }
+  },
+  "by_market_and_game_stage": {
+    "match_winner": {
+      "stage_unknown": {
+        "accuracy": 0.375,
+        "brier_selected_side": 0.397002,
+        "calibration_bins": [
+          {
+            "decisions": 2,
+            "mean_probability": 0.66005,
+            "observed_win_rate": 1.0,
+            "predicted_probability_range": "0.6-0.7"
+          },
+          {
+            "decisions": 4,
+            "mean_probability": 0.737475,
+            "observed_win_rate": 0.0,
+            "predicted_probability_range": "0.7-0.8"
+          },
+          {
+            "decisions": 1,
+            "mean_probability": 0.8694,
+            "observed_win_rate": 0.0,
+            "predicted_probability_range": "0.8-0.9"
+          },
+          {
+            "decisions": 1,
+            "mean_probability": 0.9119,
+            "observed_win_rate": 1.0,
+            "predicted_probability_range": "0.9-1.0"
+          }
+        ],
+        "correct": 3,
+        "decisions": 8,
+        "log_loss_selected_side": 1.041742,
+        "unique_matches": 8
+      }
+    },
+    "set_winner:2": {
+      "set2": {
+        "accuracy": 0.4,
+        "brier_selected_side": 0.425135,
+        "calibration_bins": [
+          {
+            "decisions": 1,
+            "mean_probability": 0.6838,
+            "observed_win_rate": 1.0,
+            "predicted_probability_range": "0.6-0.7"
+          },
+          {
+            "decisions": 3,
+            "mean_probability": 0.7448,
+            "observed_win_rate": 0.666667,
+            "predicted_probability_range": "0.7-0.8"
+          },
+          {
+            "decisions": 6,
+            "mean_probability": 0.8279,
+            "observed_win_rate": 0.166667,
+            "predicted_probability_range": "0.8-0.9"
+          }
+        ],
+        "correct": 4,
+        "decisions": 10,
+        "log_loss_selected_side": 1.137386,
+        "unique_matches": 10
+      }
+    }
+  },
+  "generated_at": "2026-11-01T18:49:56.574211+00:00",
+  "limitations": [
+    "This is live committed-side accuracy, not an all-snapshot probability score.",
+    "Brier and log loss are computed for the selected side only.",
+    "Historical feature vectors are not available for pre-provenance rows; those stages are reported as unknown unless the set market names its set.",
+    "Confidence intervals must resample whole matches; this report gives point estimates only."
+  ],
+  "overall": {
+    "accuracy": 0.388889,
+    "brier_selected_side": 0.412631,
+    "calibration_bins": [
+      {
+        "decisions": 3,
+        "mean_probability": 0.667967,
+        "observed_win_rate": 1.0,
+        "predicted_probability_range": "0.6-0.7"
+      },
+      {
+        "decisions": 7,
+        "mean_probability": 0.740614,
+        "observed_win_rate": 0.285714,
+        "predicted_probability_range": "0.7-0.8"
+      },
+      {
+        "decisions": 7,
+        "mean_probability": 0.833829,
+        "observed_win_rate": 0.142857,
+        "predicted_probability_range": "0.8-0.9"
+      },
+      {
+        "decisions": 1,
+        "mean_probability": 0.9119,
+        "observed_win_rate": 1.0,
+        "predicted_probability_range": "0.9-1.0"
+      }
+    ],
+    "correct": 7,
+    "decisions": 18,
+    "log_loss_selected_side": 1.094877,
+    "unique_matches": 14
+  },
+  "scope": "settled live model journal; pending/void excluded; each model-market-event row counted once"
+}

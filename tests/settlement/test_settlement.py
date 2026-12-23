@@ -225,6 +225,36 @@ def test_event_result_matcher_marks_finished():
         session.close()
 
 
+def test_result_fallback_rejects_wrong_tournament_and_side_order():
+    from bankroll.settlement import EventResultMatcher
+
+    result = CanonicalMatchResult(
+        source_event_id="68879146", sport_code="tennis",
+        tournament="ATP Challenger. Olbia. Qualification",
+        participant_a="Kravchenko G", participant_b="Mazur D",
+        final_score="2:0 (6-3 7-6)", winner="player_a", status="FINISHED",
+    )
+    assert not EventResultMatcher._fallback_identity_matches(
+        "Мазур Д", "Кравченко Г", "World Tennis. Мужчины. Мальта",
+        datetime(2026, 11, 1, 9, 0, tzinfo=timezone.utc), result,
+    )
+
+
+def test_result_fallback_without_source_match_date_fails_closed():
+    from bankroll.settlement import EventResultMatcher
+
+    result = CanonicalMatchResult(
+        source_event_id="different-results-feed-id", sport_code="tennis",
+        tournament="World Tennis. Мужчины. Мальта",
+        participant_a="Мазур Д", participant_b="Кравченко Г",
+        final_score="0:2 (4-6 6-7)", winner="player_b", status="FINISHED",
+    )
+    assert not EventResultMatcher._fallback_identity_matches(
+        "Мазур Д", "Кравченко Г", "World Tennis. Мужчины. Мальта",
+        datetime(2026, 11, 1, 9, 0, tzinfo=timezone.utc), result,
+    )
+
+
 def test_event_result_corrections_keep_append_only_a_to_b_to_a_history():
     """The pure history primitive preserves corrections and suppresses adjacent repeats."""
     base = CanonicalMatchResult(

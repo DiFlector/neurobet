@@ -201,14 +201,16 @@ class AsyncStreamConsumerGroup:
                 raise
 
     async def is_completed(self, idempotency_key: str) -> bool:
-        redis_key = f"{IDEMPOTENCY_KEY_PREFIX}{idempotency_key}"
+        # Each consumer group owns its projection. A priority live group and
+        # the durable history group must both process the same source message.
+        redis_key = f"{IDEMPOTENCY_KEY_PREFIX}{self.group_name}:{idempotency_key}"
         val = await self.client.get(redis_key)
         if isinstance(val, bytes):
             val = val.decode("utf-8")
         return val == "DONE"
 
     async def mark_completed(self, idempotency_key: str) -> None:
-        redis_key = f"{IDEMPOTENCY_KEY_PREFIX}{idempotency_key}"
+        redis_key = f"{IDEMPOTENCY_KEY_PREFIX}{self.group_name}:{idempotency_key}"
         await self.client.set(redis_key, "DONE", ex=self.idempotency_ttl)
 
     async def read_messages(self, count: int = 10, block_ms: Optional[int] = 2000) -> List[Tuple[str, MessageEnvelope]]:

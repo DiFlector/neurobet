@@ -86,6 +86,31 @@ def test_recorded_tape_places_two_confirmations_and_keeps_the_ledger_closed():
     assert "ledger_entries" not in report
 
 
+def test_repeated_identical_recorded_state_does_not_confirm_twice():
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    rows = []
+    for index in range(2):
+        rows.append(
+            {
+                "event_id": "12111111-1111-4111-8111-111111111111",
+                "market": "match_winner",
+                "snapshot_at": (start + timedelta(minutes=index)).isoformat(),
+                "side": "player_a",
+                "probability": 0.62,
+                "odds": 1.70,
+                "edge": 0.054,
+                "winner": "player_a",
+                "fill_code": "",
+                "fill_odds": 1.70,
+                "staleness_sec": 2.0,
+                "feature_vector": {"games_a": 1, "games_b": 0},
+            }
+        )
+    params = next(iter_gate_configs())
+    params.update({"min_edge": 0.02, "min_probability": 0.40, "confirmations": 2, "max_odds_staleness_sec": 15})
+    assert simulate_gates(rows, params)["bets"] == 0
+
+
 def test_edge_below_the_gate_breaks_confirmation():
     start = datetime(2026, 1, 1, tzinfo=timezone.utc)
     rows = []

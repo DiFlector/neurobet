@@ -1,0 +1,1094 @@
+{
+  "mode": "apply",
+  "scanned": 7232,
+  "actions": [
+    {
+      "event_id": "063d52c2-89b5-4f49-9d5b-27b0ba69bba9",
+      "source_event_id": "69484216",
+      "participants": [
+        "Накашима Б",
+        "Берреттини М"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:17.190172Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "ATP. Шанхай. Хард",
+        "final_score": "0:2 (6-7 5-7)",
+        "is_walkover": false,
+        "available_at": "2026-11-01T12:58:49.169532Z",
+        "participant_a": "Берреттини М",
+        "participant_b": "Накашима Б",
+        "schema_version": "1.0.0",
+        "source_event_id": "68731255"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "0ae5a081-75c5-416e-86d6-16d984286df2",
+      "source_event_id": "69355438",
+      "participants": [
+        "Брукс Э / Кливер Х",
+        "Ходжич М / Шебестова И"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-27T20:58:55.621576Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "Теннис. World Tennis. Женщины. Глазго",
+        "final_score": "1:2 (3-6 6-4 4-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-27T20:59:20.456518Z",
+        "participant_a": "Брукс Э",
+        "participant_b": "Шебестова И",
+        "schema_version": "1.0.0",
+        "source_event_id": "2813"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-27T17:13:30.550570Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Глазго. Пары",
+        "final_score": "0:2 (2-6 2-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-27T17:15:33.538095+00:00",
+        "participant_a": "Брукс Э / Кливер Х",
+        "participant_b": "Ходжич М / Шебестова И",
+        "schema_version": "1.0.0",
+        "source_event_id": "69355438"
+      }
+    },
+    {
+      "event_id": "0ccebdfd-2e9c-48ee-b415-7b882a0e20a5",
+      "source_event_id": "69095612",
+      "participants": [
+        "Волков Дмитрий",
+        "Ходор Родион"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-10-19T20:59:20.927991Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "Теннис. Открытый турнир Лига Про. Мужчины. Балашиха",
+        "final_score": "2:1 (6-3 2-6 10-4)",
+        "is_walkover": false,
+        "participant_a": "Ходор Родион",
+        "participant_b": "Волков Дмитрий",
+        "schema_version": "1.0.0",
+        "source_event_id": "2968"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "18d6fcd4-fccb-4ed6-81d7-95d9e829b72e",
+      "source_event_id": "69247950",
+      "participants": [
+        "Попович К / Шиникова И",
+        "Альхуссейн Абдель-азиз Л / Самир С"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-24T14:35:38.921877Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "Теннис. World Tennis. Женщины. Египет",
+        "final_score": "1:2 (3-6 7-6 3-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-24T14:36:09.935590Z",
+        "participant_a": "Попович К",
+        "participant_b": "Самир С",
+        "schema_version": "1.0.0",
+        "source_event_id": "3404"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "19c7a9b7-bc9f-4297-ba72-5445866920a6",
+      "source_event_id": "69024235",
+      "participants": [
+        "Тихачкова Э",
+        "Вюрт Т"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-19T15:11:07.072774Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Хорватия",
+        "final_score": "0:2 (1-6 0-6)",
+        "is_walkover": false,
+        "participant_a": "Тихачкова Э",
+        "participant_b": "Вюрт Т",
+        "schema_version": "1.0.0",
+        "source_event_id": "69024027"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "1accebed-452c-4efb-a59b-89f76982adc1",
+      "source_event_id": "69144752",
+      "participants": [
+        "Чжан Шао",
+        "Тронгчароенчайкул В"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-23T23:52:54.064855Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Мужчины. Китай. Пары",
+        "final_score": "1:2 (7-6 3-6 7-10)",
+        "is_walkover": false,
+        "available_at": "2026-10-22T20:57:53.351605Z",
+        "participant_a": "Тамм К / Чжан Шао",
+        "participant_b": "Чэнь Сяньфэн / Тронгчароенчайкул В",
+        "schema_version": "1.0.0",
+        "source_event_id": "69174168"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-21T20:57:25.062068Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Мужчины. Китай",
+        "final_score": "0:2 (3-6 2-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-21T20:59:42.156580+00:00",
+        "participant_a": "Чжан Шао",
+        "participant_b": "Тронгчароенчайкул В",
+        "schema_version": "1.0.0",
+        "source_event_id": "69144752"
+      }
+    },
+    {
+      "event_id": "1cfe9697-e188-4a45-8d21-7a4e75b040c6",
+      "source_event_id": "68989703",
+      "participants": [
+        "Альхуссейн Абдель-азиз Л / Ибрахим Дж",
+        "Сакко Ф / Вайссо Д"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-16T20:59:13.228996Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "Теннис. World Tennis. Женщины. Египет",
+        "final_score": "1:2 (4-6 7-6 4-6)",
+        "is_walkover": false,
+        "participant_a": "Сакко Ф",
+        "participant_b": "Альхуссейн Абдель-Азиз Л",
+        "schema_version": "1.0.0",
+        "source_event_id": "3294"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "2497f8b6-ee51-4253-b2c4-d9d67bc2a472",
+      "source_event_id": "69208782",
+      "participants": [
+        "Поррас Х-с",
+        "Валес А"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-11-01T18:40:56.981936Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Мужчины. Греция. Пары",
+        "final_score": "2:0 (6-4 6-3)",
+        "is_walkover": false,
+        "available_at": "2026-10-24T14:37:52.034293Z",
+        "participant_a": "Гонсалес-Галино В / Поррас Х-С",
+        "participant_b": "Эрлих А / Валес А",
+        "schema_version": "1.0.0",
+        "source_event_id": "69133901"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-24T14:35:39.590049Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Мужчины. Греция",
+        "final_score": "0:2 (5-7 3-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-24T14:36:39.903029+00:00",
+        "participant_a": "Поррас Х-С",
+        "participant_b": "Валес А",
+        "schema_version": "1.0.0",
+        "source_event_id": "69208782"
+      }
+    },
+    {
+      "event_id": "47e44d4d-7060-4711-a73a-9cd86759d1c3",
+      "source_event_id": "69371270",
+      "participants": [
+        "Стефанини Л",
+        "Аксу Айла"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:13.858369Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "WTA 125K. Самсун",
+        "final_score": "2:1 (7-5 2-6 6-2)",
+        "is_walkover": false,
+        "available_at": "2026-10-30T03:14:29.166639Z",
+        "participant_a": "Аксу Айла",
+        "participant_b": "Стефанини Л",
+        "schema_version": "1.0.0",
+        "source_event_id": "68847780"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-30T02:39:02.530716Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "WTA 125K. Курмайер",
+        "final_score": "1:2 (6-2 4-6 3-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-30T02:40:48.530381+00:00",
+        "participant_a": "Стефанини Л",
+        "participant_b": "Аксу Айла",
+        "schema_version": "1.0.0",
+        "source_event_id": "69371270"
+      }
+    },
+    {
+      "event_id": "4d420455-97d0-4a1c-8e6b-55ca443f1075",
+      "source_event_id": "68989814",
+      "participants": [
+        "Женихова С",
+        "Ковачкова А"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:17.192883Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Бургас",
+        "final_score": "0:2 (2-6 1-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-21T12:15:09.952082Z",
+        "participant_a": "Женихова С",
+        "participant_b": "Ковачкова А",
+        "schema_version": "1.0.0",
+        "source_event_id": "68774703"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "4da7cd6a-ac77-4742-bd78-731771ab0cb7",
+      "source_event_id": "68876774",
+      "participants": [
+        "Соболева А",
+        "Минтехи Дель Ольмо А"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:13.852845Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Бургас",
+        "final_score": "1:2 (7-5 4-6 0-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-21T12:14:59.312426Z",
+        "participant_a": "Соболева А",
+        "participant_b": "Минтехи дель Ольмо А",
+        "schema_version": "1.0.0",
+        "source_event_id": "68846781"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "5e9fb526-0502-491a-a7ac-30218438362b",
+      "source_event_id": "69023923",
+      "participants": [
+        "Мерджетт Ф",
+        "Макк П"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:17.201265Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Мужчины. Греция. Пары",
+        "final_score": "2:1 (6-3 3-6 10-5)",
+        "is_walkover": false,
+        "available_at": "2026-10-21T12:15:12.021947Z",
+        "participant_a": "Мерджетт Ф / Уолтерс М",
+        "participant_b": "Макк П / Перего Дж",
+        "schema_version": "1.0.0",
+        "source_event_id": "68778421"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "6447a097-5c29-45a0-9530-e1cd3ee95a77",
+      "source_event_id": "69164809",
+      "participants": [
+        "Александер Э / Мерсье К",
+        "Акли А / Сиг М"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-10-28T23:08:08.708104Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "Теннис. World Tennis. Женщины. Торонто. Пары",
+        "final_score": "2:0 (6-4 6-4)",
+        "is_walkover": false,
+        "available_at": "2026-10-28T23:08:22.762507Z",
+        "participant_a": "Акли А / Сиг М",
+        "participant_b": "Александер Э / Мерсье К",
+        "schema_version": "1.0.0",
+        "source_event_id": "202"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-22T21:00:24.268682Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Сагеней. Пары",
+        "final_score": "0:2 (1-6 2-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-22T21:00:45.802615+00:00",
+        "participant_a": "Александер Э / Мерсье К",
+        "participant_b": "Акли А / Сиг М",
+        "schema_version": "1.0.0",
+        "source_event_id": "69164809"
+      }
+    },
+    {
+      "event_id": "76974c23-71c0-44f0-8ae4-fcd7055e8c4b",
+      "source_event_id": "69181059",
+      "participants": [
+        "Фернандес Л",
+        "Александрова Е"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:12.521351Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "WTA. Ухань. Хард",
+        "final_score": "1:2 (4-6 6-3 3-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-24T14:42:28.231498Z",
+        "participant_a": "Александрова Е",
+        "participant_b": "Фернандес Л",
+        "schema_version": "1.0.0",
+        "source_event_id": "68837809"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-10-24T14:35:39.590125Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "WTA. Нинбо. Хард",
+        "final_score": "2:1 (4-6 6-2 6-1)",
+        "is_walkover": false,
+        "available_at": "2026-10-24T14:36:40.410396+00:00",
+        "participant_a": "Фернандес Л",
+        "participant_b": "Александрова Е",
+        "schema_version": "1.0.0",
+        "source_event_id": "69181059"
+      }
+    },
+    {
+      "event_id": "7838cb68-b7a1-4736-a05b-c878018ea5b7",
+      "source_event_id": "68839743",
+      "participants": [
+        "Чапкин Александр",
+        "Самакаев Искандер"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-10-13T20:59:39.000549Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "Теннис. Открытый турнир Лига Про. Мужчины. Балашиха",
+        "final_score": "2:1 (5-7 6-3 10-8)",
+        "is_walkover": false,
+        "participant_a": "Самакаев Искандер",
+        "participant_b": "Чапкин Александр",
+        "schema_version": "1.0.0",
+        "source_event_id": "3418"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "8370ab2b-4a15-4448-a7ad-f1da3d124853",
+      "source_event_id": "69345692",
+      "participants": [
+        "Химено Н / Таккар С-п",
+        "Не Сяочуань / Чжоу Миньсюй"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:06.076327Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Сингапур. Квалификация",
+        "final_score": "2:0 (6-3 6-0)",
+        "is_walkover": false,
+        "available_at": "2026-10-28T23:57:44.938403Z",
+        "participant_a": "Чжоу Миньсюй",
+        "participant_b": "Химено Н",
+        "schema_version": "1.0.0",
+        "source_event_id": "69060563"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-28T23:55:42.314573Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Сингапур. Пары",
+        "final_score": "0:2 (2-6 1-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-28T23:56:15.204739+00:00",
+        "participant_a": "Химено Н / Таккар С-П",
+        "participant_b": "Не Сяочуань / Чжоу Миньсюй",
+        "schema_version": "1.0.0",
+        "source_event_id": "69345692"
+      }
+    },
+    {
+      "event_id": "8e7c0042-24f6-4f96-95ba-0485f291f9f1",
+      "source_event_id": "69525174",
+      "participants": [
+        "Зейбот-вильд Т",
+        "Мелигени Родригес-алвеш Ф"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:17.205263Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "ATP Челленджер. Антофагаста",
+        "final_score": "2:0 (6-1 6-4)",
+        "is_walkover": false,
+        "available_at": "2026-11-01T12:59:01.026628Z",
+        "participant_a": "Зейбот-Вильд Т",
+        "participant_b": "Мелигени Родригес-Алвеш Ф",
+        "schema_version": "1.0.0",
+        "source_event_id": "68752138"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "952540a8-041b-4675-87dc-eea5df07eb23",
+      "source_event_id": "69521031",
+      "participants": [
+        "Макдоннелл С",
+        "Гуйо О"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:11.939467Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "UTR Pro. Мужчины. Польша",
+        "final_score": "2:1 (5-7 7-5 7-6)",
+        "is_walkover": false,
+        "available_at": "2026-11-01T12:57:27.914919Z",
+        "participant_a": "Макдоннелл С",
+        "participant_b": "Гуйо О",
+        "schema_version": "1.0.0",
+        "source_event_id": "68901136"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-11-01T12:51:13.285020Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "UTR Pro. Мужчины. Словакия",
+        "final_score": "2:0 (6-4 7-6)",
+        "is_walkover": false,
+        "available_at": "2026-11-01T12:52:02.126535+00:00",
+        "participant_a": "Макдоннелл С",
+        "participant_b": "Гуйо О",
+        "schema_version": "1.0.0",
+        "source_event_id": "69521031"
+      }
+    },
+    {
+      "event_id": "9a8d26bd-6e64-433c-bd05-303b5f9a7404",
+      "source_event_id": "69546906",
+      "participants": [
+        "Ямагути Мэй",
+        "Куламбаева Ж"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-11-01T19:19:48.388175Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "Теннис. WTA. Ченнай. Хард. Квалификация",
+        "final_score": "1:2 (6-3 3-6 6-7)",
+        "is_walkover": false,
+        "available_at": "2026-11-01T19:29:43.884124Z",
+        "participant_a": "Ямагути Мэй",
+        "participant_b": "Куламбаева Ж",
+        "schema_version": "1.0.0",
+        "source_event_id": "3522"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "9c4d0be6-98bb-447e-8c7a-bccd2e7a40e3",
+      "source_event_id": "69130433",
+      "participants": [
+        "Дженнаро К / Марьяни М",
+        "Шастанг-купер А / Тома М"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-10-20T20:57:26.712122Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "Теннис. World Tennis. Женщины. Италия. Квалификация",
+        "final_score": "2:1 (5-7 6-3 10-8)",
+        "is_walkover": false,
+        "participant_a": "Марьяни М",
+        "participant_b": "Тома М",
+        "schema_version": "1.0.0",
+        "source_event_id": "3174"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "9eec67fe-b151-48fa-ad0d-b865a52ae9c0",
+      "source_event_id": "69209657",
+      "participants": [
+        "Масиянская М",
+        "Петкович Анна"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-11-01T18:40:56.712340Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Хорватия",
+        "final_score": "0:2 (3-6 2-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-24T14:37:09.551753Z",
+        "participant_a": "Масиянская М",
+        "participant_b": "Петкович Анна",
+        "schema_version": "1.0.0",
+        "source_event_id": "69155479"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-24T14:35:39.589929Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Хорватия",
+        "final_score": "0:2 (3-6 2-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-24T14:36:39.630597+00:00",
+        "participant_a": "Масиянская М",
+        "participant_b": "Петкович Анна",
+        "schema_version": "1.0.0",
+        "source_event_id": "69209657"
+      }
+    },
+    {
+      "event_id": "a11e0e17-bf1f-4439-9809-79807a2fb174",
+      "source_event_id": "68997421",
+      "participants": [
+        "Акли А",
+        "Арсено А"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-11-01T19:19:50.814024Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Торонто. Пары",
+        "final_score": "0:2 (1-6 6-7)",
+        "is_walkover": false,
+        "available_at": "2026-11-01T11:54:13.149170Z",
+        "participant_a": "Акли А / Сиг М",
+        "participant_b": "Арсено А / Лакасс Р",
+        "schema_version": "1.0.0",
+        "source_event_id": "69489272"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "a7685885-4ec1-4868-8313-507d79b9af66",
+      "source_event_id": "68986993",
+      "participants": [
+        "Кинг Э / Сеггермен Р",
+        "Хара-френд Дж-д / Хо Рэй"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:17.178134Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "ATP Челленджер. Унин 3",
+        "final_score": "2:0 (7-6 6-2)",
+        "is_walkover": false,
+        "available_at": "2026-10-21T12:15:08.494732Z",
+        "participant_a": "Хара-Френд Дж-Д",
+        "participant_b": "Сеггермен Р",
+        "schema_version": "1.0.0",
+        "source_event_id": "68764553"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "abd97e49-1bd0-4ddf-bca0-fe398c2357a1",
+      "source_event_id": "69356073",
+      "participants": [
+        "Гутьеррес О-ж",
+        "Ремонди-паготту В-у"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:11.964625Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Мужчины. Бразилия. Пары",
+        "final_score": "2:1 (7-5 4-6 10-7)",
+        "is_walkover": false,
+        "available_at": "2026-10-27T18:52:09.457779Z",
+        "participant_a": "Коуту-Лоурейру Ж-В / Ремонди-Паготту В-У",
+        "participant_b": "Гутьеррес О-Ж / Клок Д",
+        "schema_version": "1.0.0",
+        "source_event_id": "68921746"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-10-27T18:44:12.669023Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Мужчины. Бразилия",
+        "final_score": "2:0 (7-5 6-3)",
+        "is_walkover": false,
+        "available_at": "2026-10-27T18:45:50.497489+00:00",
+        "participant_a": "Гутьеррес О-Ж",
+        "participant_b": "Ремонди-Паготту В-У",
+        "schema_version": "1.0.0",
+        "source_event_id": "69356073"
+      }
+    },
+    {
+      "event_id": "b3d68b3d-45e2-4ec0-8e37-05c047392bcc",
+      "source_event_id": "69148197",
+      "participants": [
+        "Адамс Джасмин / Додай К",
+        "Стивенс Эми / Томпсон Белла"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:17.175349Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Австралия. Пары",
+        "final_score": "2:1 (6-2 1-6 10-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-22T03:49:00.968180Z",
+        "participant_a": "Стивенс Эми / Томпсон Белла",
+        "participant_b": "Адамс Джасмин / Додай К",
+        "schema_version": "1.0.0",
+        "source_event_id": "68765362"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "bd6a1cb6-7c77-4c19-881d-f9c3be86776a",
+      "source_event_id": "69183801",
+      "participants": [
+        "Паолетти М",
+        "Маццола А"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:17.194918Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Италия",
+        "final_score": "1:2 (4-6 6-1 6-7)",
+        "is_walkover": false,
+        "available_at": "2026-10-22T10:54:11.489080Z",
+        "participant_a": "Паолетти М",
+        "participant_b": "Маццола А",
+        "schema_version": "1.0.0",
+        "source_event_id": "68773782"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-22T10:49:23.614908Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Италия",
+        "final_score": "0:2 (6-7 6-7)",
+        "is_walkover": false,
+        "available_at": "2026-10-22T10:50:13.170826+00:00",
+        "participant_a": "Паолетти М",
+        "participant_b": "Маццола А",
+        "schema_version": "1.0.0",
+        "source_event_id": "69183801"
+      }
+    },
+    {
+      "event_id": "c2916c7e-7802-409a-9bf8-be561dcbbd4d",
+      "source_event_id": "69289231",
+      "participants": [
+        "Ходор Родион",
+        "Касьянов Денис"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-10-25T20:59:35.157221Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "Теннис. Открытый турнир Лига Про. Мужчины. Балашиха",
+        "final_score": "2:1 (6-1 5-7 10-4)",
+        "is_walkover": false,
+        "available_at": "2026-10-25T20:59:57.479875Z",
+        "participant_a": "Касьянов Денис",
+        "participant_b": "Ходор Родион",
+        "schema_version": "1.0.0",
+        "source_event_id": "5017"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "c8584b63-3133-499e-8b8f-55650bd7432b",
+      "source_event_id": "69024283",
+      "participants": [
+        "Цукерман Д / Ромболи Ф",
+        "Янс Я / Флиген Й"
+      ],
+      "action": "quarantine",
+      "reason": "no_exact_source_observation",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:17.204467Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "ATP Челленджер. Вильена. Пары",
+        "final_score": "2:0 (7-5 6-4)",
+        "is_walkover": false,
+        "available_at": "2026-10-21T12:15:13.454310Z",
+        "participant_a": "Цукерман Д / Ромболи Ф",
+        "participant_b": "Янс Я / Флиген Й",
+        "schema_version": "1.0.0",
+        "source_event_id": "68781455"
+      },
+      "replacement": null
+    },
+    {
+      "event_id": "cbccb4d3-49fb-46a9-ad61-96af108cb735",
+      "source_event_id": "69217751",
+      "participants": [
+        "Баррера-агирре И / Леметр Т",
+        "Кумру А / Пашун А"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:17.193472Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Тунис",
+        "final_score": "2:0 (7-5 6-2)",
+        "is_walkover": false,
+        "available_at": "2026-10-24T14:43:02.994208Z",
+        "participant_a": "Леметр Т",
+        "participant_b": "Пашун А",
+        "schema_version": "1.0.0",
+        "source_event_id": "68773911"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-24T14:35:39.605021Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Женщины. Тунис. Пары",
+        "final_score": "0:2 (4-6 1-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-24T14:36:48.834813+00:00",
+        "participant_a": "Баррера-Агирре И / Леметр Т",
+        "participant_b": "Кумру А / Пашун А",
+        "schema_version": "1.0.0",
+        "source_event_id": "69217751"
+      }
+    },
+    {
+      "event_id": "d69f2fa1-f0b1-4135-91ea-4306535da1a9",
+      "source_event_id": "69226747",
+      "participants": [
+        "Гутьеррес О-ж",
+        "Гальярдо Л"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-28T22:03:15.222520Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Мужчины. Бразилия. Пары",
+        "final_score": "0:2 (1-6 1-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-28T20:45:07.241703Z",
+        "participant_a": "Гальярдо Л / Валенте Р",
+        "participant_b": "Брага Б / Гутьеррес О-Ж",
+        "schema_version": "1.0.0",
+        "source_event_id": "69385175"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-10-23T20:53:14.330965Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "World Tennis. Мужчины. Бразилия",
+        "final_score": "0:2 (6-7 1-6)",
+        "is_walkover": false,
+        "available_at": "2026-10-23T20:54:37.642605+00:00",
+        "participant_a": "Гутьеррес О-Ж",
+        "participant_b": "Гальярдо Л",
+        "schema_version": "1.0.0",
+        "source_event_id": "69226747"
+      }
+    },
+    {
+      "event_id": "dc09ad30-506d-46e9-b768-9d8c0e6f1302",
+      "source_event_id": "69449738",
+      "participants": [
+        "Лотсма Н",
+        "Макдоннелл С"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-11-01T18:41:06.081335Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "UTR Pro. Мужчины. Польша",
+        "final_score": "1:2 (6-7 6-3 6-7)",
+        "is_walkover": false,
+        "available_at": "2026-11-01T12:55:41.767960Z",
+        "participant_a": "Лотсма Н",
+        "participant_b": "Макдоннелл С",
+        "schema_version": "1.0.0",
+        "source_event_id": "69062531"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-11-01T11:52:33.620047Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "UTR Pro. Мужчины. Словакия",
+        "final_score": "1:2 (2-6 6-1 6-7)",
+        "is_walkover": false,
+        "available_at": "2026-11-01T11:54:30.017099+00:00",
+        "participant_a": "Лотсма Н",
+        "participant_b": "Макдоннелл С",
+        "schema_version": "1.0.0",
+        "source_event_id": "69449738"
+      }
+    },
+    {
+      "event_id": "dd7aa067-077c-414b-ae9d-69117a5b0fbb",
+      "source_event_id": "69452395",
+      "participants": [
+        "Спурлинг Н",
+        "Бхарадвадж Ш"
+      ],
+      "action": "replace",
+      "reason": "matched_exact_source_id_and_ordered_participants",
+      "previous_result": {
+        "status": "FINISHED",
+        "winner": "player_a",
+        "comments": "",
+        "timestamp": "2026-11-01T11:52:33.626449Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "UTR Pro. Мужчины. Филадельфия",
+        "final_score": "2:0 (6-2 6-0)",
+        "is_walkover": false,
+        "available_at": "2026-11-01T11:54:34.321924Z",
+        "participant_a": "Бхарадвадж Ш",
+        "participant_b": "Спурлинг Н",
+        "schema_version": "1.0.0",
+        "source_event_id": "69470316"
+      },
+      "replacement": {
+        "status": "FINISHED",
+        "winner": "player_b",
+        "comments": "",
+        "timestamp": "2026-11-01T11:52:33.626426Z",
+        "is_retired": false,
+        "sport_code": "tennis",
+        "tournament": "UTR Pro. Мужчины. Филадельфия",
+        "final_score": "0:2 (2-6 0-6)",
+        "is_walkover": false,
+        "available_at": "2026-11-01T11:54:34.158638+00:00",
+        "participant_a": "Спурлинг Н",
+        "participant_b": "Бхарадвадж Ш",
+        "schema_version": "1.0.0",
+        "source_event_id": "69452395"
+      }
+    }
+  ],
+  "replaced": 15,
+  "quarantined": 17,
+  "unchanged": 6595,
+  "changed": 32
+}

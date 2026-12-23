@@ -1,0 +1,39 @@
+{
+  "kind": "tennis_independent_match_set_shadow_status",
+  "status": "collecting",
+  "results_opened": false,
+  "verified_at_utc": "2026-11-02T12:36:55Z",
+  "candidate_model_version_id": "576eafce-1fc3-4c8e-b3b8-ff96613c962d",
+  "candidate_version_tag": "tennis_v1.0.3",
+  "candidate_checkpoint_sha256": "ec357d92890feb7f58171f6731c939821b768708b95d35ecfbde2a8227c6b409",
+  "active_control_model_version_id": "5b38b880-dfc8-4e2b-a3d9-8526443924dd",
+  "active_control_checkpoint_sha256": "f5eba43fa32cace16af2c121170253f72306b83a4b475aa44636e083a19a9fbd",
+  "registry_created_at": "2026-11-02T12:32:09.881690+00:00",
+  "runtime_loaded_at": "2026-11-02T12:32:45.540846+00:00",
+  "future_holdout_unique_matches": 0,
+  "future_holdout_labeled_matches": {
+    "match": 0,
+    "set": 0
+  },
+  "future_holdout_both_classes": {
+    "match": false,
+    "set": false
+  },
+  "future_holdout_paired_control_snapshots": 0,
+  "active_control_snapshot_coverage": {
+    "expected_active_control_snapshots": 0,
+    "candidate_snapshots_at_same_stages_and_times": 0,
+    "missing_candidate_snapshots": 0,
+    "coverage": null,
+    "tracking_overflow": false
+  },
+  "candidate_forecast_snapshots": 0,
+  "collection_errors": 0,
+  "future_holdout_settled_strategy_decisions": 0,
+  "shadow_observation_days_since_registry": 0.002,
+  "first_forecast_at": null,
+  "release_readiness": "blocked_until_200_matches_per_target_7_days_100_pairs_both_classes_and_settled_strategy_evidence",
+  "cohort_age_since_runtime_load_days": 0.003,
+  "interpretation": "Candidate is loaded and collecting is healthy. No qualifying first-live event was present at this snapshot, so no holdout forecasts or results exist yet. The seven-day and sample-size gates begin with the persisted runtime load boundary; results remain sealed.",
+  "shadow_observation_days": 0.003
+}

@@ -1,0 +1,758 @@
+{
+  "mode": "apply",
+  "scanned": 13793,
+  "unchanged": 9769,
+  "corrections": [
+    {
+      "journal_id": "64800014-11d7-459a-af86-bb1300a1de40",
+      "event_id": "45acd514-8f55-469a-814c-d5ca977ea209",
+      "market": "set_winner:2",
+      "old_status": "pending",
+      "old_winner": null,
+      "new_status": "lost",
+      "new_winner": "player_a",
+      "evidence": {
+        "kind": "official_fonbet_result",
+        "available_at": "2026-11-01T19:46:11.721105+00:00",
+        "source_event_id": "69516405",
+        "final_score": "2:1 (6-7 7-5 6-3)"
+      }
+    },
+    {
+      "journal_id": "8922b03e-6ee9-41ca-ab5e-aba1e690059e",
+      "event_id": "217f69f6-3056-455f-84b7-b8f813f9cde0",
+      "market": "set_winner:2",
+      "old_status": "pending",
+      "old_winner": null,
+      "new_status": "lost",
+      "new_winner": "player_b",
+      "evidence": {
+        "kind": "official_fonbet_result",
+        "available_at": "2026-11-01T19:46:11.742108+00:00",
+        "source_event_id": "69526880",
+        "final_score": "1:2 (7-5 3-6 5-7)"
+      }
+    },
+    {
+      "journal_id": "9dec820e-d59f-4e3e-b474-fce31a2a9607",
+      "event_id": "4a9e557c-f85e-4d1e-b724-821e830d0c9b",
+      "market": "set_winner:2",
+      "old_status": "pending",
+      "old_winner": null,
+      "new_status": "lost",
+      "new_winner": "player_b",
+      "evidence": {
+        "kind": "official_fonbet_result",
+        "available_at": "2026-11-01T19:46:12.472076+00:00",
+        "source_event_id": "69520697",
+        "final_score": "2:1 (6-3 5-7 7-5)"
+      }
+    }
+  ],
+  "unresolved_count": 4021,
+  "unresolved_to_pending": 0,
+  "already_pending_unresolved": 4021,
+  "unresolved_samples": [
+    {
+      "journal_id": "3ecd50e1-4fea-43a1-ae78-4293f1fca28c",
+      "event_id": "3ec65204-a9b1-4990-9a5d-defd057dbf5c",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "2ad73e9a-1e75-4868-b25a-85807c3ff260",
+      "event_id": "704cd1d6-7f5c-4a35-ac67-2b680adf60c0",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "e1bc4132-14a0-481e-844a-088d8b7e45c2",
+      "event_id": "02cf005e-0191-4f0e-8a1b-e3f00c005542",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "91cdfb50-5d52-4e96-be32-4a7e04b0d891",
+      "event_id": "676f2428-bbca-43eb-b441-c3474315f2be",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "de202234-8f4d-4aa9-afe6-28aed7e0c81f",
+      "event_id": "d1ac8bd8-9382-4802-b0a1-a9e16b09764a",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "488f078b-5992-4417-b4ad-3fd1b72c80d2",
+      "event_id": "1946670b-6a43-4b30-9dcf-7bfc035ea109",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "9e85df92-fcd3-4ba2-a7d9-719649d9058c",
+      "event_id": "25ad646a-8730-4000-bbdf-6e252049103e",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "b85e1e22-86b7-43d6-8314-007a57de4ebc",
+      "event_id": "3d964f0a-0f51-446b-a0ce-24bd2c9fca80",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "e139fc14-e399-4878-a799-59b0ab31d573",
+      "event_id": "049b3c96-ce37-43c7-94ca-9cc9fe474e59",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "9df4583b-113b-46ce-a7d4-0f3c3f481681",
+      "event_id": "6020828a-15ad-41fc-8ab2-bcebbf845595",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "c257fef2-a333-4fd2-ac81-f87b933a6741",
+      "event_id": "2928d7e2-54dd-4afb-b3bb-3e971508b22c",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "5aed2672-d60c-4a11-9c3b-dd4aae31e92d",
+      "event_id": "4cbfe7af-9841-4666-8c6b-3d6a6d482892",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "04200e3b-ac47-4d6b-8388-b9eab219fe51",
+      "event_id": "535aeff2-63c6-431a-a1e0-65fa09b5c3ba",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "7866fc6f-68e5-466c-9a3f-a48d4bc88932",
+      "event_id": "fecbd3fb-964e-445d-b962-fbca1f42737d",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "2be97e2c-b954-41e6-92cb-2d3164f36738",
+      "event_id": "d5d29b8a-fd38-4dd3-b1f0-c052c99569f8",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "fa080da3-f4ab-42d4-af69-6e277ee4a260",
+      "event_id": "02a67815-6ed0-4aa8-8e27-446e07fb574b",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "49c80b6f-67f2-4bbc-9a3b-3e423243c457",
+      "event_id": "c2b21027-ec3d-4fcc-af11-b09a831423e4",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "e0297158-937b-480f-9206-555d33f9dc3d",
+      "event_id": "feb9aa0a-2e02-4621-88f4-7be7ef5f6c6e",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "0e99cd0e-7bc0-4537-84ee-6b0b46690536",
+      "event_id": "6e67885e-3ae5-4fc7-a42c-84e12220dd00",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "446e6519-5132-4dbf-b4ca-41dd79eaff81",
+      "event_id": "f671623a-b5f0-4cfd-ba8a-a122c11d6338",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "3ddd1c31-3d41-411a-8f07-d564211a24b8",
+      "event_id": "70a6b637-0752-4e73-8c4a-57b0267cb239",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "5ffa1f8d-03da-4670-85bb-eb0159265d28",
+      "event_id": "eda4e89e-d1ac-403b-8280-dadec9d34d49",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "f61442ba-ff23-4b12-aaf1-4dd3ce0a30fe",
+      "event_id": "4d7fec93-3538-4372-9899-e66df75d225c",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "5a89e33f-db0d-46e3-88c7-9a1565e8c0cd",
+      "event_id": "20236e33-33fa-4b35-926c-3f9fa207e3f5",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "01018121-0fa2-4f16-9dda-ae9d215a0ee5",
+      "event_id": "1b5b9649-561a-4720-8b96-d20dd8d28ee0",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "d05138c2-c47f-4e6e-bfa1-488d7bea85e0",
+      "event_id": "aac0a774-d953-4329-837f-ddc14134e63b",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "6b49735a-5be1-4fb0-aa0d-6bc953c25f27",
+      "event_id": "7838cb68-b7a1-4736-a05b-c878018ea5b7",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "137210a9-15dc-42ba-b04b-f01abbb9caee",
+      "event_id": "a2b4b121-71e1-4ef4-9f18-3b8bb92176e1",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "3bff2019-09a4-4a3c-a77c-60abe13bfe21",
+      "event_id": "1d1a42bc-39c8-4922-88f3-87aca99e4af1",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "a8b495d5-67e0-4362-9689-d49257de5d5b",
+      "event_id": "4da7cd6a-ac77-4742-bd78-731771ab0cb7",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "c3eaf6c1-785b-4819-8c42-3401dc1dbe32",
+      "event_id": "ee0295bd-8f74-4cf2-a6f6-f34bf3f4aa63",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "0368f922-2ac7-4c1d-8b57-6f1a713b77dd",
+      "event_id": "0f7d0b49-04cd-4825-a6fe-a33e0705c88d",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "66d40650-83f3-43d0-921f-948ec1146a53",
+      "event_id": "5c7d53e0-0e33-4db4-829b-6d17c701942a",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "fff48052-82e2-4707-9a9b-6e7900d66a07",
+      "event_id": "631bef2d-5812-411a-a231-354a2170acf6",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "71f20c48-34fe-4464-b384-c15487560bce",
+      "event_id": "5c7d53e0-0e33-4db4-829b-6d17c701942a",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "8fbb4f47-44ff-4c62-9227-2e1df2cbc75f",
+      "event_id": "631bef2d-5812-411a-a231-354a2170acf6",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "0ca90d77-b9c8-4dac-802d-ada9fc48d019",
+      "event_id": "631bef2d-5812-411a-a231-354a2170acf6",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "adf33d91-faa9-4398-85e8-3ad805580c81",
+      "event_id": "631bef2d-5812-411a-a231-354a2170acf6",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "48e78549-9c4d-4b0a-88eb-8b8433fe2743",
+      "event_id": "5c7d53e0-0e33-4db4-829b-6d17c701942a",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "77c6baaa-35c2-46f1-ad03-c11ae7e1ebef",
+      "event_id": "5c7d53e0-0e33-4db4-829b-6d17c701942a",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "0053a6fa-072a-41e6-930e-2e2af593d123",
+      "event_id": "5c7d53e0-0e33-4db4-829b-6d17c701942a",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "331bb7f2-2999-4ef0-899a-33a5e9c667ed",
+      "event_id": "5c7d53e0-0e33-4db4-829b-6d17c701942a",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "99ca4a46-4773-4a8f-ab0d-2ab1e6127fe3",
+      "event_id": "631bef2d-5812-411a-a231-354a2170acf6",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "973c1e95-f8dd-417b-96cf-d428fb3ededf",
+      "event_id": "631bef2d-5812-411a-a231-354a2170acf6",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "206c7921-f5b6-41e3-9b13-e5be0fd03a09",
+      "event_id": "631bef2d-5812-411a-a231-354a2170acf6",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "365f7208-f276-4337-918f-ff80180a90e2",
+      "event_id": "631bef2d-5812-411a-a231-354a2170acf6",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "0c823ef7-51af-4654-9175-683dbf3be59c",
+      "event_id": "5c7d53e0-0e33-4db4-829b-6d17c701942a",
+      "market": "set_winner:3",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "401d1931-d7d3-4c84-8097-2d18378ced83",
+      "event_id": "5c7d53e0-0e33-4db4-829b-6d17c701942a",
+      "market": "set_winner:3",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "86cbe139-77f4-4916-9621-f69156363279",
+      "event_id": "960ee5ce-484c-4891-9bf7-2ad83045089e",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "6834489b-4fcc-4367-84ca-62045cd636ca",
+      "event_id": "960ee5ce-484c-4891-9bf7-2ad83045089e",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "216b1ad2-5e4e-4f1c-8789-31f8ed6efbfe",
+      "event_id": "54aeb67d-dfb9-4f20-b484-fc6dbe078a19",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "edf4bb21-5bfd-4b35-ab89-ba42d463c907",
+      "event_id": "54aeb67d-dfb9-4f20-b484-fc6dbe078a19",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "2ff63e35-f97f-4577-a162-90b783f21770",
+      "event_id": "fd367524-89af-472a-aa53-da432a6c3a9b",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "655cee54-294b-4b6c-8e71-af2a2eb1e1d0",
+      "event_id": "fd367524-89af-472a-aa53-da432a6c3a9b",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "2a71a215-8f21-4914-9654-3f190327b36e",
+      "event_id": "fd367524-89af-472a-aa53-da432a6c3a9b",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "5bf5ee74-65df-4ec2-9384-74c15eb6d258",
+      "event_id": "fd367524-89af-472a-aa53-da432a6c3a9b",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "8cc4bc38-df55-45de-b42d-f9d54d0a973a",
+      "event_id": "fd367524-89af-472a-aa53-da432a6c3a9b",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "270a314b-9489-42bd-ba21-34ab45c921d4",
+      "event_id": "fd367524-89af-472a-aa53-da432a6c3a9b",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "c2e29156-e1ee-422d-86f0-8bd7079b57af",
+      "event_id": "5fe4d44d-3b8a-4a3c-92b7-9668a338a8a2",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "d085c754-6228-4b25-9de3-63c240cb0b88",
+      "event_id": "5fe4d44d-3b8a-4a3c-92b7-9668a338a8a2",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "b36776dd-9c96-4643-877e-6cb7481f55af",
+      "event_id": "f86b3e88-bed9-42d3-866e-024c538c8ef4",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "23a6dd5f-522a-40fe-9636-45f5a0f91647",
+      "event_id": "f86b3e88-bed9-42d3-866e-024c538c8ef4",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "0e4508b5-701d-421a-9ba2-8eb5ce546c16",
+      "event_id": "f86b3e88-bed9-42d3-866e-024c538c8ef4",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "6b3a3465-625a-4a2c-bb77-ff6761df4bbd",
+      "event_id": "f86b3e88-bed9-42d3-866e-024c538c8ef4",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "37e6e802-d806-4dcb-af60-791a69a2d664",
+      "event_id": "f86b3e88-bed9-42d3-866e-024c538c8ef4",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "c1150f7b-8cd5-4dc5-9a3b-62f7331cfa08",
+      "event_id": "5fe4d44d-3b8a-4a3c-92b7-9668a338a8a2",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "9cf97048-75c6-4a78-9660-b87d6fddeae9",
+      "event_id": "5fe4d44d-3b8a-4a3c-92b7-9668a338a8a2",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "fb59aa6b-cf5f-4e3c-9cec-dc388b2a89db",
+      "event_id": "5fe4d44d-3b8a-4a3c-92b7-9668a338a8a2",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "04debcb9-c46d-4f8e-a1d5-bec2a96f0bb7",
+      "event_id": "452e2d08-173c-4eeb-9153-1a2205d3ed55",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "678e088b-7bd2-4393-be28-683f373ea8e5",
+      "event_id": "452e2d08-173c-4eeb-9153-1a2205d3ed55",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "48ace89b-0b83-46fa-ab30-784a23687fd7",
+      "event_id": "5fe4d44d-3b8a-4a3c-92b7-9668a338a8a2",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "ddb52185-aa43-447e-b583-872bfd099221",
+      "event_id": "452e2d08-173c-4eeb-9153-1a2205d3ed55",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "c1d44cc8-0b2c-4a91-bd42-c5013d99bd7a",
+      "event_id": "452e2d08-173c-4eeb-9153-1a2205d3ed55",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "a0d0653b-e352-459d-b7f5-5229f57318e2",
+      "event_id": "6fea074e-194d-4808-bf6e-f6a86ccf382c",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "7b7d9b92-3dbc-4dad-9c84-3900c8ed975a",
+      "event_id": "452e2d08-173c-4eeb-9153-1a2205d3ed55",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "de323a0c-dc6d-4bf6-8caa-54f87c9a0028",
+      "event_id": "452e2d08-173c-4eeb-9153-1a2205d3ed55",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "70f5578b-6c77-49ac-994e-1aae8a01cf0d",
+      "event_id": "452e2d08-173c-4eeb-9153-1a2205d3ed55",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "1747d3fb-4528-47b6-a015-b46232221853",
+      "event_id": "6fea074e-194d-4808-bf6e-f6a86ccf382c",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "250b8002-bb52-498f-a1f2-b6e15f8c3d59",
+      "event_id": "6fea074e-194d-4808-bf6e-f6a86ccf382c",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "3e13e1ed-65a7-402b-a0d7-a8bcbc9b0dda",
+      "event_id": "452e2d08-173c-4eeb-9153-1a2205d3ed55",
+      "market": "match_winner",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "c6cf6663-6f2b-4446-a0e8-8b6432092ec0",
+      "event_id": "6fea074e-194d-4808-bf6e-f6a86ccf382c",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "77bd4dc8-5a14-4671-aa92-67c0d093a931",
+      "event_id": "452e2d08-173c-4eeb-9153-1a2205d3ed55",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "9207a75f-3001-4ecf-97cb-e8d6daf13c18",
+      "event_id": "2531c536-9148-438a-8dcd-9b124eecb05d",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "7bda7c6d-9e23-4d2d-bea2-a0b4780fb779",
+      "event_id": "2531c536-9148-438a-8dcd-9b124eecb05d",
+      "market": "set_winner:2",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "7c79a335-1509-41ab-8647-185d15021675",
+      "event_id": "b35d351b-174f-49c2-91a7-d25326af2f67",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "e00ca16d-ef79-42b3-bffc-ef8c32489a87",
+      "event_id": "b35d351b-174f-49c2-91a7-d25326af2f67",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "5686342f-0e2e-4f19-ad4e-7effdfdc1a08",
+      "event_id": "b35d351b-174f-49c2-91a7-d25326af2f67",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "e093ae73-c355-4874-9393-d4512e1f24e4",
+      "event_id": "b35d351b-174f-49c2-91a7-d25326af2f67",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "d3463bf5-808a-4802-a574-e3bd1933bba9",
+      "event_id": "b35d351b-174f-49c2-91a7-d25326af2f67",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "451bda95-d2e7-4a4c-b5ff-a9afd279452c",
+      "event_id": "b35d351b-174f-49c2-91a7-d25326af2f67",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "636b2741-aeff-4bea-84bf-8ecc74b7e90e",
+      "event_id": "b35d351b-174f-49c2-91a7-d25326af2f67",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "9c932d5b-572f-4852-9b55-9edb8b4be48e",
+      "event_id": "b35d351b-174f-49c2-91a7-d25326af2f67",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "9d1f21d2-9ef3-4bf1-bf1a-1f671c465d85",
+      "event_id": "736e5d93-b33d-4758-9194-bb6cc8841f05",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "243f0b42-e1d2-4d9a-af73-959b6f5e97be",
+      "event_id": "736e5d93-b33d-4758-9194-bb6cc8841f05",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "0c7defd8-44af-41d3-9aa7-33845fd9cb37",
+      "event_id": "736e5d93-b33d-4758-9194-bb6cc8841f05",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "c103ca31-b4da-4ebe-82cf-e25ff68496b1",
+      "event_id": "736e5d93-b33d-4758-9194-bb6cc8841f05",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "39d3a0b5-6c14-4d3d-8229-61340f9d0902",
+      "event_id": "736e5d93-b33d-4758-9194-bb6cc8841f05",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "9bf222c9-c35d-43ae-903b-eb364bc6857b",
+      "event_id": "736e5d93-b33d-4758-9194-bb6cc8841f05",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "20002b0a-d540-464d-82a3-f75cdb0c90c5",
+      "event_id": "736e5d93-b33d-4758-9194-bb6cc8841f05",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    },
+    {
+      "journal_id": "2b836a01-4ac5-4c05-8d39-cf749e9e38b4",
+      "event_id": "736e5d93-b33d-4758-9194-bb6cc8841f05",
+      "market": "set_winner:1",
+      "status": "pending",
+      "reason": "no_timestamped_authoritative_result"
+    }
+  ],
+  "changed": 3
+}

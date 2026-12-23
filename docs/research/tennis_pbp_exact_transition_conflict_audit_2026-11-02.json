@@ -1,0 +1,148 @@
+{
+  "audit": "five_event_pbp_exact_transition_conflict_recheck",
+  "generated_at": "2026-11-02T05:22:42.261741+00:00",
+  "cohort": {
+    "sha256": "fed971ece1ed856579826358a467ce4c65982753ae9254caec527e12b6f51a19",
+    "events": 5,
+    "snapshot_rows": 3517,
+    "full_database_census": false
+  },
+  "targets": {
+    "point": {
+      "eligible_matches": 5,
+      "labelled_matches": 5,
+      "parsed_labels": 667,
+      "training_examples": 511,
+      "class_a": 271,
+      "class_b": 240,
+      "observed_examples": 0,
+      "retrospective_examples": 667
+    },
+    "game": {
+      "eligible_matches": 5,
+      "labelled_matches": 5,
+      "parsed_labels": 137,
+      "training_examples": 104,
+      "class_a": 61,
+      "class_b": 43,
+      "observed_examples": 0,
+      "retrospective_examples": 138
+    },
+    "set": {
+      "eligible_matches": 5,
+      "labelled_matches": 5,
+      "parsed_labels": 12,
+      "training_examples": 639,
+      "class_a": 422,
+      "class_b": 217,
+      "observed_examples": 0,
+      "retrospective_examples": 10
+    },
+    "match": {
+      "eligible_matches": 5,
+      "labelled_matches": 5,
+      "parsed_labels": 5,
+      "training_examples": 5,
+      "class_a": 4,
+      "class_b": 1,
+      "observed_examples": 0,
+      "retrospective_examples": 0
+    }
+  },
+  "exclusions": {
+    "ambiguous_point_transition": 35,
+    "conflicting_source_labels": 2,
+    "fonbet_point_transition_conflict": 1,
+    "official_pbp_set_score_conflict": 1
+  },
+  "training_gate": {
+    "status": "blocked",
+    "required_per_target": {
+      "initial_train_matches": 500,
+      "each_validation_window_matches": 100,
+      "holdout_matches": 200,
+      "both_classes": true,
+      "point_in_time_clean": true
+    },
+    "windows_evaluated": false,
+    "point_in_time_certified": true,
+    "reasons": [
+      "base_target_coverage_or_both_classes_missing",
+      "walk_forward_or_holdout_minimums_not_met",
+      "training_labels_not_available_before_validation_forecasts",
+      "manifest_result_availability_not_certified",
+      "full_database_census_not_completed"
+    ],
+    "chronology_policy": "official_result_source_time_or_exact_previously_observed_final_score_snapshot",
+    "walk_forward": {
+      "point": {
+        "folds": [],
+        "folds_meet_minimums": false,
+        "holdout_meets_minimums": false
+      },
+      "game": {
+        "folds": [],
+        "folds_meet_minimums": false,
+        "holdout_meets_minimums": false
+      },
+      "set": {
+        "folds": [],
+        "folds_meet_minimums": false,
+        "holdout_meets_minimums": false
+      },
+      "match": {
+        "folds": [],
+        "folds_meet_minimums": false,
+        "holdout_meets_minimums": false
+      }
+    },
+    "manifest": {
+      "status": "deferred_until_full_census_complete"
+    },
+    "chronology_timestamp_missing_matches": 0,
+    "result_availability_unknown_matches": 0,
+    "unknown_result_time_policy": "keep_confirmed_labels_in_evaluation_windows; purge from each training fold unless source availability precedes that fold",
+    "unknown_result_time_matches": 0,
+    "unknown_result_time_purged_from_training_folds": 0,
+    "scheduled_time_used_as_chronology": 0,
+    "result_time_sources": {
+      "fonbet_exact_final_score_snapshot": 5
+    },
+    "manifest_result_availability_certified": false,
+    "base_coverage_status": "insufficient"
+  },
+  "conflict_manifest": {
+    "path": "/tmp/neurobet_census/output/transition_pbp_five_events_audit_after_conflict_filter/tennis_source_label_conflicts_3c5f86070898.jsonl",
+    "rows": 3,
+    "sha256": "3c5f860708987c9b5fc806b2c501dfc471691039eb633321c595fca32e8c2eb3",
+    "content_type": "jsonl"
+  },
+  "exact_transition_conflicts": [
+    {
+      "conflict_type": "fonbet_exact_score_transition",
+      "fonbet_event_id": "57dc24e2-34a8-4d9e-9ef3-20b79653cce7",
+      "fonbet_source_event_id": "69109956",
+      "fonbet_transition_label": 1,
+      "label_available_at": "2026-11-02T05:15:00.941318+00:00",
+      "next_snapshot_id": "66574edc-d015-47d8-9e21-cbc3b2e240d2",
+      "next_snapshot_observed_at": "2026-10-19T21:22:52.722794+00:00",
+      "point_document_id": "5f83cabf-69d1-4782-be42-dbe59e6b3414",
+      "point_index": 0,
+      "point_version_id": "dc3d11a0-a73a-41cd-a241-a37a7f08be10",
+      "snapshot_id": "6c57dd4f-4026-4bc5-ae20-b30edaccd485",
+      "snapshot_observed_at": "2026-10-19T21:21:40.119104+00:00",
+      "source_label": 0,
+      "source_match_id": "fVArlUH0",
+      "target": "point"
+    }
+  ],
+  "correction": {
+    "fonbet_event_id": "57dc24e2-34a8-4d9e-9ef3-20b79653cce7",
+    "source_match_id": "fVArlUH0",
+    "previous_link_id": "a25801c3-e6d2-4b33-b347-f8705b367248",
+    "corrected_link_id": "d64a3594-5214-48aa-9e72-fcddfec26aec",
+    "external_home_is_fonbet_a": true,
+    "available_at": "2026-11-02T05:15:00.941318+00:00"
+  },
+  "interpretation": "One contradictory retrospective PBP point label is excluded. No labels are added from score transitions. The five-event cohort is diagnostic only and does not satisfy full-census admission."
+}

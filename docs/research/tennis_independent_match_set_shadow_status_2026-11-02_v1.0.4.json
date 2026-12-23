@@ -1,0 +1,39 @@
+{
+  "kind": "tennis_independent_match_set_shadow_status",
+  "status": "collecting",
+  "results_opened": false,
+  "verified_at_utc": "2026-11-02T12:44:31Z",
+  "candidate_model_version_id": "fdeeb553-aeda-4307-a960-90a58161dd4f",
+  "candidate_version_tag": "tennis_v1.0.4",
+  "candidate_checkpoint_sha256": "03d304ed9f407852e030ccea44dabc943849acafe887aaa29d6b66f9afcb793f",
+  "active_control_model_version_id": "5b38b880-dfc8-4e2b-a3d9-8526443924dd",
+  "active_control_checkpoint_sha256": "f5eba43fa32cace16af2c121170253f72306b83a4b475aa44636e083a19a9fbd",
+  "registry_created_at": "2026-11-02T12:40:43.136138+00:00",
+  "runtime_loaded_at": "2026-11-02T12:41:01.290291+00:00",
+  "future_holdout_unique_matches": 1,
+  "future_holdout_labeled_matches": {
+    "match": 0,
+    "set": 0
+  },
+  "future_holdout_both_classes": {
+    "match": false,
+    "set": false
+  },
+  "future_holdout_paired_control_snapshots": 1,
+  "active_control_snapshot_coverage": {
+    "expected_active_control_snapshots": 1,
+    "candidate_snapshots_at_same_stages_and_times": 1,
+    "missing_candidate_snapshots": 0,
+    "coverage": 1.0,
+    "tracking_overflow": false
+  },
+  "candidate_forecast_snapshots": 13,
+  "collection_errors": 0,
+  "future_holdout_settled_strategy_decisions": 0,
+  "shadow_observation_days_since_registry": 0.002637,
+  "first_forecast_at": "2026-11-02T12:42:09.635783+00:00",
+  "release_readiness": "blocked_until_200_matches_per_target_7_days_100_pairs_both_classes_and_settled_strategy_evidence",
+  "interpretation": "The future cohort currently contains 1 eligible match and 13 candidate forecasts. Active-control coverage is 1/1 with no collection errors; neither target has a settled label, both-class coverage or settled strategy decisions. Results remain sealed and all release gates remain blocked.",
+  "shadow_observation_days": 0.002637,
+  "cohort_age_since_runtime_load_days": 0.002427
+}

@@ -1,0 +1,30 @@
+{
+  "absolute_error": {
+    "current_set_a": 0.0,
+    "match_a": 0.0
+  },
+  "all_sources_available_by_cutoff": true,
+  "audit_scope": "single newly persisted live TennisForecastSnapshot; read-only replay using its exact stored vector and checkpoint",
+  "checkpoint_path": "/app/models/checkpoints/experiments/independent_singles_20261101/winner.joblib",
+  "checkpoint_sha256": "f5eba43fa32cace16af2c121170253f72306b83a4b475aa44636e083a19a9fbd",
+  "event_id": "5fe8667c-0927-49a0-a8d8-aeed23a48c0d",
+  "feature_contract": "tennis_odds_free_v2",
+  "feature_count": 26,
+  "forecast_id": "0475d5ca-7a90-451f-a21d-18f8ca62b67d",
+  "generated_at": "2026-11-01T21:35:56.579156+00:00",
+  "match_format_known": false,
+  "model_name": "tennis_independent_boosting",
+  "model_version": "tennis_v1.0.0",
+  "observed_at": "2026-11-01T21:35:12.018239+00:00",
+  "replayed_probabilities": {
+    "current_set_a": 0.5858633699458428,
+    "match_a": 0.8029540521072853
+  },
+  "result": "exact_match",
+  "source_event_id": "69526044",
+  "source_observation_count": 5,
+  "stored_probabilities": {
+    "current_set_a": 0.5858633699458428,
+    "match_a": 0.8029540521072853
+  }
+}

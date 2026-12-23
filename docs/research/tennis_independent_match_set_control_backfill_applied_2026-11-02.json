@@ -1,0 +1,112 @@
+{
+  "status": "applied",
+  "candidate_version_id": "cf35fa2d-eb7e-4515-8a6e-a3816977b8b2",
+  "candidate_version_tag": "tennis_v1.0.0",
+  "active_control_version_id": "5b38b880-dfc8-4e2b-a3d9-8526443924dd",
+  "cohort_events": 18,
+  "active_control_stage_snapshots": 32,
+  "candidate_stage_snapshots_before": 13,
+  "missing_control_stage_snapshots": 19,
+  "ready_or_written": 19,
+  "blocked": 0,
+  "backfilled": 19,
+  "results_opened": false,
+  "bankroll_operations_created": 0,
+  "snapshots": [
+    {
+      "event_id": "052b6ce9-eac0-498e-84a3-16998d160759",
+      "observed_at": "2026-11-02T11:20:22.162743+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "09e72eca-73f8-4c9b-ae3b-9999955bb62f",
+      "observed_at": "2026-11-02T11:21:11.924780+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "1720e2a7-0a5f-4844-ae6d-b5a9c5a33555",
+      "observed_at": "2026-11-02T11:21:31.037807+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "1a5dd91f-c354-4dc9-9391-d556afe8d5a4",
+      "observed_at": "2026-11-02T11:20:44.627144+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "29eb32db-2ab8-4407-86cc-f58b35458db0",
+      "observed_at": "2026-11-02T11:21:04.524887+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "4a7b1556-be5c-454c-933a-e006c68b527f",
+      "observed_at": "2026-11-02T11:20:00.531967+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "4fe77041-aa90-4769-8ddf-aae99cd48277",
+      "observed_at": "2026-11-02T11:21:19.981090+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "5819da1d-71df-4beb-b420-1a10bd837c7b",
+      "observed_at": "2026-11-02T11:20:53.956079+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "5819da1d-71df-4beb-b420-1a10bd837c7b",
+      "observed_at": "2026-11-02T11:23:16.776865+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "5e62ddb5-7c80-4b5f-8bf9-7ff945e56ea6",
+      "observed_at": "2026-11-02T11:21:42.437415+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "74537ee7-66c0-4012-af55-095c43e4da74",
+      "observed_at": "2026-11-02T11:21:31.037807+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "7a8a4777-db8a-4b05-a1f1-3bbb64ade4b4",
+      "observed_at": "2026-11-02T11:21:42.437415+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "8a6ebbad-540b-48f9-9a59-97ad1b22ad65",
+      "observed_at": "2026-11-02T11:21:19.981090+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "8a6ebbad-540b-48f9-9a59-97ad1b22ad65",
+      "observed_at": "2026-11-02T11:23:36.840431+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "9fd1988c-4ec5-497b-9eb3-d560cf0ad366",
+      "observed_at": "2026-11-02T11:22:43.928424+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "bce92e92-6be7-42d4-b6d9-6d319fa8acf1",
+      "observed_at": "2026-11-02T11:21:04.524887+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "cb7ace87-4299-48de-8936-4c59068f5a2d",
+      "observed_at": "2026-11-02T11:21:19.981090+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "df9d3e05-bd41-4b28-a6a0-94070518e1c6",
+      "observed_at": "2026-11-02T11:21:31.037807+00:00",
+      "status": "written"
+    },
+    {
+      "event_id": "f8c50d2f-eab9-4d78-8c63-6707c2e93fbc",
+      "observed_at": "2026-11-02T11:20:34.367416+00:00",
+      "status": "written"
+    }
+  ]
+}

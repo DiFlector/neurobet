@@ -11,7 +11,7 @@ from contracts import FeatureVector
 
 from ..backtest.config import BacktestConfig
 from ..backtest.execution import ExecutionSimulator, SimulatedOddsSnapshot
-from ..confirmation import next_watch_action
+from ..confirmation import input_fingerprint, next_watch_action
 from ..context_gate import NEUTRAL_CONTEXT, apply_context_features, context_side_from_event
 from ..dataset import _context_as_of
 from ..set_match import match_verdict, set_is_committable, set_is_observation_only
@@ -710,6 +710,12 @@ class ReplayRunner:
             eligible,
             reason,
             required=int(limits["confirmations"]),
+            fingerprint=input_fingerprint(
+                getattr(vector, "feature_version", None),
+                getattr(vector, "features", None),
+                side,
+                {item.outcome: float(item.model_probability) for item in (result.outcomes or [])},
+            ),
         )
         self._watches[watch_key] = detail
         if action != "commit" or chosen is None:

@@ -1,0 +1,48 @@
+{
+  "status": "complete",
+  "as_of": "2026-11-02T04:04:55+00:00",
+  "audit_cutoff": "2026-11-01T21:37:08+00:00",
+  "frozen_event_count": 7270,
+  "completed_event_batches": 2424,
+  "completed_events": 7270,
+  "pending_batch": null,
+  "event_processing_complete": true,
+  "finalization": {
+    "status": "complete",
+    "stage": "admission_report_written",
+    "done": 2424,
+    "total_batches": 2424
+  },
+  "corpus_counts": {
+    "complete": true,
+    "scanned_documents": 238638,
+    "scanned_versions": 238804,
+    "source_matches_total": 231644
+  },
+  "snapshot_cache": {
+    "source_rows": 4337194,
+    "saved_rows": 4337151,
+    "complete": true,
+    "range_start": "2026-11-01T00:00:00+00:00",
+    "page_size": 2000
+  },
+  "training_gate": {
+    "status": "blocked",
+    "reason": "mandatory_point_and_game_targets_fail_causal_train_validation_and_holdout_minima",
+    "report": "tennis_full_census_admission_2026-11-02.json"
+  },
+  "runtime_health": {
+    "backend": "healthy",
+    "postgres": "healthy",
+    "neural": "healthy",
+    "research": "healthy",
+    "active_model": "tennis_independent_boosting/tennis_v1.0.0",
+    "bet_mode": "SIMULATION"
+  },
+  "notes": [
+    "The full database census and final admission report are complete.",
+    "No candidate was trained or registered in SHADOW during this audit.",
+    "The existing active model and live forecasts were left unchanged.",
+    "Admission remains blocked; holdout quality metrics were not opened."
+  ]
+}

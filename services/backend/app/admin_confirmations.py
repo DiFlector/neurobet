@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
-from sqlalchemy import func, text
+from sqlalchemy import func, text, tuple_
 from db.identity import confirmed_source_player_id
 
 from db.connection import SessionLocal
@@ -58,68 +58,139 @@ def delete_admin_session(response: Response) -> dict[str, Any]:
     return {"authenticated": False}
 
 
-def _request_payload(row: ManualConfirmationRequest, session) -> dict[str, Any]:
-    evidence = dict(row.evidence_json or {})
-    subject: dict[str, Any] = {}
-    if row.kind == "player_profile":
+def _confirmation_payloads(rows: list[ManualConfirmationRequest], session) -> list[dict[str, Any]]:
+    """Build a page of cards with bounded bulk queries instead of per-card lookups."""
+    if not rows:
+        return []
+
+    def parsed_uuid(value: str):
         try:
-            participant = session.get(Participant, uuid.UUID(row.subject_id))
-        except ValueError:
-            participant = None
-        profile = session.get(TennisPlayerProfile, participant.id) if participant else None
-        subject = {
-            "id": row.subject_id,
-            "name": participant.canonical_name if participant else evidence.get("participant_name", ""),
-        }
-        candidate = evidence.get("candidate") or {}
-        evidence["candidate"] = candidate
-        evidence.setdefault("source_player_id", row.candidate_id)
-        evidence.setdefault("participant_metrics_version", profile.metrics_version if profile else 0)
-    elif row.kind == "event_match":
-        try:
-            event = session.get(Event, uuid.UUID(row.subject_id))
-        except ValueError:
-            event = None
-        match = (
-            session.query(ExtTennisMatch)
-            .filter_by(source="flashscore", source_match_id=row.candidate_id)
-            .order_by(ExtTennisMatch.available_at.desc())
-            .first()
-        )
-        subject = {
-            "id": row.subject_id,
-            "name": f"{event.participant_a_name} — {event.participant_b_name}" if event else evidence.get("event_name", ""),
-            "participant_a_name": event.participant_a_name if event else evidence.get("participant_a_name"),
-            "participant_b_name": event.participant_b_name if event else evidence.get("participant_b_name"),
-            "scheduled_start_at": event.scheduled_start_at.isoformat() if event and event.scheduled_start_at else None,
-            "score": event.current_score if event else evidence.get("fonbet_score"),
-        }
-        if match:
-            evidence.setdefault("source_match", {
-                "source_match_id": match.source_match_id,
-                "winner_name": match.winner_name,
-                "loser_name": match.loser_name,
-                "tournament": match.tournament,
-                "played_at": match.played_at.isoformat(),
-                "score": match.score,
-            })
-        evidence.setdefault("source_match_id", row.candidate_id)
-    latest_decision = session.query(ManualConfirmationDecision).filter_by(
-        request_id=row.id
-    ).order_by(ManualConfirmationDecision.created_at.desc(), ManualConfirmationDecision.id.desc()).first()
-    correctable, correction_reason = _confirmation_correction_state(session, row)
-    return {
-        "id": str(row.id), "kind": row.kind, "subject_id": row.subject_id,
-        "candidate_id": row.candidate_id, "source": row.source,
-        "subject": subject, "evidence": evidence, "status": row.status,
-        "version": row.version, "created_at": row.created_at.isoformat(),
-        "updated_at": row.updated_at.isoformat(),
-        "decided_at": row.decided_at.isoformat() if row.decided_at else None,
-        "decided_by": row.decided_by,
-        "latest_decision": latest_decision.decision if latest_decision else None,
-        "can_correct": correctable,
-        "correction_unavailable_reason": correction_reason,
-    }
+            return uuid.UUID(value)
+        except (TypeError, ValueError):
+            return None
+
+    participant_ids = {parsed_uuid(row.subject_id) for row in rows if row.kind == "player_profile"}
+    participant_ids.discard(None)
+    event_ids = {parsed_uuid(row.subject_id) for row in rows if row.kind == "event_match"}
+    event_ids.discard(None)
+    participants = {
+        item.id: item for item in session.query(Participant).filter(Participant.id.in_(participant_ids)).all()
+    } if participant_ids else {}
+    profiles = {
+        item.participant_id: item for item in session.query(TennisPlayerProfile).filter(
+            TennisPlayerProfile.participant_id.in_(participant_ids)
+        ).all()
+    } if participant_ids else {}
+    events = {
+        item.id: item for item in session.query(Event).filter(Event.id.in_(event_ids)).all()
+    } if event_ids else {}
+
+    candidate_ids = {row.candidate_id for row in rows if row.kind == "event_match"}
+    matches_by_id = {}
+    if candidate_ids:
+        matches = session.query(ExtTennisMatch).filter(
+            ExtTennisMatch.source == "flashscore",
+            ExtTennisMatch.source_match_id.in_(candidate_ids),
+        ).order_by(ExtTennisMatch.available_at.desc(), ExtTennisMatch.id.desc()).all()
+        for match in matches:
+            matches_by_id.setdefault(match.source_match_id, match)
+
+    request_ids = [row.id for row in rows]
+    decisions_by_request = {}
+    decisions = session.query(ManualConfirmationDecision).filter(
+        ManualConfirmationDecision.request_id.in_(request_ids)
+    ).order_by(ManualConfirmationDecision.created_at.desc(), ManualConfirmationDecision.id.desc()).all()
+    for decision in decisions:
+        decisions_by_request.setdefault(decision.request_id, decision)
+
+    terminal_rows = [row for row in rows if row.status in {"approved", "rejected"}]
+    pending_subjects: set[tuple[str, str, str]] = set()
+    latest_terminal_by_subject = {}
+    if terminal_rows:
+        subject_keys = {(row.kind, row.source, row.subject_id) for row in terminal_rows}
+        subject_expr = tuple_(ManualConfirmationRequest.kind, ManualConfirmationRequest.source,
+                              ManualConfirmationRequest.subject_id)
+        pending_rows = session.query(
+            ManualConfirmationRequest.kind, ManualConfirmationRequest.source,
+            ManualConfirmationRequest.subject_id,
+        ).filter(
+            subject_expr.in_(subject_keys), ManualConfirmationRequest.status == "pending",
+        ).all()
+        pending_subjects = {(kind, source, subject_id) for kind, source, subject_id in pending_rows}
+        latest_rows = session.query(ManualConfirmationRequest).filter(
+            subject_expr.in_(subject_keys),
+            ManualConfirmationRequest.status.in_(("approved", "rejected")),
+        ).order_by(
+            ManualConfirmationRequest.kind, ManualConfirmationRequest.source,
+            ManualConfirmationRequest.subject_id, ManualConfirmationRequest.decided_at.desc(),
+            ManualConfirmationRequest.id.desc(),
+        ).all()
+        for latest in latest_rows:
+            key = (latest.kind, latest.source, latest.subject_id)
+            latest_terminal_by_subject.setdefault(key, latest.id)
+
+    payloads = []
+    for row in rows:
+        evidence = dict(row.evidence_json or {})
+        subject: dict[str, Any] = {}
+        subject_key = (row.kind, row.source, row.subject_id)
+        if row.kind == "player_profile":
+            participant_id = parsed_uuid(row.subject_id)
+            participant = participants.get(participant_id)
+            profile = profiles.get(participant_id)
+            subject = {
+                "id": row.subject_id,
+                "name": participant.canonical_name if participant else evidence.get("participant_name", ""),
+            }
+            evidence.setdefault("candidate", evidence.get("candidate") or {})
+            evidence.setdefault("source_player_id", row.candidate_id)
+            evidence.setdefault("participant_metrics_version", profile.metrics_version if profile else 0)
+        elif row.kind == "event_match":
+            event = events.get(parsed_uuid(row.subject_id))
+            match = matches_by_id.get(row.candidate_id)
+            subject = {
+                "id": row.subject_id,
+                "name": f"{event.participant_a_name} — {event.participant_b_name}" if event else evidence.get("event_name", ""),
+                "participant_a_name": event.participant_a_name if event else evidence.get("participant_a_name"),
+                "participant_b_name": event.participant_b_name if event else evidence.get("participant_b_name"),
+                "scheduled_start_at": event.scheduled_start_at.isoformat() if event and event.scheduled_start_at else None,
+                "score": event.current_score if event else evidence.get("fonbet_score"),
+            }
+            if match:
+                evidence.setdefault("source_match", {
+                    "source_match_id": match.source_match_id,
+                    "winner_name": match.winner_name,
+                    "loser_name": match.loser_name,
+                    "tournament": match.tournament,
+                    "played_at": match.played_at.isoformat(),
+                    "score": match.score,
+                })
+            evidence.setdefault("source_match_id", row.candidate_id)
+
+        correctable = False
+        correction_reason = "Заявка не имеет решения, которое можно исправить"
+        if row.status in {"approved", "rejected"}:
+            if subject_key in pending_subjects:
+                correction_reason = "По этой сущности уже ожидает решения новое предложение"
+            elif latest_terminal_by_subject.get(subject_key) != row.id:
+                correction_reason = "Есть более новое решение для этой сущности"
+            else:
+                correctable = True
+                correction_reason = None
+        latest_decision = decisions_by_request.get(row.id)
+        payloads.append({
+            "id": str(row.id), "kind": row.kind, "subject_id": row.subject_id,
+            "candidate_id": row.candidate_id, "source": row.source,
+            "subject": subject, "evidence": evidence, "status": row.status,
+            "version": row.version, "created_at": row.created_at.isoformat(),
+            "updated_at": row.updated_at.isoformat(),
+            "decided_at": row.decided_at.isoformat() if row.decided_at else None,
+            "decided_by": row.decided_by,
+            "latest_decision": latest_decision.decision if latest_decision else None,
+            "can_correct": correctable,
+            "correction_unavailable_reason": correction_reason,
+        })
+    return payloads
 
 
 def _confirmation_correction_state(session, item) -> tuple[bool, str | None]:
@@ -167,21 +238,20 @@ def list_admin_confirmations(
 ) -> dict[str, Any]:
     require_admin(request)
     with SessionLocal() as session:
+        grouped_counts = dict(session.query(
+            ManualConfirmationRequest.status, func.count(ManualConfirmationRequest.id)
+        ).group_by(ManualConfirmationRequest.status).all())
+        counts = {name: int(grouped_counts.get(name, 0)) for name in
+                  ("pending", "approved", "rejected", "superseded")}
         query = session.query(ManualConfirmationRequest)
         if status != "all":
             query = query.filter(ManualConfirmationRequest.status == status)
         if kind:
             query = query.filter(ManualConfirmationRequest.kind == kind)
-        total = query.count()
+        total = query.count() if kind else sum(counts.values()) if status == "all" else counts.get(status, 0)
         rows = query.order_by(ManualConfirmationRequest.created_at.desc(), ManualConfirmationRequest.id.desc()).offset(offset).limit(limit).all()
-        counts = {
-            name: int(session.query(func.count(ManualConfirmationRequest.id)).filter(
-                ManualConfirmationRequest.status == name
-            ).scalar() or 0)
-            for name in ("pending", "approved", "rejected", "superseded")
-        }
         return {
-            "items": [_request_payload(row, session) for row in rows],
+            "items": _confirmation_payloads(rows, session),
             "total": total, "limit": limit, "offset": offset,
             "counts": counts, "generated_at": datetime.now(timezone.utc).isoformat(),
         }

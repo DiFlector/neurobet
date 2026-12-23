@@ -1,0 +1,84 @@
+{
+  "audit": "diagnostic_only_score_transition_parity",
+  "generated_at": "2026-11-02",
+  "snapshot_corpus": "/tmp/neurobet_census/output/snapshots.sqlite",
+  "training_examples": "/tmp/neurobet_census/output/checkpoint/final/tennis_training_examples_09463002f0ff.jsonl",
+  "sample": {
+    "eligible_events": 5267,
+    "sampled_events": 200,
+    "sampling": "uniform_without_replacement",
+    "seed": 20261102,
+    "snapshot_rows": 135168
+  },
+  "derived_transitions": {
+    "point": 19058,
+    "ordinary_game": 3337,
+    "rules": "sports/tennis/src/tennis_adapter/score_transitions.py"
+  },
+  "point_pbp_comparison": {
+    "rows": 357,
+    "unique_events": 5,
+    "exact_state_outcome_agreement": 331,
+    "state_outcome_conflicts": 24,
+    "no_observed_matching_transition": 2
+  },
+  "game_pbp_comparison": {
+    "rows": 83,
+    "unique_events": 5,
+    "exact_state_outcome_agreement": 63,
+    "state_outcome_conflicts": 14,
+    "no_observed_matching_transition": 6
+  },
+  "verified_conflict_example": {
+    "fonbet_event_id": "57dc24e2-34a8-4d9e-9ef3-20b79653cce7",
+    "fonbet_source_event_id": "69109956",
+    "fonbet_participants_a_b": [
+      "Антониус М",
+      "Педрико-кравцов А"
+    ],
+    "fonbet_final_score": "6-7 6-3 6-7",
+    "source_match_id": "fVArlUH0",
+    "source_point_version_id": "dc3d11a0-a73a-41cd-a241-a37a7f08be10",
+    "source_point_index": 0,
+    "source_link_orientation": "corrected external_home_is_fonbet_a=true; previous false value is preserved in prior-link history",
+    "snapshot_id_before": "041d87db-09d0-4259-a6ce-49a733f6b12b",
+    "snapshot_observed_at": "2026-10-19T20:56:46.259682+00:00",
+    "score_before": "set 3, games 1-1, points 0-0",
+    "snapshot_transition": "At this earlier 1:1 game, 0:0 point snapshot, subsequent 0:15 score and corrected side orientation both identify Fonbet side B.",
+    "oriented_pbp_label": "Fonbet side B won after the append-only orientation correction; agrees with the observed transition.",
+    "source_final_score_matches_fonbet": true,
+    "resolution": "The originally reported conflict was caused by reversed side orientation and resolves under the corrected link. A separate point-index-0 PBP conflict at games 3:3 is recorded and excluded in tennis_pbp_exact_transition_conflict_audit_2026-11-02.json."
+  },
+  "interpretation": {
+    "training_labels_added": false,
+    "candidate_trained": false,
+    "shadow_registered": false,
+    "reason": "State-only alignment does not identify the exact PBP occurrence. Conflicts require point-index-aware sequence matching and source-link/side-order review before any transition labels are eligible for admission.",
+    "active_model_changed": false,
+    "pre_correction_state_only_comparisons_valid_for_current_source_orientation": false,
+    "note": "The state-only PBP comparisons below were generated before the Flashscore-to-Fonbet side-order correction on 2026-11-02. They are retained as historical diagnostics and must not be read as current conflict rates."
+  },
+  "corrected_link": {
+    "fonbet_event_id": "57dc24e2-34a8-4d9e-9ef3-20b79653cce7",
+    "source_match_id": "fVArlUH0",
+    "previous_link_id": "a25801c3-e6d2-4b33-b347-f8705b367248",
+    "corrected_link_id": "d64a3594-5214-48aa-9e72-fcddfec26aec",
+    "external_home_is_fonbet_a": true,
+    "available_at": "2026-11-02T05:15:00.941318+00:00",
+    "evidence": "Saved Flashscore page and match observation identify home Antonius M. (nB7oqApL), away Pedrico Kravtsov A. (SC9if6GJ), matching Fonbet A/B and the official final score."
+  },
+  "post_correction_exact_transition_audit": {
+    "report": "tennis_pbp_exact_transition_conflict_audit_2026-11-02.json",
+    "cohort_events": 5,
+    "snapshot_rows": 3517,
+    "cohort_sha256": "fed971ece1ed856579826358a467ce4c65982753ae9254caec527e12b6f51a19",
+    "point_examples_before_filter": 512,
+    "point_examples_after_filter": 511,
+    "fonbet_exact_transition_conflicts_excluded": 1,
+    "game_examples": 104,
+    "game_exact_transition_conflicts_in_direct_check": 0,
+    "training_admission": "blocked; diagnostic cohort only",
+    "point_exact_transition_conflicts": 1,
+    "point_conflict_snapshot_id": "6c57dd4f-4026-4bc5-ae20-b30edaccd485"
+  }
+}

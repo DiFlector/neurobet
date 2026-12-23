@@ -11,11 +11,15 @@ import math
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 from contracts.tennis_pit import validate_feature_source_availability
 from contracts.tennis_pit import resolve_event_attribute_observations
+from contracts.tennis_odds_free import (
+    ODDS_FREE_FEATURE_NAMES,
+    ODDS_FREE_FEATURE_NAMES_V1,
+    ODDS_FREE_FEATURE_VERSION,
+    ODDS_FREE_FEATURE_VERSION_V1,
+)
 
 
 POINTS = {"0": 0, "00": 0, "15": 1, "30": 2, "40": 3, "A": 4, "AD": 4, "ADV": 4}
-ODDS_FREE_FEATURE_VERSION_V1 = "tennis_odds_free_v1"
-ODDS_FREE_FEATURE_VERSION = "tennis_odds_free_v2"
 ODDS_FREE_BASELINE_FEATURE_VERSION = "tennis_odds_free_v3"
 ODDS_FREE_BASELINE_MODEL_VERSION = "tennis_v1.2.0"
 ODDS_FREE_BASELINE_PARAMETERS = {
@@ -45,17 +49,6 @@ ODDS_FREE_FEATURE_SOURCE_GROUPS_V1 = {
       "event_format": ("sets_to_win",),
     "event_surface": ("surface_hard", "surface_clay", "surface_grass", "surface_carpet", "surface_unknown"),
 }
-ODDS_FREE_FEATURE_NAMES_V1 = (
-    "elo_a", "elo_b", "elo_diff",
-    "win_rate_90d_a", "win_rate_90d_b", "win_rate_90d_diff",
-    "match_count_a", "match_count_b",
-    "player_metrics_missing_a", "player_metrics_missing_b",
-    "serve_probability_a", "serve_probability_b",
-    "serve_sample_weight_a", "serve_sample_weight_b",
-    "sets_a", "sets_b", "games_a", "games_b", "points_a", "points_b",
-    "server_a", "server_b", "server_unknown", "is_tiebreak", "sets_to_win",
-    "surface_hard", "surface_clay", "surface_grass", "surface_carpet", "surface_unknown",
-)
 ODDS_FREE_FEATURE_SOURCE_GROUPS = {
     "player_metrics": ODDS_FREE_FEATURE_SOURCE_GROUPS_V1["player_metrics"],
     "serve_metrics_a": ODDS_FREE_FEATURE_SOURCE_GROUPS_V1["serve_metrics_a"],
@@ -65,7 +58,6 @@ ODDS_FREE_FEATURE_SOURCE_GROUPS = {
     # mask and zero value, and is therefore not a missing-source failure.
     "event_format": ("sets_to_win", "match_format_known"),
 }
-ODDS_FREE_FEATURE_NAMES = ODDS_FREE_FEATURE_NAMES_V1[:25] + ("match_format_known",)
 ODDS_FREE_FEATURE_CONTRACTS = {
     ODDS_FREE_FEATURE_VERSION_V1: {
         "names": ODDS_FREE_FEATURE_NAMES_V1,
@@ -720,21 +712,6 @@ def player_serve_rates(session, player_a: str, player_b: str, cutoff, surface: s
     return left, right
 
 
-def infer_live_best_of_from_continuation(snapshot: Any) -> Tuple[Optional[int], Optional[str]]:
-    """Infer best-of-five only after a live source score proves best-of-three was passed."""
-    if str(getattr(snapshot, "status", "") or "").casefold() != "live":
-        return None, None
-    detail = snapshot.score_detail if isinstance(snapshot.score_detail, dict) else {}
-    sport = snapshot.sport_state if isinstance(snapshot.sport_state, dict) else {}
-    stats = sport.get("stats") if isinstance(sport.get("stats"), dict) else detail.get("stats", {})
-    sets_a = _int(stats.get("sets_a", detail.get("sets_a", 0)))
-    sets_b = _int(stats.get("sets_b", detail.get("sets_b", 0)))
-    if max(sets_a, sets_b) < 2:
-        return None, None
-    observed_at = getattr(snapshot, "observed_at", None)
-    return 5, observed_at.isoformat() if observed_at is not None else None
-
-
 def event_metadata_as_of(session, event, cutoff):
     """Resolve immutable format/surface observations for live and replay alike."""
     metadata = dict(event.metadata_json) if isinstance(event.metadata_json, dict) else {}
@@ -1123,8 +1100,13 @@ def persist_event_forecasts(session, event, states, cutoff) -> int:
     # Lock the event row so concurrent polling cannot allocate the same
     # sequence number. Only collapse an identical adjacent state: A -> B -> A
     # must produce three snapshots.
-    from db.models.events import Event
-    session.query(Event.id).filter(Event.id == event.id).with_for_update().first()
+    # Snapshot inputs are append-only and PIT bounded. Keep sequence
+    # allocation serialized without holding the row used by live ingestion.
+    from sqlalchemy import text
+    session.execute(text(
+        "SELECT pg_advisory_xact_lock(hashtext(:scope), hashtext(:event_key))"
+    ), {"scope": f"tennis_forecast:{value['model_name']}:{value['model_version']}",
+        "event_key": str(event.id)})
     latest = session.query(TennisForecastSnapshot).filter_by(
         event_id=event.id, model_name=value["model_name"], model_version=value["model_version"],
     ).order_by(TennisForecastSnapshot.sequence_no.desc()).first()

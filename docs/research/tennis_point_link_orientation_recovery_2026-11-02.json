@@ -1,0 +1,113 @@
+{
+  "audit": "confirmed_archived_dom_side_orientation_recovery",
+  "generated_at": "2026-11-02T06:06:56Z",
+  "operation": "append_only_link_versions",
+  "dry_run_before_apply": true,
+  "dry_run_counts": {
+    "scanned_links": 442,
+    "candidate_links": 197,
+    "confirmed_ids": 197,
+    "archived_documents": 28,
+    "orientation_resolved": 9,
+    "dom_identity_mismatch": 188,
+    "missing_archive": 0,
+    "missing_confirmed_identity": 0,
+    "missing_event": 0
+  },
+  "apply_counts": {
+    "scanned_links": 443,
+    "candidate_links": 198,
+    "confirmed_ids": 198,
+    "archived_documents": 28,
+    "orientation_resolved": 9,
+    "appended": 9,
+    "dom_identity_mismatch": 188,
+    "missing_archive": 1,
+    "missing_confirmed_identity": 0,
+    "missing_event": 0
+  },
+  "idempotency_repeat_counts": {
+    "scanned_links": 443,
+    "candidate_links": 189,
+    "orientation_resolved": 0,
+    "appended": 0,
+    "dom_identity_mismatch": 188,
+    "missing_archive": 1
+  },
+  "policy": "Both Fonbet participants had confirmed Flashscore player IDs; archived scoreboard DOM was parsed for those exact IDs. Appended versions carry recovery time, identity-link IDs, archived document ID and raw hash. No previous link was edited or backdated.",
+  "recovered": [
+    {
+      "fonbet_event_id": "c51d14e5-ffeb-44a7-ba7c-1a5613351147",
+      "source_match_id": "djR6Ejph",
+      "previous_link_id": "b4651033-d944-4dff-8987-6617d1901502",
+      "archived_document_id": "afd0becc-e7fd-43eb-8a2c-d7cfe0d247b8",
+      "raw_hash": "94b805fcb8a97bbfd84cd26fb720485c2703b21104723345acbb866c3ade0ff7",
+      "external_home_is_fonbet_a": true
+    },
+    {
+      "fonbet_event_id": "4d2b5ea0-d31b-4186-85ba-8145e9ae9d8a",
+      "source_match_id": "zJ1vbQrA",
+      "previous_link_id": "47269ab2-0c6b-48ee-a117-3a6adffa0e5c",
+      "archived_document_id": "16521b1f-938d-45c8-bb10-32aa2e9aeb9a",
+      "raw_hash": "7114c98d4a6b826c271f0dfa9054160635f51b2b6bb7992a4559deb096de2e17",
+      "external_home_is_fonbet_a": true
+    },
+    {
+      "fonbet_event_id": "a7d00d32-7a0b-4af5-8000-3709922ae50d",
+      "source_match_id": "pSX4P5xo",
+      "previous_link_id": "65a3135f-7672-4483-8088-77a0d009a819",
+      "archived_document_id": "5994dc6e-df3c-4807-927c-a66d9c955007",
+      "raw_hash": "46239f5803fdb5195c45058df8a84245c072770d57bef8a7a5280966c7f54ba3",
+      "external_home_is_fonbet_a": true
+    },
+    {
+      "fonbet_event_id": "a9fe52bb-b3a9-4b5e-9243-86693b11dec7",
+      "source_match_id": "0x1yL0W1",
+      "previous_link_id": "97a0d3dc-1578-4a40-8cf2-d3e4b53505ea",
+      "archived_document_id": "64454d33-4e47-4330-93dd-54535a285993",
+      "raw_hash": "40b8ed20fca1b23a050409b10711c475fe4fccd489e314e89dc87ad3f3ba881f",
+      "external_home_is_fonbet_a": true
+    },
+    {
+      "fonbet_event_id": "424f4100-3850-4c4f-addb-77e3049770cf",
+      "source_match_id": "p0JJ95cS",
+      "previous_link_id": "8a15268c-9a04-40c1-8b4b-ed457d4f4141",
+      "archived_document_id": "09e586fe-5141-441b-9b67-3c2eb1920d55",
+      "raw_hash": "890db5719c177d594e361ef0ea90d8353346c3f0c8241297c97244fe080e4f65",
+      "external_home_is_fonbet_a": true
+    },
+    {
+      "fonbet_event_id": "b2933ea5-6f32-46b6-8271-57876d7e7eb8",
+      "source_match_id": "Ao7ccy85",
+      "previous_link_id": "d8c3a3b4-2188-4783-9f75-0983e357f8fe",
+      "archived_document_id": "552d0188-f13c-41ec-8bc2-f13165110bae",
+      "raw_hash": "6e70c3699db60c8e773da3a3021d78585fb7536b6da1b978c27135a6d86c07c4",
+      "external_home_is_fonbet_a": true
+    },
+    {
+      "fonbet_event_id": "96cff1b0-ae54-430c-b192-b9c12f980b6d",
+      "source_match_id": "253WanEc",
+      "previous_link_id": "1944f751-566d-42ad-b048-4e52d9dd567d",
+      "archived_document_id": "45abb39f-6895-434d-a7b5-a38f024cbdb0",
+      "raw_hash": "3fb546543e1fde4a1f0bb77a3ab94c18776b91d9764013cab1fd9860ae96c0fa",
+      "external_home_is_fonbet_a": true
+    },
+    {
+      "fonbet_event_id": "9156d25c-acd2-4ca4-a499-84fb1acd3d17",
+      "source_match_id": "xMKjm9Ui",
+      "previous_link_id": "91575fd4-7d9f-4415-af5f-bca719bb98da",
+      "archived_document_id": "9ab26036-c2cb-4272-8172-9497fa77c158",
+      "raw_hash": "a10d147998ed01a2ca2a319f7a2444916fd801893000f12f68ec9e6ee842ae0e",
+      "external_home_is_fonbet_a": true
+    },
+    {
+      "fonbet_event_id": "c82f95d1-f49d-4eb3-8754-77ba784ddeeb",
+      "source_match_id": "O6lHKNtB",
+      "previous_link_id": "c565c4e2-66f5-4aec-b03e-9e2d6831e63c",
+      "archived_document_id": "cfd0e808-a0f8-4271-ae88-a710e01660b8",
+      "raw_hash": "cc9ed3922b30ed107dc29cba60136541ea0e08bc24a04a0689eba2e5b099853c",
+      "external_home_is_fonbet_a": true
+    }
+  ],
+  "admission_effect": "No backdated evidence was created. The frozen census and its train/validation/holdout membership remain unchanged; this operation does not clear admission blockers."
+}

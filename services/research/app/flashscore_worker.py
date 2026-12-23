@@ -108,7 +108,7 @@ def _eligible_event_batches() -> list[list[str]]:
             ))
             .order_by(Event.id).all())
     ids = [str(row[0]) for row in rows]
-    return [ids[i:i + 1000] for i in range(0, len(ids), 1000)]
+    return [ids[i:i + 100] for i in range(0, len(ids), 100)]
 
 
 async def _prepare_events(control_executor=None) -> int:

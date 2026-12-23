@@ -1,0 +1,100 @@
+{
+  "kind": "tennis_independent_match_set_checkpoint_freeze_audit",
+  "status": "verified_from_frozen_artifact_and_pre_freeze_trainer_source",
+  "verified_at_utc": "2026-11-02T12:06:12.785869+00:00",
+  "candidate_model_version_id": "cf35fa2d-eb7e-4515-8a6e-a3816977b8b2",
+  "candidate_version_tag": "tennis_v1.0.0",
+  "checkpoint_frozen_at": "2026-11-02T09:51:44.751244+00:00",
+  "checkpoint_sha256": "a398f2c817c5ac53fae37ca3ad3cbe5d0fcecc49ac845aeb5c9eddd91b82511b",
+  "calibrators_pickle_sha256": "402bc4f19f2509f91f3aad25f07d96ac4a9b7ccb15f67d75b880babf86ddba1e",
+  "feature_contract_sha256": "bb88b4b678feda742d88ff5d2d9cfbc677ab21c5d22b4a23b96bd79b92c4bab4",
+  "feature_contract_version": "tennis_independent_match_set_v1",
+  "training_data_sha256": "a76352dd91bf6eceacaef3144feca56e98744e1fdb34fa1dd516ccbe87742cd4",
+  "development_manifest_sha256": "54ee45d4232231467de361693f76af766e12ed5e94ebaa12845e6bd617dc8cb4",
+  "selection_policy_sha256": "451b645246dd553e89c09e5e2ef480cb889ac5370263eececab079c4aef7e957",
+  "selection_policy": {
+    "protocol_version": "tennis_independent_match_set_selection_v1",
+    "seed": 42,
+    "sampling": {
+      "deduplicate": "consecutive identical 12-field state vectors",
+      "max_snapshots_per_match": 12,
+      "selection": "evenly spaced by observed time, preserving first and last",
+      "sample_weight": "each match contributes equal total weight"
+    },
+    "split": {
+      "development_fraction": 0.8,
+      "calibration_fraction": 0.2,
+      "validation_windows": 4,
+      "fold_i_train_fraction": 0.6,
+      "fold_fraction_increment": 0.1,
+      "fold_i_validation_start_fraction": 0.6,
+      "fold_i_validation_end_fraction": 0.7,
+      "exclude_train_labels_available_after_validation_start": true,
+      "whole_match_assignment": true
+    },
+    "admission": {
+      "train_unique_matches_per_target_min": 500,
+      "validation_unique_matches_per_target_min": 100,
+      "both_classes_required": true,
+      "feature_pit_and_label_source_time_required": true,
+      "calibration_unique_matches_per_target_min": 100,
+      "calibration_both_classes_required": true
+    },
+    "candidates": {
+      "lr": {
+        "estimator": "StandardScaler + LogisticRegression",
+        "C": 1.0,
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "gb": {
+        "estimator": "HistGradientBoostingClassifier",
+        "learning_rate": 0.05,
+        "max_iter": 80,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1.0,
+        "early_stopping": false,
+        "random_state": 42
+      }
+    },
+    "feature_groups_evaluation_order": [
+      "core",
+      "plus_surface",
+      "plus_serve_return",
+      "plus_ranking",
+      "full"
+    ],
+    "selection": {
+      "primary_metric": "mean match-weighted Brier over both targets and all four validation windows",
+      "tie_break": "prefer LR, then first candidate in feature-group evaluation order"
+    },
+    "calibration": {
+      "method": "sigmoid LogisticRegression C=1 on model logits",
+      "source": "separate latest chronological calibration block",
+      "per_match_weighting": true
+    },
+    "future_holdout": {
+      "starts_after_candidate_freeze_and_registration": true,
+      "min_unique_matches_per_target": 200,
+      "both_classes_per_target": true,
+      "min_shadow_days": 7,
+      "min_paired_control_snapshots": 100,
+      "quality_metrics_sealed_until_all_gates": true
+    }
+  },
+  "trainer_source": {
+    "path": "scripts/research/train_independent_singles.py",
+    "sha256": "54a44bd3213da2e4a0167435c535437ce3950ba790884a4ba3ba4d5770e05284",
+    "mtime_utc": "2026-11-02T09:45:08.868134+00:00",
+    "mtime_precedes_checkpoint_freeze": true,
+    "git_worktree_status": "unmodified at audit time"
+  },
+  "active_control": {
+    "active_model_version_id": "5b38b880-dfc8-4e2b-a3d9-8526443924dd",
+    "active_model_name": "tennis_independent_boosting",
+    "active_version_tag": "tennis_v1.0.0",
+    "active_checkpoint_sha256": "f5eba43fa32cace16af2c121170253f72306b83a4b475aa44636e083a19a9fbd"
+  },
+  "interpretation": "Candidate checkpoint bytes were not changed. The pre-freeze trainer source hash and explicit policy hash are recorded in this audit sidecar; they are not embedded inside the already frozen checkpoint. Future candidate checkpoints must embed these policy hashes at creation.",
+  "freeze_audit_sha256": "3a461212db73f0c44555c80781835748e7ec571247f10de70eac5ace1853cfc6"
+}

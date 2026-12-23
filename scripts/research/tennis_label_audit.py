@@ -17,10 +17,12 @@ from db.models import (Event, EventStateSnapshot, ExtTennisMatch, League,
     TennisPlayerIdentityLink, TennisPlayerMetricSnapshot, TennisPlayerProfile, TennisPointDocument,
     TennisPointHistoryVersion, TennisPointMatchLink)
 from db.models.external_tennis import TennisEventAttributeObservation
+from contracts.tennis_odds_free import ODDS_FREE_FEATURE_NAMES
 from contracts.tennis_pit import (resolve_event_attribute_observations,
                                    validate_feature_source_availability,
                                    validate_feature_source_evidence, resolve_unknown_player_history, resolve_unknown_serve_history)
 from tennis_adapter.point_history import is_authoritative_point_history_version
+from tennis_adapter.score_transitions import ScoreState, next_point_winner
 from tennis_adapter.history_linking import official_result
 from tennis_result_observation import score_signature
 
@@ -31,13 +33,7 @@ PIT_FEATURE_SOURCE_GROUPS = (
 )
 SNAPSHOT_LOOKUP_BATCH_SIZE = 100
 SNAPSHOT_HISTORY_LOOKUP_BATCH_SIZE = 10
-ODDS_FREE_V2_FEATURE_NAMES = (
-    "elo_a", "elo_b", "elo_diff", "win_rate_90d_a", "win_rate_90d_b", "win_rate_90d_diff",
-    "match_count_a", "match_count_b", "player_metrics_missing_a", "player_metrics_missing_b",
-    "serve_probability_a", "serve_probability_b", "serve_sample_weight_a", "serve_sample_weight_b",
-    "sets_a", "sets_b", "games_a", "games_b", "points_a", "points_b",
-    "server_a", "server_b", "server_unknown", "is_tiebreak", "sets_to_win", "match_format_known",
-)
+ODDS_FREE_V2_FEATURE_NAMES = tuple(ODDS_FREE_FEATURE_NAMES)
 
 
 def _missing_feature_values(values: dict | None) -> list[str]:
@@ -312,6 +308,74 @@ def _resolve_source_examples(provenance):
     return kept, conflicts
 
 
+def _exclude_exact_fonbet_point_conflicts(provenance, snapshots_by_event):
+    """Drop PBP point labels contradicted by the next exact Fonbet score change.
+
+    Identical score polls are skipped. A changed but non-classifiable score
+    breaks the chain; we never infer across a jump, correction, or set change.
+    """
+    kept = {}
+    conflicts = []
+    transitions = {}
+    for event_id, rows in snapshots_by_event.items():
+        ordered = sorted(rows, key=lambda row: (row[2], str(row[1])))
+        group_state = None
+        group_rows = []
+        for state, snapshot_id, observed_at in ordered:
+            if group_rows and state == group_state:
+                group_rows.append((snapshot_id, observed_at))
+                continue
+            if group_rows:
+                before_id, before_at = group_rows[-1]
+                winner = (_score_state_transition_winner(group_state, state)
+                          if observed_at > before_at else None)
+                if winner is not None:
+                    evidence = {"winner": winner, "after_snapshot_id": str(snapshot_id),
+                                "after_observed_at": observed_at.isoformat()}
+                    for prior_id, _prior_at in group_rows:
+                        transitions[(str(event_id), str(prior_id))] = evidence
+            group_state = state
+            group_rows = [(snapshot_id, observed_at)]
+
+    for key, row in provenance.items():
+        transition = transitions.get((str(row.get("fonbet_event_id")), str(row.get("snapshot_id")))) \
+            if row.get("target") == "point" else None
+        if transition is None or transition["winner"] == row.get("label"):
+            kept[key] = row
+            continue
+        conflicts.append({
+            "target": "point", "conflict_type": "fonbet_exact_score_transition",
+            "fonbet_event_id": row.get("fonbet_event_id"),
+            "fonbet_source_event_id": row.get("fonbet_source_event_id"),
+            "snapshot_id": row.get("snapshot_id"),
+            "snapshot_observed_at": row.get("snapshot_observed_at"),
+            "next_snapshot_id": transition["after_snapshot_id"],
+            "next_snapshot_observed_at": transition["after_observed_at"],
+            "point_document_id": row.get("point_document_id"),
+            "point_version_id": row.get("point_version_id"),
+            "source_match_id": row.get("source_match_id"),
+            "point_index": row.get("point_index"),
+            "source_label": row.get("label"),
+            "fonbet_transition_label": transition["winner"],
+            "label_available_at": row.get("label_available_at"),
+        })
+    return kept, conflicts
+
+
+def _score_state_transition_winner(before_state, after_state):
+    if not (isinstance(before_state, tuple) and isinstance(after_state, tuple)
+            and len(before_state) == len(after_state) == 5):
+        return None
+    try:
+        before = ScoreState(before_state[0], *before_state[1], *before_state[2],
+                            before_state[4], before_state[3])
+        after = ScoreState(after_state[0], *after_state[1], *after_state[2],
+                           after_state[4], after_state[3])
+    except (TypeError, ValueError):
+        return None
+    return next_point_winner(before, after)
+
+
 def _indexed_result_snapshot_evidence(events: dict, snapshots, *, cutoff=None) -> dict:
     """Revalidate exact saved final-score witnesses against current DB bytes."""
     evidence = {}
@@ -526,86 +590,12 @@ def _summarize_snapshot_source_coverage(checks: list[dict]) -> dict:
 def _materialize_odds_free_feature_values(event, snapshot, snapshot_at,
                                          metric_values_by_side, serve_values_by_side,
                                          event_attributes=None):
-    """Materialize v2; unknown format and missingness are explicit feature values."""
-    detail = snapshot.score_detail if isinstance(snapshot.score_detail, dict) else {}
-    sport = snapshot.sport_state if isinstance(snapshot.sport_state, dict) else {}
-    stats = detail.get("stats") if isinstance(detail.get("stats"), dict) else sport.get("stats", {})
-    stats = stats if isinstance(stats, dict) else {}
-    lines = stats.get("set_lines") if isinstance(stats.get("set_lines"), list) else []
-    live_line = next((row for row in reversed(lines) if isinstance(row, dict) and row.get("live")), {})
-    game = detail.get("current_game") if isinstance(detail.get("current_game"), dict) else {}
-    values = {}
+    """Compatibility wrapper around the shared tennis feature mapper."""
+    from tennis_adapter.odds_free_features import materialize_odds_free_feature_values
 
-    side_features = {}
-    for side in ("a", "b"):
-        payload = metric_values_by_side.get(side)
-        payload = payload if isinstance(payload, dict) else {}
-        elo = payload.get("elo") if isinstance(payload.get("elo"), dict) else {}
-        recent = payload.get("recent") if isinstance(payload.get("recent"), dict) else {}
-        recent90 = recent.get("days_90") if isinstance(recent.get("days_90"), dict) else {}
-        overall = payload.get("overall") if isinstance(payload.get("overall"), dict) else {}
-        serve = serve_values_by_side.get(side)
-        points, points_won = serve if serve else (0.0, 0.0)
-        points, points_won = float(points or 0), float(points_won or 0)
-        rate = ((points_won + 0.62 * 200.0) / (points + 200.0)) if points > 0 else 0.62
-        side_features[side] = {
-            "elo": float(elo.get("overall", 1500.0)),
-            "win_rate": (float(recent90.get("wins", 0)) + 1.0) / (float(recent90.get("matches", 0)) + 2.0),
-            "matches": int(overall.get("matches", 0) or 0),
-            "missing": not bool(payload),
-            "serve_rate": min(0.90, max(0.35, rate)),
-            "serve_weight": min(0.95, points / (points + 200.0)) if points > 0 else 0.0,
-        }
-    a, b = side_features["a"], side_features["b"]
-    values.update({
-        "elo_a": a["elo"], "elo_b": b["elo"], "elo_diff": a["elo"] - b["elo"],
-        "win_rate_90d_a": a["win_rate"], "win_rate_90d_b": b["win_rate"],
-        "win_rate_90d_diff": a["win_rate"] - b["win_rate"],
-        "match_count_a": a["matches"], "match_count_b": b["matches"],
-        "player_metrics_missing_a": a["missing"], "player_metrics_missing_b": b["missing"],
-        "serve_probability_a": a["serve_rate"], "serve_probability_b": b["serve_rate"],
-        "serve_sample_weight_a": a["serve_weight"], "serve_sample_weight_b": b["serve_weight"],
-    })
-    try:
-        values.update({"games_a": int(live_line["games_a"]), "games_b": int(live_line["games_b"])})
-        values.update({"sets_a": int(stats.get("sets_a", detail.get("sets_a", 0))),
-                       "sets_b": int(stats.get("sets_b", detail.get("sets_b", 0)))})
-        tie = bool(game.get("is_tiebreak") or sport.get("tiebreak") or
-                   (values["games_a"] == values["games_b"] == 6))
-        if tie:
-            values["points_a"], values["points_b"] = int(game.get("points_a")), int(game.get("points_b"))
-        else:
-            pa, pb = _point_order(game.get("points_a")), _point_order(game.get("points_b"))
-            if pa is None or pb is None:
-                raise ValueError("point_score_missing")
-            values["points_a"], values["points_b"] = pa, pb
-        server = detail.get("server") or sport.get("server")
-        server = {"player_a": "a", "player_b": "b", "a": "a", "b": "b"}.get(str(server).casefold())
-        values.update({"server_a": server == "a", "server_b": server == "b",
-                       "server_unknown": server not in {"a", "b"}, "is_tiebreak": tie})
-    except (KeyError, TypeError, ValueError):
-        for key in ("sets_a", "sets_b", "games_a", "games_b", "points_a", "points_b",
-                    "server_a", "server_b", "server_unknown", "is_tiebreak"):
-            values.pop(key, None)
-
-    metadata = dict(event.metadata_json) if isinstance(event.metadata_json, dict) else {}
-    for attr, observation in (event_attributes or {}).items():
-        metadata[attr] = observation.value_json.get("value")
-        metadata[f"{attr}_available_at"] = observation.available_at.isoformat()
-    raw_format_at = metadata.get("best_of_available_at")
-    try:
-        format_at = datetime.fromisoformat(str(raw_format_at).replace("Z", "+00:00")) if raw_format_at else None
-        if format_at and format_at.tzinfo is None:
-            format_at = format_at.replace(tzinfo=timezone.utc)
-        best_of = int(metadata.get("best_of"))
-        if best_of not in (3, 5) or format_at is None or format_at > snapshot_at:
-            best_of = None
-    except (TypeError, ValueError, OverflowError):
-        best_of = None
-    values["sets_to_win"] = best_of // 2 + 1 if best_of is not None else 0
-    values["match_format_known"] = best_of is not None
-    return {key: float(value) if isinstance(value, bool) else value for key, value in values.items()}
-
+    return materialize_odds_free_feature_values(event, snapshot, snapshot_at,
+                                                metric_values_by_side, serve_values_by_side,
+                                                event_attributes)
 
 def _is_finished_set(a: int, b: int) -> bool:
     high, low = max(a, b), min(a, b)
@@ -2147,8 +2137,12 @@ def build_report(*, snapshot_index_path: str | None = None,
                     snapshot.observed_at, item={"set": set_no, "game_score": list(score),
                     "source": "fonbet_official_result"})
 
+        example_provenance, transition_conflicts = _exclude_exact_fonbet_point_conflicts(
+            example_provenance, snapshots_by_event)
+        exclusions['fonbet_point_transition_conflict'] += len(transition_conflicts)
         example_provenance, source_conflicts = _resolve_source_examples(example_provenance)
         exclusions['conflicting_source_labels'] += len(source_conflicts)
+        source_conflicts = transition_conflicts + source_conflicts
         report['source_conflicts_manifest'] = _write_audit_jsonl(source_conflicts, training_examples_output_dir,
                                                                'tennis_source_label_conflicts')
         for target in ("point", "game", "set"):

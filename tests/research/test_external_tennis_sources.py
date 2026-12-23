@@ -376,7 +376,7 @@ def test_live_catalog_quota_retry_targets_the_next_allowed_boundary():
     }, now) is None
 
 
-def test_live_tennis_profile_worker_uses_two_free_calls_and_archives_profile(monkeypatch):
+def test_live_tennis_profile_worker_uses_six_player_batch_and_archives_profile(monkeypatch):
     import asyncio
     import json
     from app.external_tennis_sources import ExternalTennisSourcesWorker
@@ -390,13 +390,14 @@ def test_live_tennis_profile_worker_uses_two_free_calls_and_archives_profile(mon
             return [target]
 
     class Connection:
-        def execute(self, statement, *_args, **_kwargs):
+        def execute(self, statement, params=None, **_kwargs):
             sql = str(statement)
             assert "cp.display_name" in sql
             assert "s.state_json->>'requested_name'=" in sql
             assert "PARTITION BY lookup_name" in sql
             assert "source='fonbet' AND source_event_id ~ '^[0-9]+$'" in sql
             assert "last_seen_at >= now()-interval '90 seconds'" in sql
+            assert params["limit"] == 6
             return Result()
 
     class Transaction:
@@ -430,7 +431,7 @@ def test_live_tennis_profile_worker_uses_two_free_calls_and_archives_profile(mon
     worker._archive_external_get = fetch
     worker._save_source_snapshot = lambda source, key, state: snapshots.append((source, key, state))
     monkeypatch.setenv("LIVE_TENNIS_API_KEY", "test-key")
-    result = asyncio.run(worker._fetch_live_tennis_profiles())
+    result = asyncio.run(worker._fetch_live_tennis_profiles(limit=99))
 
     assert result == {"attempted": 1, "saved": 1, "skipped": 0}
     assert len(reservations) == 2

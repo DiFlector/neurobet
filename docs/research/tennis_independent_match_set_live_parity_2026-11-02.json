@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-02T12:06:58.817703+00:00",
+  "candidate_model_version_id": "cf35fa2d-eb7e-4515-8a6e-a3816977b8b2",
+  "candidate_checkpoint_sha256": "a398f2c817c5ac53fae37ca3ad3cbe5d0fcecc49ac845aeb5c9eddd91b82511b",
+  "active_control_model_version_id": "5b38b880-dfc8-4e2b-a3d9-8526443924dd",
+  "active_control_checkpoint_sha256": "f5eba43fa32cace16af2c121170253f72306b83a4b475aa44636e083a19a9fbd",
+  "future_cohort_matches": 23,
+  "candidate_forecast_rows_checked": 2455,
+  "candidate_rows_with_checkpoint_inference_parity": 2455,
+  "active_control_stage_snapshots": 57,
+  "matching_candidate_stage_snapshots": 57,
+  "missing_candidate_stage_snapshots": 0,
+  "live_materializer_stage_vectors_rebuilt": 57,
+  "live_materializer_stage_vectors_exact": 57,
+  "maximum_checkpoint_replay_absolute_delta": 0.0,
+  "technical_errors": {},
+  "results_opened": false,
+  "labels_read": false,
+  "odds_read": false,
+  "bankroll_operations_created": 0
+}

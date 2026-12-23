@@ -1,0 +1,154 @@
+{
+  "generated_at": "2026-11-01T20:49:58.105685+00:00",
+  "mode": "dry_run",
+  "scope": "single live tennis participants last seen within the configured freshness window",
+  "live_age_seconds": 90,
+  "changes": [
+    {
+      "participant_id": "1683aeb3-7625-4624-b319-376762fdd366",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "1f454edc-c772-4682-a54b-7f4cb5f25440",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "1ffa883a-65a4-469c-8edc-cc16b7c5907b",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "262dc678-53aa-4150-aa43-8ab2c13e8a98",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "2e772962-5c8a-49db-be69-b57d532804d9",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "4f6d1a56-4832-4482-beb2-87e51981b80d",
+      "job_status": "blocked",
+      "job_error": "SEARCH_CANDIDATES_REJECTED_BY_NAME",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "56e47bde-a6da-405e-adee-361437f3f063",
+      "job_status": "blocked",
+      "job_error": "SEARCH_CANDIDATES_REJECTED_BY_NAME",
+      "profile_history_matches": 5,
+      "before_status": "running",
+      "after_status": "stale"
+    },
+    {
+      "participant_id": "5861a9de-85aa-4c5b-92d9-684b4b041434",
+      "job_status": "blocked",
+      "job_error": "SEARCH_CANDIDATES_REJECTED_BY_NAME",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "68d7e3fa-a63f-4b7c-aad7-6479665989cf",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "7a77efde-66e1-435b-8a87-27d28567887f",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "7c164d09-a915-419b-9d83-2a2f7bd64912",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "87e55334-f2ba-4cf1-9954-1752e37aeb37",
+      "job_status": "blocked",
+      "job_error": "SEARCH_CANDIDATES_REJECTED_BY_NAME",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "8c3e1e1d-ce4d-4eea-af1d-ce613dc4bd26",
+      "job_status": "blocked",
+      "job_error": "SEARCH_CANDIDATES_REJECTED_BY_NAME",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "8f29957b-cab5-4186-a953-f865e8b02de8",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "a6eec100-d0ef-4101-9a91-9f44a505ee98",
+      "job_status": "blocked",
+      "job_error": "SEARCH_CANDIDATES_REJECTED_BY_NAME",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "dc26e183-5a58-4716-b375-7abd0ae0f517",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "fc82a75a-92cd-42ee-995d-bff68c2c325f",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    }
+  ],
+  "fresh_live_events": 11,
+  "fresh_live_participants": 22,
+  "summary": {
+    "candidates": 17,
+    "applied": 0,
+    "status_changes": {
+      "not_found": 16,
+      "stale": 1
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-11-01T20:50:11.649318+00:00",
+  "mode": "apply",
+  "scope": "single live tennis participants last seen within the configured freshness window",
+  "live_age_seconds": 90,
+  "changes": [
+    {
+      "participant_id": "262dc678-53aa-4150-aa43-8ab2c13e8a98",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "4f6d1a56-4832-4482-beb2-87e51981b80d",
+      "job_status": "blocked",
+      "job_error": "SEARCH_CANDIDATES_REJECTED_BY_NAME",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "56e47bde-a6da-405e-adee-361437f3f063",
+      "job_status": "blocked",
+      "job_error": "SEARCH_CANDIDATES_REJECTED_BY_NAME",
+      "profile_history_matches": 5,
+      "before_status": "running",
+      "after_status": "stale"
+    },
+    {
+      "participant_id": "7a77efde-66e1-435b-8a87-27d28567887f",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "7c164d09-a915-419b-9d83-2a2f7bd64912",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "87e55334-f2ba-4cf1-9954-1752e37aeb37",
+      "job_status": "blocked",
+      "job_error": "SEARCH_CANDIDATES_REJECTED_BY_NAME",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "8f29957b-cab5-4186-a953-f865e8b02de8",
+      "job_status": "retry",
+      "job_error": "SEARCH_COMPLETED_NO_MATCH",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    },
+    {
+      "participant_id": "a6eec100-d0ef-4101-9a91-9f44a505ee98",
+      "job_status": "blocked",
+      "job_error": "SEARCH_CANDIDATES_REJECTED_BY_NAME",
+      "profile_history_matches": 0,
+      "before_status": "running",
+      "after_status": "not_found"
+    }
+  ],
+  "fresh_live_events": 11,
+  "fresh_live_participants": 22,
+  "summary": {
+    "candidates": 8,
+    "applied": 8,
+    "status_changes": {
+      "not_found": 7,
+      "stale": 1
+    }
+  }
+}

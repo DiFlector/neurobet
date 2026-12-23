@@ -1,8 +1,11 @@
 import asyncio
+import hashlib
 import logging
 import os
 import signal
 import threading
+import time
+import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
 
@@ -30,6 +33,7 @@ signal.signal(signal.SIGINT, handle_shutdown)
 signal.signal(signal.SIGTERM, handle_shutdown)
 
 _logged_skips: set[str] = set()
+_checkpoint_fingerprints: dict[tuple[str, int, int], str] = {}
 
 
 def _log_skip_once(key: str, message: str) -> None:
@@ -37,6 +41,104 @@ def _log_skip_once(key: str, message: str) -> None:
         return
     _logged_skips.add(key)
     logger.info(message)
+
+
+def _record_match_set_collection_error(session, predictor, event_id, error) -> None:
+    """Count distinct event/error-type failures for technical SHADOW status."""
+    try:
+        from db.models.ml_registry import ModelVersion
+
+        version_id = (predictor.checkpoint_data or {}).get("model_version_id")
+        if not version_id:
+            return
+        row = session.query(ModelVersion).filter(ModelVersion.id == uuid.UUID(str(version_id))).one_or_none()
+        if row is None or row.model_name != "tennis_independent_match_set":
+            return
+        metrics = dict(row.metrics or {})
+        collection = dict(metrics.get("match_set_collection") or {})
+        keys = list(collection.get("error_keys") or [])
+        key = f"{event_id}:{type(error).__name__}"
+        if key not in keys:
+            keys.append(key)
+            collection["error_count"] = int(collection.get("error_count") or 0) + 1
+            collection["error_keys"] = keys[-1000:]
+            collection["last_error_at"] = datetime.now(timezone.utc).isoformat()
+            metrics["match_set_collection"] = collection
+            row.metrics = metrics
+            session.flush()
+    except Exception as record_error:
+        logger.debug("Could not record match/set SHADOW collection error: %s", record_error)
+
+
+def _record_match_set_collection_attempt(session, predictor, event_id) -> None:
+    """Persist source-independent future-cohort membership before feature work."""
+    try:
+        from db.models.ml_registry import ModelVersion
+
+        version_id = (predictor.checkpoint_data or {}).get("model_version_id")
+        if not version_id:
+            return
+        row = session.query(ModelVersion).filter(ModelVersion.id == uuid.UUID(str(version_id))).one_or_none()
+        if row is None or row.model_name != "tennis_independent_match_set":
+            return
+        metrics = dict(row.metrics or {})
+        collection = dict(metrics.get("match_set_collection") or {})
+        event_key = str(event_id)
+        keys = list(collection.get("eligible_event_keys") or [])
+        if event_key in keys:
+            return
+        if len(keys) >= 10000:
+            collection["eligible_event_tracking_overflow"] = True
+        else:
+            keys.append(event_key)
+            collection["eligible_event_keys"] = keys
+        collection["eligible_event_count"] = int(collection.get("eligible_event_count") or 0) + 1
+        collection.setdefault("first_eligible_at", datetime.now(timezone.utc).isoformat())
+        collection["last_eligible_at"] = datetime.now(timezone.utc).isoformat()
+        metrics["match_set_collection"] = collection
+        row.metrics = metrics
+        session.flush()
+    except Exception as record_error:
+        logger.debug("Could not record match/set SHADOW cohort membership: %s", record_error)
+
+
+def _match_set_shadow_cohort_eligible(states, checkpoint_data):
+    """Return whether the event's first observed live state follows the freeze."""
+    live_times = [
+        row.observed_at for row in states or []
+        if str(row.status or "").lower() == "live" and row.observed_at is not None
+    ]
+    if not live_times:
+        return False, None
+    try:
+        frozen_at = datetime.fromisoformat(
+            str((checkpoint_data or {}).get("checkpoint_frozen_at")).replace("Z", "+00:00")
+        )
+        registered_at = datetime.fromisoformat(
+            str((checkpoint_data or {}).get("shadow_registered_at")).replace("Z", "+00:00")
+        )
+        runtime_loaded_at = datetime.fromisoformat(
+            str((checkpoint_data or {}).get("shadow_runtime_loaded_at")).replace("Z", "+00:00")
+        )
+        if frozen_at.tzinfo is None:
+            frozen_at = frozen_at.replace(tzinfo=timezone.utc)
+        if registered_at.tzinfo is None:
+            registered_at = registered_at.replace(tzinfo=timezone.utc)
+        if runtime_loaded_at.tzinfo is None:
+            runtime_loaded_at = runtime_loaded_at.replace(tzinfo=timezone.utc)
+        normalized_times = [
+            value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value
+            for value in live_times
+        ]
+        return min(normalized_times) > max(frozen_at, registered_at, runtime_loaded_at), None
+    except (TypeError, ValueError, OverflowError) as exc:
+        return False, exc
+
+
+def _match_set_collection_error_is_relevant(states, checkpoint_data):
+    """Only candidate-cohort failures belong in SHADOW collection metrics."""
+    eligible, metadata_error = _match_set_shadow_cohort_eligible(states, checkpoint_data)
+    return eligible or metadata_error is not None
 
 
 def _ready_tennis_preparation(session, events) -> set[str]:
@@ -124,8 +226,49 @@ def load_registry_predictors() -> tuple[Dict[str, MLPredictor], Dict[str, List[M
             )
             continue
         predictor.registry_status = row.status
-        predictor.checkpoint_data.setdefault("model_name", row.model_name)
-        predictor.checkpoint_data.setdefault("version_tag", row.version_tag)
+        # Registry identity is authoritative for persisted forecasts and
+        # paired holdout lookup. Older independent checkpoints can contain the
+        # fallback string "unregistered" even when loaded through a registry
+        # row; setdefault would silently preserve that stale identity.
+        predictor.checkpoint_data["model_name"] = row.model_name
+        predictor.checkpoint_data["version_tag"] = row.version_tag
+        predictor.checkpoint_data["model_version_id"] = str(row.id)
+        predictor.checkpoint_data.setdefault("shadow_registered_at", row.created_at.isoformat())
+        if row.model_name == "tennis_independent_match_set" and row.status == "SHADOW":
+            collection = ((row.metrics or {}).get("match_set_collection") or {})
+            runtime_loaded_at = collection.get("runtime_loaded_at")
+            proposed_runtime_loaded_at = datetime.now(timezone.utc).isoformat()
+            try:
+                with SessionLocal() as session:
+                    current = session.get(ModelVersion, row.id)
+                    if current is None or current.status != "SHADOW":
+                        logger.info("Skip match/set candidate %s: registry status changed before runtime load", row.version_tag)
+                        continue
+                    metrics = dict(current.metrics or {})
+                    current_collection = dict(metrics.get("match_set_collection") or {})
+                    runtime_loaded_at = current_collection.setdefault(
+                        "runtime_loaded_at", proposed_runtime_loaded_at
+                    )
+                    parsed_runtime_loaded_at = datetime.fromisoformat(
+                        str(runtime_loaded_at).replace("Z", "+00:00")
+                    )
+                    if parsed_runtime_loaded_at.tzinfo is None:
+                        parsed_runtime_loaded_at = parsed_runtime_loaded_at.replace(tzinfo=timezone.utc)
+                    current_collection["runtime_loaded_at"] = parsed_runtime_loaded_at.astimezone(timezone.utc).isoformat()
+                    metrics["match_set_collection"] = current_collection
+                    metrics["shadow_readiness"] = "passed"
+                    metrics["future_holdout_status"] = "collecting"
+                    metrics["release_readiness"] = "blocked_until_future_holdout_and_shadow_gates"
+                    current.metrics = metrics
+                    session.commit()
+                    runtime_loaded_at = current_collection["runtime_loaded_at"]
+            except (TypeError, ValueError, OverflowError) as exc:
+                logger.warning("Skip match/set candidate %s: invalid persisted runtime load time: %s", row.version_tag, exc)
+                continue
+            except Exception as exc:
+                logger.warning("Skip match/set candidate %s: could not persist runtime load time: %s", row.version_tag, exc)
+                continue
+            predictor.checkpoint_data["shadow_runtime_loaded_at"] = runtime_loaded_at
         loaded.append((sport, row, predictor))
 
     from tennis_adapter.policy import _assigned, load_tennis_policy
@@ -133,6 +276,18 @@ def load_registry_predictors() -> tuple[Dict[str, MLPredictor], Dict[str, List[M
     policy = load_tennis_policy()
     match_identity = _assigned(policy.match_model)
     set_identity = _assigned(policy.set_model)
+    # A promoted independent match/set checkpoint has both heads in one
+    # immutable artifact. Selecting that line from the registry replaces the
+    # match and set assignments together; rollback to RETIRED removes it.
+    promoted_match_set = next((
+        (row, predictor) for _, row, predictor in loaded
+        if row.status == "ACTIVE" and row.model_name == "tennis_independent_match_set"
+        and isinstance((row.metrics or {}).get("match_set_release"), dict)
+        and (row.metrics or {}).get("match_set_release", {}).get("status") == "passed"
+    ), None)
+    if promoted_match_set:
+        promoted_row, _ = promoted_match_set
+        match_identity = set_identity = (promoted_row.model_name, promoted_row.version_tag)
     by_sport: Dict[str, list] = {}
     for sport, row, predictor in loaded:
         by_sport.setdefault(sport, []).append((row, predictor))
@@ -181,6 +336,107 @@ def _snapshot_key(states, odds_rows) -> Optional[str]:
 
 def _model_line(predictor: MLPredictor) -> str:
     return str((predictor.checkpoint_data or {}).get("model_name") or "")
+
+
+def _decision_provenance(predictor, feature_vector, states, odds_rows, snapshot_at: str,
+                         extra_sources: Optional[list] = None, market: str = "") -> dict:
+    """Capture the exact live input, checkpoint, contract, and source rows."""
+    checkpoint_path = str(getattr(predictor, "checkpoint_path", "") or "")
+    checkpoint_sha256 = None
+    try:
+        stat = os.stat(checkpoint_path)
+        fingerprint_key = (checkpoint_path, stat.st_size, stat.st_mtime_ns)
+        checkpoint_sha256 = _checkpoint_fingerprints.get(fingerprint_key)
+        if checkpoint_sha256 is None:
+            digest = hashlib.sha256()
+            with open(checkpoint_path, "rb") as checkpoint:
+                for chunk in iter(lambda: checkpoint.read(1024 * 1024), b""):
+                    digest.update(chunk)
+            checkpoint_sha256 = digest.hexdigest()
+            _checkpoint_fingerprints.clear()
+            _checkpoint_fingerprints[fingerprint_key] = checkpoint_sha256
+    except OSError:
+        pass
+
+    def source_refs(rows, kind, upper_bound=None):
+        refs = []
+        cutoff = upper_bound or feature_vector.feature_cutoff_timestamp
+        for row in rows or []:
+            observed_at = getattr(row, "observed_at", None)
+            if observed_at is not None and cutoff is not None:
+                normalized = observed_at if observed_at.tzinfo else observed_at.replace(tzinfo=timezone.utc)
+                normalized_cutoff = cutoff if cutoff.tzinfo else cutoff.replace(tzinfo=timezone.utc)
+                if normalized > normalized_cutoff:
+                    continue
+            ref = {"kind": kind}
+            for field in ("id", "observed_at", "raw_hash", "content_hash", "raw_object_key", "market_type", "line_value"):
+                value = getattr(row, field, None)
+                if value is not None:
+                    ref[field] = value.isoformat() if isinstance(value, datetime) else str(value)
+            if len(ref) > 1:
+                refs.append(ref)
+        return refs
+
+    model = getattr(predictor, "checkpoint_data", None) or {}
+    model_feature_names = list(model.get("feature_names") or [])
+    if model.get("kind") in ("independent_singles_v2", "independent_singles_match_set_v1") and not model_feature_names:
+        from .tennis_forecast import ODDS_FREE_FEATURE_NAMES
+        model_feature_names = list(ODDS_FREE_FEATURE_NAMES)
+    source_states = list(states or [])
+    source_odds = list(odds_rows or [])
+    odds_source_cutoff = feature_vector.feature_cutoff_timestamp
+    if model.get("kind") in ("independent_singles_v2", "independent_singles_match_set_v1"):
+        # The odds-free checkpoint consumes the latest score state only. Odds
+        # are retained solely as the exact paired quote used by decision gates.
+        source_states = source_states[-1:]
+        try:
+            decision_cutoff = datetime.fromisoformat(str(snapshot_at).replace("Z", "+00:00"))
+            if decision_cutoff.tzinfo is None:
+                decision_cutoff = decision_cutoff.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError, OverflowError):
+            decision_cutoff = None
+        if decision_cutoff is not None:
+            odds_source_cutoff = decision_cutoff
+        if str(market).startswith("set_winner:"):
+            wanted_type = "set_winner"
+            try:
+                wanted_line = float(str(market).split(":", 1)[1])
+            except ValueError:
+                wanted_line = None
+        else:
+            wanted_type, wanted_line = "match_winner", None
+        latest_by_outcome = {}
+        for row in source_odds:
+            if getattr(row, "market_type", None) != wanted_type:
+                continue
+            if wanted_line is not None and float(getattr(row, "line_value", -1) or -1) != wanted_line:
+                continue
+            outcome = str(getattr(row, "outcome", ""))
+            observed_at = getattr(row, "observed_at", None)
+            if observed_at is None:
+                continue
+            prior = latest_by_outcome.get(outcome)
+            if prior is None or observed_at > prior.observed_at:
+                latest_by_outcome[outcome] = row
+        source_odds = list(latest_by_outcome.values())
+    return {
+        "provenance_version": "live-decision-v1",
+        "decision_snapshot_at": snapshot_at,
+        "feature_cutoff_timestamp": feature_vector.feature_cutoff_timestamp.isoformat()
+            if feature_vector.feature_cutoff_timestamp else None,
+        "feature_contract_version": feature_vector.feature_version,
+        "model_feature_contract_version": model.get("feature_schema_version"),
+        "model_name": model.get("model_name"),
+        "model_version": model.get("version_tag"),
+        "checkpoint_path": checkpoint_path or None,
+        "checkpoint_sha256": checkpoint_sha256,
+        "model_input_feature_names": model_feature_names,
+        "model_input_vector": {name: float(feature_vector.features[name])
+                                for name in model_feature_names if name in (feature_vector.features or {})},
+        "feature_vector": {str(key): float(value) for key, value in (feature_vector.features or {}).items()},
+        "source_observations": source_refs(source_states, "event_state_snapshot")
+            + source_refs(source_odds, "odds_snapshot", odds_source_cutoff) + list(extra_sources or []),
+    }
 
 
 def _latest_watch(session, event_id, version: str, is_shadow: bool, line: str = "", market: str = ""):
@@ -257,6 +513,8 @@ def _apply_watch_score(
     eligible: bool = True,
     reason: str = "",
     agree_count: Optional[int] = None,
+    provenance: Optional[dict] = None,
+    fingerprint: Optional[str] = None,
 ) -> None:
     chosen = side or getattr(res, "best_outcome", None)
     best = next((item for item in (res.outcomes or []) if item.outcome == chosen), None)
@@ -288,7 +546,10 @@ def _apply_watch_score(
             }
             for item in (res.outcomes or [])
         ],
+        "decision_provenance": provenance or {},
     }
+    if fingerprint:
+        row.outcomes_detail["input_fingerprint"] = fingerprint
 
 
 def _remember_watch(
@@ -304,6 +565,8 @@ def _remember_watch(
     eligible: bool = True,
     reason: str = "",
     agree_count: Optional[int] = None,
+    provenance: Optional[dict] = None,
+    fingerprint: Optional[str] = None,
 ) -> None:
     from db.models.predictions import MLPrediction as DBMLPrediction
 
@@ -326,7 +589,8 @@ def _remember_watch(
             outcomes_detail={},
         )
         session.add(watch)
-    _apply_watch_score(watch, res, side, snapshot_at, line, eligible, reason, agree_count)
+    _apply_watch_score(watch, res, side, snapshot_at, line, eligible, reason,
+                       agree_count, provenance, fingerprint)
 
 
 def _consider_composite(
@@ -468,6 +732,7 @@ def _consider_snapshot(
     llm_budget: List[int],
     market_name: Optional[str] = None,
     peer_probabilities: Optional[List[float]] = None,
+    source_observations: Optional[list] = None,
 ) -> bool:
     """Commit only when this snapshot confirms the previous one. A watch is not a recommendation."""
     from .context_gate import apply_context_features, context_scores
@@ -490,7 +755,16 @@ def _consider_snapshot(
             llm_budget,
             market_name,
         )
-    scores, requested = context_scores(session, evt, odds_a, odds_b, allow_llm_request=llm_budget[0] > 0)
+    independent_model = (
+        getattr(predictor, "checkpoint_data", None) or {}
+    ).get("kind") in ("independent_singles_v2", "independent_singles_match_set_v1")
+    scores, requested = context_scores(
+        session, evt, odds_a, odds_b,
+        allow_llm_request=llm_budget[0] > 0,
+        # The independent checkpoint has no context features; a live network
+        # lookup here only delays its forecast and current-line processing.
+        include_abstract=not independent_model,
+    )
     if scores is None:
         return False
     if requested:
@@ -504,6 +778,9 @@ def _consider_snapshot(
         peer_probabilities=peer_probabilities,
     )
     stored_market = market_name or res.market or "match_winner"
+    provenance = _decision_provenance(
+        predictor, f_vec, states, odds_rows, snapshot_at, source_observations, stored_market
+    )
     side = res.best_outcome if res.has_positive_edge else None
     if float((f_vec.features or {}).get("match_wait") or 0.0) >= 0.5:
         side = None
@@ -511,12 +788,21 @@ def _consider_snapshot(
     line = _model_line(predictor)
     watch = _latest_watch(session, evt.id, res.model_version, is_shadow, line, stored_market)
     detail = (watch.outcomes_detail or {}) if watch else {}
-    from .confirmation import next_watch_action
+    from .confirmation import input_fingerprint, next_watch_action
 
     from tennis_adapter.policy import load_tennis_policy, market_limits
 
     required = market_limits(stored_market).get("confirmations", load_tennis_policy().confirmations) if str(sport_code or "").strip().lower() == "tennis" else 2
-    action, updated = next_watch_action(detail, snapshot_at, side, eligible, reason, required=required)
+    fingerprint = input_fingerprint(
+        provenance.get("feature_contract_version"),
+        provenance.get("feature_vector"),
+        side,
+        {item.outcome: float(item.model_probability) for item in (res.outcomes or [])},
+    )
+    action, updated = next_watch_action(
+        detail, snapshot_at, side, eligible, reason, required=required,
+        fingerprint=fingerprint,
+    )
     if action == "unchanged":
         return False
     if action != "commit":
@@ -533,6 +819,8 @@ def _consider_snapshot(
             eligible,
             reason,
             updated.get("agree_count"),
+            provenance,
+            updated.get("input_fingerprint"),
         )
         return False
     previous = detail.get("side")
@@ -547,7 +835,9 @@ def _consider_snapshot(
 
         if set_is_observation_only(stored_market, sport_code) or not set_is_stake_allowed(stored_market, sport_code) or not model_commits_market(line, res.model_version, stored_market):
             _remember_watch(
-                session, evt, sport_code, res, side, snapshot_at, is_shadow, line, stored_market, True, "SET_OBSERVED"
+                session, evt, sport_code, res, side, snapshot_at, is_shadow, line, stored_market, True,
+                "SET_OBSERVED", provenance=provenance,
+                fingerprint=fingerprint,
             )
             _mark_observed(session, evt, res.model_version, is_shadow, line, stored_market, side)
             return False
@@ -573,6 +863,7 @@ def _consider_snapshot(
                     "model_name": line,
                     "decision_eligible": True,
                     "decision_reason": "",
+                    "decision_provenance": provenance,
                     "disagreement": None if peer_probabilities is None else round(
                         max(peer_probabilities + [best.model_probability]) - min(peer_probabilities + [best.model_probability]),
                         4,
@@ -607,6 +898,7 @@ def _consider_snapshot(
             confidence=best.confidence,
             detail={
                 "snapshot_at": snapshot_at,
+                "decision_provenance": provenance,
                 "outcomes": [
                     {
                         "outcome": item.outcome,
@@ -842,6 +1134,31 @@ def _score_tennis_v2(session, evt, f_vec, predictor, shadows, odds_rows, llm_bud
     return saved
 
 
+def _score_independent_singles(session, evt, f_vec, predictor, states, odds_rows, llm_budget, odds_a, odds_b,
+                               source_observations=None, is_shadow=False) -> int:
+    """Score only the match and currently open set using the ordinary gates."""
+    original = dict(f_vec.features)
+    current_set = int(original['sets_a'] + original['sets_b'] + 1)
+    quoted = _open_set_prices(odds_rows).get(current_set)
+    match_prices = (odds_a, odds_b)
+    saved = 0
+    for market, is_set, prices in ((f'set_winner:{current_set}', True, quoted),
+                                    ('match_winner', False, match_prices)):
+        if not prices or not prices[0] or not prices[1]:
+            continue
+        f_vec.features.clear()
+        f_vec.features.update(original)
+        f_vec.features['market_is_set'] = float(is_set)
+        f_vec.features['set_index'] = float(current_set) if is_set else 0.0
+        f_vec.features['match_wait'] = float(not is_set and current_set == 1)
+        if _consider_snapshot(session, evt, 'tennis', predictor, f_vec, prices[0], prices[1],
+                              is_shadow, states, odds_rows, llm_budget, market, [], source_observations):
+            saved += 1
+    f_vec.features.clear()
+    f_vec.features.update(original)
+    return saved
+
+
 def evaluate_pending_events(
     predictors: Dict[str, MLPredictor],
     shadow_predictors: Dict[str, List[MLPredictor]] | None = None,
@@ -865,7 +1182,7 @@ def evaluate_pending_events(
 
     evaluated_count = 0
     try:
-        with SessionLocal() as session:
+        with SessionLocal(expire_on_commit=False) as session:
             from .journal import settle_open_journal
 
             from .journal import journal_market_counts
@@ -874,15 +1191,6 @@ def evaluate_pending_events(
             if settled:
                 session.commit()
                 logger.info("Settled %d model journal rows with a known winner.", settled)
-            try:
-                from .context_gate import freeze_finished_context
-
-                frozen = freeze_finished_context(session)
-                if frozen:
-                    session.commit()
-                    logger.info("Saved context_side_a on %d finished matches.", frozen)
-            except Exception as exc:
-                logger.info("Could not save match context_side_a: %s", exc)
             counts = journal_market_counts(session)
             if counts:
                 logger.info("Model journal by market: %s", counts)
@@ -916,6 +1224,7 @@ def evaluate_pending_events(
             )
             preparation_ready_ids = _ready_tennis_preparation(session, forecast_events)
             odds_free_forecast_ids = {str(evt.id) for evt in forecast_events} & preparation_ready_ids
+            independent_scope_ids = {str(evt.id) for evt in forecast_events if evt.status == 'live'}
             active_events = (
                 session.query(Event)
                 .filter(Event.status.in_(["live", "prematch"]))
@@ -933,6 +1242,10 @@ def evaluate_pending_events(
             llm_budget = [1]
             player_history = None
             for evt in active_events:
+                # A whole-batch cutoff becomes stale while the sequential
+                # context/research work below can take minutes. Select the
+                # latest PIT state per event instead.
+                event_cutoff = datetime.now(timezone.utc)
                 sport_code = (evt.sport_code or "").strip().lower()
                 if not sport_code:
                     _log_skip_once("empty-sport", "Skip events with an empty sport code")
@@ -956,12 +1269,101 @@ def evaluate_pending_events(
                     session.query(EventStateSnapshot)
                     .filter(
                         EventStateSnapshot.event_id == evt.id,
-                        EventStateSnapshot.observed_at <= cutoff,
+                        EventStateSnapshot.observed_at <= event_cutoff,
                     )
                     .order_by(EventStateSnapshot.observed_at.asc())
                     .all()
                 )
-                if sport_code == "tennis" and str(evt.id) in odds_free_forecast_ids:
+                if sport_code == 'tennis':
+                    for shadow_predictor in shadows_for_sport:
+                        checkpoint_data = shadow_predictor.checkpoint_data or {}
+                        if checkpoint_data.get('kind') != 'independent_singles_match_set_v1':
+                            continue
+                        cohort_eligible, attempt_error = _match_set_shadow_cohort_eligible(
+                            states, checkpoint_data
+                        )
+                        if attempt_error:
+                            _record_match_set_collection_error(session, shadow_predictor, evt.id, attempt_error)
+                        elif cohort_eligible:
+                            _record_match_set_collection_attempt(session, shadow_predictor, evt.id)
+                independent_kind = (predictor.checkpoint_data or {}).get('kind') if predictor else None
+                independent = independent_kind in ('independent_singles_v2', 'independent_singles_match_set_v1')
+                independent_match_set = independent_kind == 'independent_singles_match_set_v1'
+                independent_features = None
+                independent_shadow_vectors = {}
+                if sport_code == 'tennis' and independent:
+                    if str(evt.id) not in independent_scope_ids:
+                        continue
+                    try:
+                        from .independent_singles_features import build_live_features, build_live_match_set_features
+                        from .independent_singles_combat import persist_independent_forecast
+
+                        with session.begin_nested():
+                            if independent_match_set:
+                                state_values, candidate_values, observed_at, independent_sources = build_live_match_set_features(
+                                    session, evt, states, event_cutoff
+                                )
+                                from .independent_singles_features import match_set_feature_vector
+                                f_vec = match_set_feature_vector(evt.id, state_values, candidate_values, observed_at)
+                                independent_features = f_vec.features
+                            else:
+                                independent_features, observed_at, independent_sources = build_live_features(
+                                    session, evt, states, event_cutoff
+                                )
+                            forecast_written = persist_independent_forecast(
+                                session, evt, predictor, independent_features, observed_at,
+                                independent_sources, states[-1] if states else None,
+                            )
+                            evaluated_count += forecast_written
+                        # Publish the model forecast before optional context
+                        # work; this transaction must not wait for later matches.
+                        if forecast_written:
+                            session.commit()
+                            session.refresh(evt)
+                        # A formal match/set candidate records every live
+                        # snapshot for its future paired cohort. It is
+                        # checkpoint-bound and excluded from bankroll actions.
+                        for shadow_predictor in shadows_for_sport:
+                            if (shadow_predictor.checkpoint_data or {}).get('kind') != 'independent_singles_match_set_v1':
+                                continue
+                            cohort_eligible, cohort_error = _match_set_shadow_cohort_eligible(
+                                states, shadow_predictor.checkpoint_data
+                            )
+                            if cohort_error:
+                                logger.warning('Skip match/set shadow without checkpoint freeze time: %s',
+                                    (shadow_predictor.checkpoint_data or {}).get('version_tag'))
+                                continue
+                            if not cohort_eligible:
+                                continue
+                            try:
+                                state_values, candidate_values, candidate_at, candidate_sources = build_live_match_set_features(
+                                    session, evt, states, event_cutoff
+                                )
+                                from .independent_singles_features import match_set_feature_vector
+                                candidate_vector = match_set_feature_vector(
+                                    evt.id, state_values, candidate_values, candidate_at
+                                )
+                                independent_shadow_vectors[str((shadow_predictor.checkpoint_data or {}).get('version_tag'))] = (
+                                    candidate_vector, candidate_sources
+                                )
+                                written = persist_independent_forecast(
+                                    session, evt, shadow_predictor, candidate_vector.features,
+                                    candidate_at, candidate_sources, states[-1] if states else None,
+                                )
+                                if written:
+                                    session.commit()
+                            except Exception as shadow_exc:
+                                _record_match_set_collection_error(session, shadow_predictor, evt.id, shadow_exc)
+                                logger.info('Match/set SHADOW capture unavailable for event %s: %s', evt.id, shadow_exc)
+                    except Exception as exc:
+                        for shadow_predictor in shadows_for_sport:
+                            checkpoint_data = shadow_predictor.checkpoint_data or {}
+                            if (checkpoint_data.get('kind') == 'independent_singles_match_set_v1'
+                                    and _match_set_collection_error_is_relevant(states, checkpoint_data)):
+                                _record_match_set_collection_error(session, shadow_predictor, evt.id, exc)
+                        logger.info('Independent singles forecast unavailable for event %s: %s', evt.id, exc)
+                        continue
+                elif sport_code == "tennis" and str(evt.id) in odds_free_forecast_ids:
                     try:
                         from .tennis_forecast import persist_event_forecasts
 
@@ -979,35 +1381,69 @@ def evaluate_pending_events(
                     session.query(OddsSnapshot)
                     .filter(
                         OddsSnapshot.event_id == evt.id,
-                        OddsSnapshot.observed_at <= cutoff,
+                        OddsSnapshot.observed_at <= event_cutoff,
                     )
                     .order_by(OddsSnapshot.observed_at.asc())
                     .all()
                 )
-                try:
-                    f_vec = feature_registry.build(
-                        event_id=evt.id,
-                        sport_code=sport_code,
-                        cutoff_time=cutoff,
-                        event_snapshots=states,
-                        odds_snapshots=odds_rows,
-                    )
-                except Exception as ex:
-                    logger.debug("Skip event %s: feature build failed: %s", evt.id, ex)
-                    continue
-                if sport_code == "tennis":
-                    if player_history is None:
-                        from .players import PlayerHistory
-
-                        player_history = PlayerHistory.load(session)
-                    f_vec.features.update(
-                        player_history.features(
-                            evt.participant_a_name,
-                            evt.participant_b_name,
-                            cutoff,
-                            exclude_event_id=str(evt.id),
+                if independent:
+                    try:
+                        if not independent_match_set:
+                            from .independent_singles_features import independent_feature_vector
+                            f_vec = independent_feature_vector(evt.id, independent_features, observed_at)
+                    except Exception as ex:
+                        logger.warning('Independent singles feature vector unavailable for event %s: %s', evt.id, ex)
+                        continue
+                else:
+                    try:
+                        f_vec = feature_registry.build(
+                            event_id=evt.id,
+                            sport_code=sport_code,
+                            cutoff_time=event_cutoff,
+                            event_snapshots=states,
+                            odds_snapshots=odds_rows,
                         )
-                    )
+                    except Exception as ex:
+                        logger.debug("Skip event %s: feature build failed: %s", evt.id, ex)
+                        continue
+                    if sport_code == "tennis":
+                        if player_history is None:
+                            from .players import PlayerHistory
+
+                            player_history = PlayerHistory.load(session)
+                        f_vec.features.update(
+                            player_history.features(
+                                evt.participant_a_name,
+                                evt.participant_b_name,
+                                cutoff,
+                                exclude_event_id=str(evt.id),
+                            )
+                        )
+
+                if independent:
+                    try:
+                        f_vec.features.update(independent_features)
+                        evaluated_count += _score_independent_singles(
+                            session, evt, f_vec, predictor, states, odds_rows, llm_budget, odds_a, odds_b,
+                            independent_sources)
+                        for shadow_predictor in shadows_for_sport:
+                            if (shadow_predictor.checkpoint_data or {}).get('kind') != 'independent_singles_match_set_v1':
+                                continue
+                            shadow_entry = independent_shadow_vectors.get(
+                                str((shadow_predictor.checkpoint_data or {}).get('version_tag'))
+                            )
+                            if shadow_entry is None:
+                                continue
+                            shadow_vector, shadow_sources = shadow_entry
+                            evaluated_count += _score_independent_singles(
+                                session, evt, shadow_vector, shadow_predictor, states, odds_rows,
+                                llm_budget, odds_a, odds_b, shadow_sources, is_shadow=True,
+                            )
+                        from .journal import settle_model_bets
+                        settle_model_bets(session, evt)
+                    except Exception as ex:
+                        logger.warning('Independent singles prediction error for event %s: %s', evt.id, ex)
+                    continue
 
                 try:
                     if sport_code == "tennis" and _event_has_v2(predictor, shadows_for_sport):
@@ -1120,6 +1556,25 @@ def _trigger_llm_sync(limit: int = 15) -> None:
         logger.warning("LLM sync request error: %s", exc)
 
 
+def _finished_context_maintenance() -> None:
+    """Freeze finished-match context outside the latency-sensitive ML loop."""
+    while RUNNING:
+        time.sleep(60)
+        if not RUNNING:
+            return
+        try:
+            from db.connection import SessionLocal
+            from .context_gate import freeze_finished_context
+
+            with SessionLocal() as session:
+                frozen = freeze_finished_context(session)
+                if frozen:
+                    session.commit()
+                    logger.info("Saved context_side_a on %d finished matches.", frozen)
+        except Exception as exc:
+            logger.info("Finished-match context maintenance failed: %s", exc)
+
+
 def _latest_outcome_odds(session, event_id):
     """Latest match-winner prices for both sides, or (None, None) when the line is missing."""
     from db.models.odds import OddsSnapshot
@@ -1215,10 +1670,15 @@ async def main():
     if not predictors:
         logger.warning("No active sport models loaded. Live inference stays off until an ACTIVE artifact is readable.")
 
+    threading.Thread(
+        target=_finished_context_maintenance,
+        name="finished-context-maintenance",
+        daemon=True,
+    ).start()
+
     # Start embedded metrics HTTP server for Prometheus scraping on port 8000
     try:
         from http.server import HTTPServer, BaseHTTPRequestHandler
-        import threading
 
         class NeuralMetricsHandler(BaseHTTPRequestHandler):
             def do_GET(self):

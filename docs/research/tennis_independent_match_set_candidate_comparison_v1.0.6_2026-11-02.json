@@ -1,0 +1,1765 @@
+{
+  "kind": "tennis_independent_match_set_candidate_comparison",
+  "candidate_version_tag": "tennis_v1.0.6",
+  "candidate_model_version_id": "06f05d29-85cb-4b0c-a1f0-54ba42de424d",
+  "development_only": true,
+  "future_holdout_opened": false,
+  "training_data_sha256": "a76352dd91bf6eceacaef3144feca56e98744e1fdb34fa1dd516ccbe87742cd4",
+  "development_manifest_sha256": "54ee45d4232231467de361693f76af766e12ed5e94ebaa12845e6bd617dc8cb4",
+  "pipeline_source_manifest_sha256": "05984051021237bd934679b1eb135ddcab3478f109a004c4be01117fd314c797",
+  "selected_candidate": "core:lr",
+  "selected_features": [
+    "sets_a",
+    "sets_b",
+    "games_a",
+    "games_b",
+    "points_a",
+    "points_b",
+    "server_a",
+    "server_b",
+    "server_unknown",
+    "is_tiebreak",
+    "sets_to_win",
+    "match_format_known",
+    "elo_overall_a",
+    "elo_overall_b",
+    "elo_overall_diff",
+    "form_90d_wins_a",
+    "form_90d_wins_b"
+  ],
+  "feature_group_mean_brier": {
+    "core:lr": 0.15281174773255438,
+    "core:gb": 0.15293686551204622,
+    "availability:lr": 0.16852452092729533,
+    "availability:gb": 0.15291269425043674,
+    "plus_surface:lr": 0.1529572191238459,
+    "plus_surface:gb": 0.15293686551204622,
+    "plus_serve_return:lr": 0.16588512647035975,
+    "plus_serve_return:gb": 0.15286010312061477,
+    "plus_ranking:lr": 0.1554395358018374,
+    "plus_ranking:gb": 0.15293686551204622,
+    "full:lr": 0.170125777604409,
+    "full:gb": 0.15291269425043674
+  },
+  "feature_group_comparisons": {
+    "core:lr": {
+      "folds": [
+        {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1545091690180953,
+            "log_loss": 0.46758023690244205
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15665071299474573,
+            "log_loss": 0.47120812317973654
+          }
+        },
+        {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15733622648375784,
+            "log_loss": 0.47062518939202386
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15097005748503076,
+            "log_loss": 0.4517886964625302
+          }
+        },
+        {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14507479400116743,
+            "log_loss": 0.44319709500226545
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14894552341191686,
+            "log_loss": 0.4528569783074847
+          }
+        },
+        {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.15300837172806564,
+            "log_loss": 0.46391337494979434
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15599912673765537,
+            "log_loss": 0.46987373163072255
+          }
+        }
+      ],
+      "mean_brier": 0.15281174773255438
+    },
+    "core:gb": {
+      "folds": [
+        {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1544614706144043,
+            "log_loss": 0.46870115699397813
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15637358119162456,
+            "log_loss": 0.4719990397044418
+          }
+        },
+        {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15750364967940686,
+            "log_loss": 0.4732948241332828
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15194120022338023,
+            "log_loss": 0.45958980163607666
+          }
+        },
+        {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14617069047001652,
+            "log_loss": 0.44846748608138115
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14913320624110482,
+            "log_loss": 0.45496617968882896
+          }
+        },
+        {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.15341037110245184,
+            "log_loss": 0.46570538745139656
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15450075457398052,
+            "log_loss": 0.46881115638994975
+          }
+        }
+      ],
+      "mean_brier": 0.15293686551204622
+    },
+    "availability:lr": {
+      "folds": [
+        {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.15450916945249873,
+            "log_loss": 0.46758023472736515
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.1566507122190513,
+            "log_loss": 0.4712081204152191
+          }
+        },
+        {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.1573362268672457,
+            "log_loss": 0.47062519250900214
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15097005263764207,
+            "log_loss": 0.4517886778477789
+          }
+        },
+        {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.1857122797084922,
+            "log_loss": 1.1110957896762446
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.19498516581231978,
+            "log_loss": 1.1406275381770834
+          }
+        },
+        {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.17642877617520683,
+            "log_loss": 0.6671989001638016
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.17160378454590605,
+            "log_loss": 0.6228947791151436
+          }
+        }
+      ],
+      "mean_brier": 0.16852452092729533
+    },
+    "availability:gb": {
+      "folds": [
+        {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1544614706144043,
+            "log_loss": 0.46870115699397813
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15637358119162456,
+            "log_loss": 0.4719990397044418
+          }
+        },
+        {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15750364967940686,
+            "log_loss": 0.4732948241332828
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15194120022338023,
+            "log_loss": 0.45958980163607666
+          }
+        },
+        {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14617892138975264,
+            "log_loss": 0.44849039887095044
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14913320624110482,
+            "log_loss": 0.45496617968882896
+          }
+        },
+        {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.1528158087882765,
+            "log_loss": 0.4641123357833432
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15489371587554418,
+            "log_loss": 0.4698454980803474
+          }
+        }
+      ],
+      "mean_brier": 0.15291269425043674
+    },
+    "plus_surface:lr": {
+      "folds": [
+        {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.15450916960557398,
+            "log_loss": 0.46758023882878874
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.1566507097891191,
+            "log_loss": 0.4712081141834119
+          }
+        },
+        {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15733622676622278,
+            "log_loss": 0.4706251910695841
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15097003072661522,
+            "log_loss": 0.45178858476035516
+          }
+        },
+        {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.1451412834679202,
+            "log_loss": 0.44337904340943046
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14911453894066873,
+            "log_loss": 0.4532945662303846
+          }
+        },
+        {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.15397014722124538,
+            "log_loss": 0.4752528730874266
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15596564647340194,
+            "log_loss": 0.4697783190219348
+          }
+        }
+      ],
+      "mean_brier": 0.1529572191238459
+    },
+    "plus_surface:gb": {
+      "folds": [
+        {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1544614706144043,
+            "log_loss": 0.46870115699397813
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15637358119162456,
+            "log_loss": 0.4719990397044418
+          }
+        },
+        {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15750364967940686,
+            "log_loss": 0.4732948241332828
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15194120022338023,
+            "log_loss": 0.45958980163607666
+          }
+        },
+        {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14617069047001652,
+            "log_loss": 0.44846748608138115
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14913320624110482,
+            "log_loss": 0.45496617968882896
+          }
+        },
+        {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.15341037110245184,
+            "log_loss": 0.46570538745139656
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15450075457398052,
+            "log_loss": 0.46881115638994975
+          }
+        }
+      ],
+      "mean_brier": 0.15293686551204622
+    },
+    "plus_serve_return:lr": {
+      "folds": [
+        {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.15450916774060544,
+            "log_loss": 0.4675802331149427
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15665064961539088,
+            "log_loss": 0.4712080928267837
+          }
+        },
+        {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.1573362263437595,
+            "log_loss": 0.4706251900905097
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15097003015141072,
+            "log_loss": 0.45178858415673134
+          }
+        },
+        {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.18828748804506243,
+            "log_loss": 1.1027815825725877
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.1913906445235015,
+            "log_loss": 1.163921593103713
+          }
+        },
+        {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.16311980036047138,
+            "log_loss": 0.5192159547813626
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.1648170049826762,
+            "log_loss": 0.5085130965166214
+          }
+        }
+      ],
+      "mean_brier": 0.16588512647035975
+    },
+    "plus_serve_return:gb": {
+      "folds": [
+        {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1544614706144043,
+            "log_loss": 0.46870115699397813
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15637358119162456,
+            "log_loss": 0.4719990397044418
+          }
+        },
+        {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15750364967940686,
+            "log_loss": 0.4732948241332828
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15194120022338023,
+            "log_loss": 0.45958980163607666
+          }
+        },
+        {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14617069047001652,
+            "log_loss": 0.44846748608138115
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14913320624110482,
+            "log_loss": 0.45496617968882896
+          }
+        },
+        {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.1528158087882765,
+            "log_loss": 0.4641123357833432
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15448121775670426,
+            "log_loss": 0.4687266629980454
+          }
+        }
+      ],
+      "mean_brier": 0.15286010312061477
+    },
+    "plus_ranking:lr": {
+      "folds": [
+        {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.15450916945249873,
+            "log_loss": 0.46758023472736515
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.1566507122190513,
+            "log_loss": 0.4712081204152191
+          }
+        },
+        {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.1573362268672457,
+            "log_loss": 0.47062519250900214
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15097005263764207,
+            "log_loss": 0.4517886778477789
+          }
+        },
+        {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.15140947573671068,
+            "log_loss": 0.5201896786870226
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.15628607516111137,
+            "log_loss": 0.5391817697286114
+          }
+        },
+        {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.15668805884094536,
+            "log_loss": 0.5314201403320368
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15966651549949382,
+            "log_loss": 0.536244671936199
+          }
+        }
+      ],
+      "mean_brier": 0.1554395358018374
+    },
+    "plus_ranking:gb": {
+      "folds": [
+        {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1544614706144043,
+            "log_loss": 0.46870115699397813
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15637358119162456,
+            "log_loss": 0.4719990397044418
+          }
+        },
+        {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15750364967940686,
+            "log_loss": 0.4732948241332828
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15194120022338023,
+            "log_loss": 0.45958980163607666
+          }
+        },
+        {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14617069047001652,
+            "log_loss": 0.44846748608138115
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14913320624110482,
+            "log_loss": 0.45496617968882896
+          }
+        },
+        {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.15341037110245184,
+            "log_loss": 0.46570538745139656
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15450075457398052,
+            "log_loss": 0.46881115638994975
+          }
+        }
+      ],
+      "mean_brier": 0.15293686551204622
+    },
+    "full:lr": {
+      "folds": [
+        {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.15450916992485628,
+            "log_loss": 0.4675802384706577
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.1566507088129495,
+            "log_loss": 0.47120811367297605
+          }
+        },
+        {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15733622739005318,
+            "log_loss": 0.47062519302394734
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15097005114459228,
+            "log_loss": 0.45178867406598017
+          }
+        },
+        {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.1876089456997212,
+            "log_loss": 1.1403806835619132
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.19382928206830355,
+            "log_loss": 1.1237679554566713
+          }
+        },
+        {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.1843587164689652,
+            "log_loss": 0.7678776750014504
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.17574311932583078,
+            "log_loss": 0.6279038167704585
+          }
+        }
+      ],
+      "mean_brier": 0.170125777604409
+    },
+    "full:gb": {
+      "folds": [
+        {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1544614706144043,
+            "log_loss": 0.46870115699397813
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15637358119162456,
+            "log_loss": 0.4719990397044418
+          }
+        },
+        {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15750364967940686,
+            "log_loss": 0.4732948241332828
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15194120022338023,
+            "log_loss": 0.45958980163607666
+          }
+        },
+        {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14617892138975264,
+            "log_loss": 0.44849039887095044
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14913320624110482,
+            "log_loss": 0.45496617968882896
+          }
+        },
+        {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.1528158087882765,
+            "log_loss": 0.4641123357833432
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15489371587554418,
+            "log_loss": 0.4698454980803474
+          }
+        }
+      ],
+      "mean_brier": 0.15291269425043674
+    }
+  },
+  "validation_windows": [
+    {
+      "fold": 1,
+      "train": {
+        "match": {
+          "rows": 26569,
+          "matches": 2222,
+          "class_a_win_rows": 13679
+        },
+        "set": {
+          "rows": 26037,
+          "matches": 2174,
+          "class_a_win_rows": 13293
+        }
+      },
+      "validation": {
+        "match": {
+          "rows": 4562,
+          "matches": 384,
+          "class_a_win_rows": 2325
+        },
+        "set": {
+          "rows": 4586,
+          "matches": 384,
+          "class_a_win_rows": 2338
+        }
+      },
+      "feature_models": {
+        "core:lr": {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1545091690180953,
+            "log_loss": 0.46758023690244205
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15665071299474573,
+            "log_loss": 0.47120812317973654
+          }
+        },
+        "core:gb": {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1544614706144043,
+            "log_loss": 0.46870115699397813
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15637358119162456,
+            "log_loss": 0.4719990397044418
+          }
+        },
+        "availability:lr": {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.15450916945249873,
+            "log_loss": 0.46758023472736515
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.1566507122190513,
+            "log_loss": 0.4712081204152191
+          }
+        },
+        "availability:gb": {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1544614706144043,
+            "log_loss": 0.46870115699397813
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15637358119162456,
+            "log_loss": 0.4719990397044418
+          }
+        },
+        "plus_surface:lr": {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.15450916960557398,
+            "log_loss": 0.46758023882878874
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.1566507097891191,
+            "log_loss": 0.4712081141834119
+          }
+        },
+        "plus_surface:gb": {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1544614706144043,
+            "log_loss": 0.46870115699397813
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15637358119162456,
+            "log_loss": 0.4719990397044418
+          }
+        },
+        "plus_serve_return:lr": {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.15450916774060544,
+            "log_loss": 0.4675802331149427
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15665064961539088,
+            "log_loss": 0.4712080928267837
+          }
+        },
+        "plus_serve_return:gb": {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1544614706144043,
+            "log_loss": 0.46870115699397813
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15637358119162456,
+            "log_loss": 0.4719990397044418
+          }
+        },
+        "plus_ranking:lr": {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.15450916945249873,
+            "log_loss": 0.46758023472736515
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.1566507122190513,
+            "log_loss": 0.4712081204152191
+          }
+        },
+        "plus_ranking:gb": {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1544614706144043,
+            "log_loss": 0.46870115699397813
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15637358119162456,
+            "log_loss": 0.4719990397044418
+          }
+        },
+        "full:lr": {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.15450916992485628,
+            "log_loss": 0.4675802384706577
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.1566507088129495,
+            "log_loss": 0.47120811367297605
+          }
+        },
+        "full:gb": {
+          "match": {
+            "rows": 4562,
+            "matches": 384,
+            "class_a_win_rows": 2325,
+            "brier": 0.1544614706144043,
+            "log_loss": 0.46870115699397813
+          },
+          "set": {
+            "rows": 4586,
+            "matches": 384,
+            "class_a_win_rows": 2338,
+            "brier": 0.15637358119162456,
+            "log_loss": 0.4719990397044418
+          }
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "fold": 2,
+      "train": {
+        "match": {
+          "rows": 31613,
+          "matches": 2645,
+          "class_a_win_rows": 16304
+        },
+        "set": {
+          "rows": 31339,
+          "matches": 2617,
+          "class_a_win_rows": 16052
+        }
+      },
+      "validation": {
+        "match": {
+          "rows": 4545,
+          "matches": 383,
+          "class_a_win_rows": 2294
+        },
+        "set": {
+          "rows": 4553,
+          "matches": 383,
+          "class_a_win_rows": 2334
+        }
+      },
+      "feature_models": {
+        "core:lr": {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15733622648375784,
+            "log_loss": 0.47062518939202386
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15097005748503076,
+            "log_loss": 0.4517886964625302
+          }
+        },
+        "core:gb": {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15750364967940686,
+            "log_loss": 0.4732948241332828
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15194120022338023,
+            "log_loss": 0.45958980163607666
+          }
+        },
+        "availability:lr": {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.1573362268672457,
+            "log_loss": 0.47062519250900214
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15097005263764207,
+            "log_loss": 0.4517886778477789
+          }
+        },
+        "availability:gb": {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15750364967940686,
+            "log_loss": 0.4732948241332828
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15194120022338023,
+            "log_loss": 0.45958980163607666
+          }
+        },
+        "plus_surface:lr": {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15733622676622278,
+            "log_loss": 0.4706251910695841
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15097003072661522,
+            "log_loss": 0.45178858476035516
+          }
+        },
+        "plus_surface:gb": {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15750364967940686,
+            "log_loss": 0.4732948241332828
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15194120022338023,
+            "log_loss": 0.45958980163607666
+          }
+        },
+        "plus_serve_return:lr": {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.1573362263437595,
+            "log_loss": 0.4706251900905097
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15097003015141072,
+            "log_loss": 0.45178858415673134
+          }
+        },
+        "plus_serve_return:gb": {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15750364967940686,
+            "log_loss": 0.4732948241332828
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15194120022338023,
+            "log_loss": 0.45958980163607666
+          }
+        },
+        "plus_ranking:lr": {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.1573362268672457,
+            "log_loss": 0.47062519250900214
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15097005263764207,
+            "log_loss": 0.4517886778477789
+          }
+        },
+        "plus_ranking:gb": {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15750364967940686,
+            "log_loss": 0.4732948241332828
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15194120022338023,
+            "log_loss": 0.45958980163607666
+          }
+        },
+        "full:lr": {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15733622739005318,
+            "log_loss": 0.47062519302394734
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15097005114459228,
+            "log_loss": 0.45178867406598017
+          }
+        },
+        "full:gb": {
+          "match": {
+            "rows": 4545,
+            "matches": 383,
+            "class_a_win_rows": 2294,
+            "brier": 0.15750364967940686,
+            "log_loss": 0.4732948241332828
+          },
+          "set": {
+            "rows": 4553,
+            "matches": 383,
+            "class_a_win_rows": 2334,
+            "brier": 0.15194120022338023,
+            "log_loss": 0.45958980163607666
+          }
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "fold": 3,
+      "train": {
+        "match": {
+          "rows": 36572,
+          "matches": 3065,
+          "class_a_win_rows": 18774
+        },
+        "set": {
+          "rows": 36186,
+          "matches": 3028,
+          "class_a_win_rows": 18510
+        }
+      },
+      "validation": {
+        "match": {
+          "rows": 4565,
+          "matches": 384,
+          "class_a_win_rows": 2597
+        },
+        "set": {
+          "rows": 4575,
+          "matches": 384,
+          "class_a_win_rows": 2599
+        }
+      },
+      "feature_models": {
+        "core:lr": {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14507479400116743,
+            "log_loss": 0.44319709500226545
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14894552341191686,
+            "log_loss": 0.4528569783074847
+          }
+        },
+        "core:gb": {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14617069047001652,
+            "log_loss": 0.44846748608138115
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14913320624110482,
+            "log_loss": 0.45496617968882896
+          }
+        },
+        "availability:lr": {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.1857122797084922,
+            "log_loss": 1.1110957896762446
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.19498516581231978,
+            "log_loss": 1.1406275381770834
+          }
+        },
+        "availability:gb": {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14617892138975264,
+            "log_loss": 0.44849039887095044
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14913320624110482,
+            "log_loss": 0.45496617968882896
+          }
+        },
+        "plus_surface:lr": {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.1451412834679202,
+            "log_loss": 0.44337904340943046
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14911453894066873,
+            "log_loss": 0.4532945662303846
+          }
+        },
+        "plus_surface:gb": {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14617069047001652,
+            "log_loss": 0.44846748608138115
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14913320624110482,
+            "log_loss": 0.45496617968882896
+          }
+        },
+        "plus_serve_return:lr": {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.18828748804506243,
+            "log_loss": 1.1027815825725877
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.1913906445235015,
+            "log_loss": 1.163921593103713
+          }
+        },
+        "plus_serve_return:gb": {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14617069047001652,
+            "log_loss": 0.44846748608138115
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14913320624110482,
+            "log_loss": 0.45496617968882896
+          }
+        },
+        "plus_ranking:lr": {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.15140947573671068,
+            "log_loss": 0.5201896786870226
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.15628607516111137,
+            "log_loss": 0.5391817697286114
+          }
+        },
+        "plus_ranking:gb": {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14617069047001652,
+            "log_loss": 0.44846748608138115
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14913320624110482,
+            "log_loss": 0.45496617968882896
+          }
+        },
+        "full:lr": {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.1876089456997212,
+            "log_loss": 1.1403806835619132
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.19382928206830355,
+            "log_loss": 1.1237679554566713
+          }
+        },
+        "full:gb": {
+          "match": {
+            "rows": 4565,
+            "matches": 384,
+            "class_a_win_rows": 2597,
+            "brier": 0.14617892138975264,
+            "log_loss": 0.44849039887095044
+          },
+          "set": {
+            "rows": 4575,
+            "matches": 384,
+            "class_a_win_rows": 2599,
+            "brier": 0.14913320624110482,
+            "log_loss": 0.45496617968882896
+          }
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "fold": 4,
+      "train": {
+        "match": {
+          "rows": 40549,
+          "matches": 3399,
+          "class_a_win_rows": 21070
+        },
+        "set": {
+          "rows": 40064,
+          "matches": 3353,
+          "class_a_win_rows": 20722
+        }
+      },
+      "validation": {
+        "match": {
+          "rows": 4596,
+          "matches": 384,
+          "class_a_win_rows": 2377
+        },
+        "set": {
+          "rows": 4597,
+          "matches": 384,
+          "class_a_win_rows": 2366
+        }
+      },
+      "feature_models": {
+        "core:lr": {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.15300837172806564,
+            "log_loss": 0.46391337494979434
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15599912673765537,
+            "log_loss": 0.46987373163072255
+          }
+        },
+        "core:gb": {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.15341037110245184,
+            "log_loss": 0.46570538745139656
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15450075457398052,
+            "log_loss": 0.46881115638994975
+          }
+        },
+        "availability:lr": {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.17642877617520683,
+            "log_loss": 0.6671989001638016
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.17160378454590605,
+            "log_loss": 0.6228947791151436
+          }
+        },
+        "availability:gb": {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.1528158087882765,
+            "log_loss": 0.4641123357833432
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15489371587554418,
+            "log_loss": 0.4698454980803474
+          }
+        },
+        "plus_surface:lr": {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.15397014722124538,
+            "log_loss": 0.4752528730874266
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15596564647340194,
+            "log_loss": 0.4697783190219348
+          }
+        },
+        "plus_surface:gb": {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.15341037110245184,
+            "log_loss": 0.46570538745139656
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15450075457398052,
+            "log_loss": 0.46881115638994975
+          }
+        },
+        "plus_serve_return:lr": {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.16311980036047138,
+            "log_loss": 0.5192159547813626
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.1648170049826762,
+            "log_loss": 0.5085130965166214
+          }
+        },
+        "plus_serve_return:gb": {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.1528158087882765,
+            "log_loss": 0.4641123357833432
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15448121775670426,
+            "log_loss": 0.4687266629980454
+          }
+        },
+        "plus_ranking:lr": {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.15668805884094536,
+            "log_loss": 0.5314201403320368
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15966651549949382,
+            "log_loss": 0.536244671936199
+          }
+        },
+        "plus_ranking:gb": {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.15341037110245184,
+            "log_loss": 0.46570538745139656
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15450075457398052,
+            "log_loss": 0.46881115638994975
+          }
+        },
+        "full:lr": {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.1843587164689652,
+            "log_loss": 0.7678776750014504
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.17574311932583078,
+            "log_loss": 0.6279038167704585
+          }
+        },
+        "full:gb": {
+          "match": {
+            "rows": 4596,
+            "matches": 384,
+            "class_a_win_rows": 2377,
+            "brier": 0.1528158087882765,
+            "log_loss": 0.4641123357833432
+          },
+          "set": {
+            "rows": 4597,
+            "matches": 384,
+            "class_a_win_rows": 2366,
+            "brier": 0.15489371587554418,
+            "log_loss": 0.4698454980803474
+          }
+        }
+      },
+      "status": "passed"
+    }
+  ],
+  "interpretation": "All feature-family comparisons use the same four temporal development windows. Availability/missingness is isolated as its own group. This selects the development candidate only and is not evidence of future or active-control improvement."
+}

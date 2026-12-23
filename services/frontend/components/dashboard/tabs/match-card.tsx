@@ -18,6 +18,7 @@ import { isPlacedBet } from "@/lib/placed-bets";
 import { BetItem, EventItem, PredictionItem, TennisForecastItem } from "@/lib/types";
 import { getSportNameRu } from "@/lib/formatters";
 import { getLocalizedParticipantName } from "@/lib/locale-names";
+import { getApiBase } from "@/lib/api";
 import { MatchTimer, stakeKindFromMarket } from "@/components/dashboard/match-timer";
 import { MatchClock } from "@/components/dashboard/match-clock";
 import { FitText } from "@/components/dashboard/fit-text";
@@ -53,12 +54,6 @@ const OUTCOME_MARK: Record<BetOutcomeTone, string> = {
   won: "/diflector/neurobet/brand/won.svg",
   lost: "/diflector/neurobet/brand/lost.svg",
   void: "/diflector/neurobet/brand/void.svg",
-};
-
-const POINT_HISTORY_SOURCE_LABEL: Record<string, string> = {
-  flashscore: "Flashscore",
-  api_tennis: "API-Tennis",
-  match_charting_project: "Match Charting Project",
 };
 
 function matchesParticipant(
@@ -115,60 +110,8 @@ function lineLabel(pred: PredictionItem): string {
   return `${market} · ${pred.model_version || "Модель"}`;
 }
 
-function sideChoiceHint(
-  lines: PredictionItem[],
-  rawName: string,
-  playerName: string,
-  side: "a" | "b",
-  playerA: string,
-  playerB: string,
-  sportCode?: string,
-  placedModels: string[] = [],
-) {
-  const picks = lines.filter((line) => {
-    const outcome = line.predicted_outcome || line.outcome || line.selection || "";
-    return matchesParticipant(outcome, rawName, playerName, side);
-  });
-  if (picks.length === 0) {
-    return `${playerName}. Ни одна модель не выбрала эту сторону.`;
-  }
-  return (
-    <span className="block space-y-1">
-      <span className="block font-medium">{playerName}</span>
-      {placedModels.length > 0 && (
-        <span className="block font-medium text-emerald-600 dark:text-emerald-400">
-          Поставили: {placedModels.join(", ")}
-        </span>
-      )}
-      {picks.map((line) => (
-        <span key={line.id || lineKey(line)} className="block">
-          Модель: {line.model_version || line.model_name || "неизвестна"} —{" "}
-          {decisionStatus(line, sportCode).label}
-          {isCompositePrediction(line) ? compositeVerdict(line, playerA, playerB) : null}
-        </span>
-      ))}
-    </span>
-  );
-}
-
 function lineKey(row: PredictionItem): string {
   return `${row.market || "match"}:${row.model_name || row.model_version || row.id || "line"}`;
-}
-
-function tennisPointLabel(raw: unknown, tieBreak: boolean): string {
-  const value = Number(raw);
-  if (!Number.isFinite(value)) return "?";
-  if (tieBreak) return String(value);
-  return (["0", "15", "30", "40", "A"] as const)[value] || String(value);
-}
-
-function tennisForecastScore(row: TennisForecastItem): string {
-  const state = row.state || {};
-  const sets = `${state.sets_a ?? "?"}:${state.sets_b ?? "?"}`;
-  const games = `${state.games_a ?? "?"}:${state.games_b ?? "?"}`;
-  const tieBreak = Boolean(state.tiebreak);
-  const points = `${tennisPointLabel(state.points_a, tieBreak)}:${tennisPointLabel(state.points_b, tieBreak)}`;
-  return `${sets} сет · ${games} гейм · ${points}${tieBreak ? " (тай-брейк)" : ""}`;
 }
 
 function scoredLines(predictions: PredictionItem[], shadow: boolean): PredictionItem[] {
@@ -220,6 +163,8 @@ export function MatchCard({
   betOutcome = null,
 }: MatchCardProps) {
   const [copiedParticipant, setCopiedParticipant] = React.useState<string | null>(null);
+  const [hoveredPlayer, setHoveredPlayer] = React.useState<"a" | "b" | null>(null);
+  const [currentOdds, setCurrentOdds] = React.useState<{ a: number | null; b: number | null }>({ a: null, b: null });
   const scopedPredictions = marketFilter
     ? predictions.filter((prediction) => (prediction.market || "match_winner") === marketFilter)
     : predictions;
@@ -275,6 +220,7 @@ export function MatchCard({
   const isPrematch = event.status === "prematch";
   const isFinished = event.status === "finished";
   const forecasts = Object.entries(event.tennis_forecasts || {}).flatMap(([model, rows]) => {
+    if (!model.toLowerCase().includes("independent")) return [];
     const ordered = [...rows].sort((a, b) => a.observed_at.localeCompare(b.observed_at));
     return ordered.length ? [{ model, rows: ordered }] : [];
   });
@@ -313,19 +259,49 @@ export function MatchCard({
 
   const placedSideA = placedBets.some((bet) => matchesParticipant(bet.outcome, rawNameA, playerA, "a"));
   const placedSideB = placedBets.some((bet) => matchesParticipant(bet.outcome, rawNameB, playerB, "b"));
-  const placedModelsForSide = (side: "a" | "b") => [
-    ...new Set(
-      placedBets
-        .filter((bet) => matchesParticipant(
-          bet.outcome,
-          side === "a" ? rawNameA : rawNameB,
-          side === "a" ? playerA : playerB,
-          side,
-        ))
-        .map((bet) => bet.model_version)
-        .filter((version): version is string => Boolean(version)),
-    ),
-  ];
+  React.useEffect(() => {
+    let cancelled = false;
+    setCurrentOdds({ a: null, b: null });
+    const setMarket = /^set_winner:(\d+)$/.exec(marketFilter || "");
+    const params = new URLSearchParams({
+      market_type: setMarket ? "set_winner" : "match_winner",
+      latest: "true",
+      limit: "20",
+    });
+    if (setMarket) params.set("line_value", setMarket[1]);
+    fetch(`${getApiBase()}/events/${encodeURIComponent(event.id)}/odds?${params.toString()}`, { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : [])
+      .then((rows: Array<{ outcome?: string; odds?: number }>) => {
+        if (cancelled || !Array.isArray(rows)) return;
+        const latest: { a: number | null; b: number | null } = { a: null, b: null };
+        for (const row of rows) {
+          const odds = Number(row.odds);
+          if (!Number.isFinite(odds) || odds <= 0) continue;
+          if (latest.a === null && matchesParticipant(row.outcome || "", rawNameA, playerA, "a")) latest.a = odds;
+          if (latest.b === null && matchesParticipant(row.outcome || "", rawNameB, playerB, "b")) latest.b = odds;
+        }
+        setCurrentOdds(latest);
+      })
+      .catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [event.id, marketFilter, rawNameA, rawNameB, playerA, playerB]);
+  const sideBetDetails = (side: "a" | "b") => {
+    const rawName = side === "a" ? rawNameA : rawNameB;
+    const playerName = side === "a" ? playerA : playerB;
+    const bet = placedBets.find((item) => matchesParticipant(item.outcome, rawName, playerName, side));
+    const line = selectedLines.find((item) => linePicks(item, rawName, playerName, side));
+    const opposingLine = selectedLines.find((item) => !linePicks(item, rawName, playerName, side));
+    const probability = line?.model_probability ?? (opposingLine ? 1 - opposingLine.model_probability : null);
+    const odds = bet?.odds ?? (side === "a" ? currentOdds.a : currentOdds.b) ?? line?.bookmaker_odds;
+    return {
+      probability: typeof probability === "number" && Number.isFinite(probability) && probability >= 0 && probability <= 1 ? probability : null,
+      odds: typeof odds === "number" && Number.isFinite(odds) && odds > 0 ? odds : null,
+    };
+  };
+  const sideADetails = sideBetDetails("a");
+  const sideBDetails = sideBetDetails("b");
+  const formatSideProbability = (probability: number | null) =>
+    probability === null ? "—" : `${(probability * 100).toFixed(1)}%`;
   const copyParticipant = React.useCallback(async (name: string) => {
     try {
       if (navigator.clipboard?.writeText) {
@@ -350,11 +326,20 @@ export function MatchCard({
     }
   }, []);
   const hasEdge = isLive && Boolean(combatPred && combatPred.has_positive_edge);
+  const snapshotAgeSeconds = event.snapshot_age_seconds ?? (event.last_seen_at
+    ? Math.max(0, (Date.now() - new Date(event.last_seen_at).getTime()) / 1000)
+    : null);
+  const isLiveStale = isLive && snapshotAgeSeconds !== null && snapshotAgeSeconds > 90;
+  const snapshotAgeLabel = snapshotAgeSeconds === null
+    ? "возраст неизвестен"
+    : snapshotAgeSeconds < 60
+      ? `${Math.floor(snapshotAgeSeconds)} с`
+      : `${Math.floor(snapshotAgeSeconds / 60)} мин`;
   const outcomeTone = isFinished ? betOutcome : null;
 
   return (
     <Card
-      className={`relative overflow-hidden border transition-all hover:shadow-md ${
+      className={`relative overflow-visible border transition-all hover:shadow-md ${
         outcomeTone
           ? OUTCOME_CARD[outcomeTone]
           : hasEdge
@@ -388,7 +373,7 @@ export function MatchCard({
           </HintTooltip>
           <div className="shrink-0 flex items-center gap-1.5">
             {isLive && <MatchClock score={event.current_score} />}
-            {isLive && (
+            {isLive && !isLiveStale && (
               <Badge
                 variant="destructive"
                 className="whitespace-nowrap bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/30 gap-1.5 font-medium px-2 py-0.5"
@@ -398,6 +383,15 @@ export function MatchCard({
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-500"></span>
                 </span>
                 В игре
+              </Badge>
+            )}
+            {isLiveStale && (
+              <Badge
+                variant="outline"
+                title={`Последний снимок получен ${snapshotAgeLabel} назад`}
+                className="whitespace-nowrap border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 gap-1 font-medium px-2 py-0.5"
+              >
+                Данные устарели · {snapshotAgeLabel}
               </Badge>
             )}
             {isPrematch && (
@@ -440,7 +434,8 @@ export function MatchCard({
         </div>
 
         {/* Match Participants & Live MatchTimer */}
-        <div className="grid grid-cols-[minmax(0,1fr)_7.5rem_minmax(0,1fr)] items-start gap-2 py-1">
+        <div className="relative py-1" onMouseLeave={() => setHoveredPlayer(null)}>
+        <div className="grid grid-cols-[minmax(0,1fr)_7.5rem_minmax(0,1fr)] items-start gap-2">
           {/* Participant A */}
           <div
             className={`min-w-0 cursor-pointer p-2 rounded-lg transition-all ${
@@ -451,6 +446,8 @@ export function MatchCard({
             role="button"
             tabIndex={0}
             title={`Скопировать: ${playerA}`}
+            onMouseEnter={() => setHoveredPlayer("a")}
+            onFocus={() => setHoveredPlayer("a")}
             onClick={() => void copyParticipant(playerA)}
             onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === " ") {
@@ -459,14 +456,6 @@ export function MatchCard({
               }
             }}
           >
-            <HintTooltip
-              className="w-full max-w-full flex-col items-start"
-              side="bottom"
-              content={sideChoiceHint(
-                visibleLines, rawNameA, playerA, "a", playerA, playerB, event.sport_code,
-                placedModelsForSide("a"),
-              )}
-            >
               <span className="flex w-full flex-col items-start gap-1">
                 <span
                   className={`line-clamp-2 text-[13px] font-semibold leading-4 ${
@@ -486,8 +475,13 @@ export function MatchCard({
                   </Badge>
                 )}
                 <span className="mt-0.5 text-[11px] font-normal text-muted-foreground">{roleA}</span>
+                {(placedBets.length > 0 || selectedLines.length > 0) && (
+                  <span className="mt-0.5 w-full rounded-sm border border-emerald-500/50 bg-emerald-500/10 px-1.5 py-1 text-center text-[10px] font-semibold leading-4 text-emerald-700 dark:text-emerald-300">
+                    <span className="block">Победа {formatSideProbability(sideADetails.probability)}</span>
+                    <span className="block">Кф. {sideADetails.odds === null ? "—" : sideADetails.odds.toFixed(2)}</span>
+                  </span>
+                )}
               </span>
-            </HintTooltip>
           </div>
 
           {/* Match Score & Live Timer */}
@@ -510,6 +504,8 @@ export function MatchCard({
             role="button"
             tabIndex={0}
             title={`Скопировать: ${playerB}`}
+            onMouseEnter={() => setHoveredPlayer("b")}
+            onFocus={() => setHoveredPlayer("b")}
             onClick={() => void copyParticipant(playerB)}
             onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === " ") {
@@ -518,14 +514,6 @@ export function MatchCard({
               }
             }}
           >
-            <HintTooltip
-              className="w-full max-w-full flex-col items-end"
-              side="bottom"
-              content={sideChoiceHint(
-                visibleLines, rawNameB, playerB, "b", playerA, playerB, event.sport_code,
-                placedModelsForSide("b"),
-              )}
-            >
               <span className="flex w-full flex-col items-end gap-1">
                 <span
                   className={`line-clamp-2 w-full text-right text-[13px] font-semibold leading-4 ${
@@ -545,109 +533,68 @@ export function MatchCard({
                   </Badge>
                 )}
                 <span className="mt-0.5 text-[11px] font-normal text-muted-foreground">{roleB}</span>
+                {(placedBets.length > 0 || selectedLines.length > 0) && (
+                  <span className="mt-0.5 w-full rounded-sm border border-emerald-500/50 bg-emerald-500/10 px-1.5 py-1 text-center text-[10px] font-semibold leading-4 text-emerald-700 dark:text-emerald-300">
+                    <span className="block">Победа {formatSideProbability(sideBDetails.probability)}</span>
+                    <span className="block">Кф. {sideBDetails.odds === null ? "—" : sideBDetails.odds.toFixed(2)}</span>
+                  </span>
+                )}
               </span>
-            </HintTooltip>
           </div>
         </div>
 
-        {event.sport_code?.toLowerCase() === "tennis" && showAll && (forecasts.length > 0 || event.tennis_player_profiles || event.point_history_status) && (
-          <div className="space-y-2 rounded-md border border-border/50 bg-muted/20 p-2.5">
-            <div className="text-[11px] font-semibold text-foreground">Независимый прогноз · без коэффициентов</div>
-            {(isLive || event.point_history) && <div className="text-[10px] text-muted-foreground">
-              {POINT_HISTORY_SOURCE_LABEL[event.point_history?.source || ""] || event.point_history?.source || "PBP"}: {event.point_history?.confirmed_points ?? "—"} подтверждённых очков
-              {event.point_history ? ` · ${event.point_history.complete ? "полная лента" : "частичная лента"}` : ""} · {event.point_history_status || "не запущен"}
-              {event.point_history?.retrieved_at ? ` · обновлено ${new Date(event.point_history.retrieved_at).toLocaleTimeString()}` : ""}
-              {event.point_history?.gaps?.length ? ` · разрывов ${event.point_history.gaps.length}` : ""}
-            </div>}
-            <div className="grid grid-cols-2 gap-2 text-[10px] text-muted-foreground">
-              {([event.tennis_player_profiles?.a, event.tennis_player_profiles?.b] as const).map((profile, index) => (
-                <div key={index} className="rounded border border-border/40 px-2 py-1.5">
-                  <div className="font-medium text-foreground">{index === 0 ? playerA : playerB}</div>
-                  <div>История профиля: {profile ? `${profile.history_match_count} матчей` : "готовится"}</div>
-                  <div>Эти данные профиля не участвуют в независимом PIT baseline.</div>
-                  <div>Источник: {profile?.status || "ожидание"}{profile?.available_at ? ` · ${new Date(profile.available_at).toLocaleString()}` : ""}</div>
-                </div>
-              ))}
+        {event.sport_code?.toLowerCase() === "tennis" && hoveredPlayer && (
+          <div className="absolute left-0 right-0 top-full z-30 rounded-md border border-border bg-card p-2.5 shadow-lg">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-1 text-[10px]">
+              <span className="font-semibold text-foreground">{hoveredPlayer === "a" ? playerA : playerB}</span>
+              {(() => {
+                const profile = hoveredPlayer === "a" ? event.tennis_player_profiles?.a : event.tennis_player_profiles?.b;
+                const recent = profile?.recent?.days_90;
+                return <span className="text-muted-foreground">
+                  {profile ? `${profile.history_match_count} матчей в профиле` : "Профиль загружается"}
+                  {recent?.matches ? ` · за 90 дней: ${recent.matches} матчей` : ""}
+                  {typeof recent?.win_rate === "number" ? ` · побед ${Math.round(recent.win_rate * 100)}%` : ""}
+                </span>;
+              })()}
             </div>
-            {forecasts.length === 0 && <div className="text-[10px] text-muted-foreground">Прогноз появится после подготовки истории обоих игроков.</div>}
-            {forecasts.map(({ model, rows }) => {
-              const latest = rows[rows.length - 1];
-              const forecastAvailable = latest.forecast_available !== false;
-              if (!forecastAvailable) {
-                return (
-                  <div key={model} className="text-[10px] text-muted-foreground">
-                    {model}: прогноз недоступен ({latest.unavailable_reason || latest.quality_reasons?.[0] || "нет состояния матча"})
-                  </div>
-                );
-              }
-              const availableRows = rows.filter((row) => row.forecast_available !== false);
-              const matchRows = availableRows.filter((row) => typeof row.probabilities.match_a === "number");
-              const matchProbability = latest.probabilities.match_a;
-              const percentage = (value: number | undefined) =>
-                typeof value === "number" && Number.isFinite(value) ? `${Math.round(value * 100)}%` : "—";
-              const pointsFor = (side: "a" | "b") => matchRows.map((row, index) => {
-                const x = matchRows.length === 1 ? 50 : 4 + (index / (matchRows.length - 1)) * 92;
-                const probabilityA = row.probabilities.match_a as number;
-                const probability = side === "a" ? probabilityA : 1 - probabilityA;
-                return `${x},${46 - probability * 40}`;
-              }).join(" ");
-              const previous = availableRows.length > 1 ? availableRows[availableRows.length - 2] : null;
-              const scoreChanged = previous && tennisForecastScore(previous) !== tennisForecastScore(latest);
-              const qualityDelta = previous && typeof previous.data_quality === "number" && typeof latest.data_quality === "number"
-                ? latest.data_quality - previous.data_quality
-                : null;
-              const baselineDetail = latest.data_quality_detail || {};
-              const baselinePlayers = baselineDetail.baseline_player_metrics as Record<string, { available?: boolean; elo?: number; glicko?: number; rd?: number; matches?: number; ranking?: { tour?: string; rank?: number } | null }> | undefined;
-              const rankA = baselinePlayers?.a?.ranking;
-              const rankB = baselinePlayers?.b?.ranking;
-              const strengthComponents = baselineDetail.strength_components as Array<{ name?: string }> | undefined;
-              const missingStrength = baselineDetail.strength_missing_components as string[] | undefined;
-              const adjustedRates = baselineDetail.opponent_adjusted_serve_return as Record<string, number> | undefined;
-              return (
-                <div key={model} className="grid grid-cols-[minmax(0,1fr)_5rem] items-center gap-2">
-                  <div className="min-w-0">
-                    <div className="text-[10px] text-muted-foreground">{model} · {latest.model_version}</div>
-                    {matchRows.length > 0 ? <svg viewBox="0 0 100 50" role="img" aria-label={`Вероятность победы: ${playerA} и ${playerB}`} className="h-8 w-full overflow-visible">
+            {forecasts.length ? <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {forecasts.map(({ model, rows }) => {
+                const available = rows.filter((row) => row.forecast_available !== false);
+                const matchRows = available.filter((row) => typeof row.probabilities.match_a === "number");
+                const setRows = available.filter((row) => typeof row.probabilities.current_set_a === "number");
+                const latest = available[available.length - 1];
+                const currentSetNumber = typeof latest?.state.sets_a === "number" && typeof latest.state.sets_b === "number"
+                  ? latest.state.sets_a + latest.state.sets_b + 1
+                  : null;
+                const side = hoveredPlayer;
+                const pct = (a: number | undefined) => typeof a === "number" && Number.isFinite(a)
+                  ? `${Math.round((side === "a" ? a : 1 - a) * 100)}%` : "—";
+                const chart = (chartRows: TennisForecastItem[], key: "match_a" | "current_set_a", title: string) => {
+                  if (!chartRows.length) return <div className="text-[10px] text-muted-foreground">{title}: нет данных</div>;
+                  const points = chartRows.map((row, i) => {
+                    const x = chartRows.length === 1 ? 50 : 4 + (i / (chartRows.length - 1)) * 92;
+                    const value = row.probabilities[key] as number;
+                    return `${x},${46 - (side === "a" ? value : 1 - value) * 40}`;
+                  }).join(" ");
+                  return <div className="min-w-0">
+                    <div className="flex justify-between text-[10px] text-muted-foreground"><span>{title}</span><span>{pct(latest?.probabilities[key])}</span></div>
+                    <svg viewBox="0 0 100 50" role="img" aria-label={`${title}: ${hoveredPlayer === "a" ? playerA : playerB}`} className="h-7 w-full">
                       <line x1="0" y1="26" x2="100" y2="26" stroke="currentColor" strokeOpacity="0.2" strokeDasharray="2 2" />
-                      <polyline points={pointsFor("a")} fill="none" stroke="currentColor" strokeWidth="2" className="text-sky-500" />
-                      <polyline points={pointsFor("b")} fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="3 2" className="text-violet-500" />
-                    </svg> : <div className="py-1 text-[10px] text-muted-foreground">Вероятность победы в матче не рассчитана: формат матча неизвестен.</div>}
-                    {matchRows.length > 0 && <div className="text-[10px] text-muted-foreground">Линии: {playerA} / {playerB} · {latest.observed_at ? new Date(latest.observed_at).toLocaleTimeString() : "время неизвестно"}</div>}
-                    <div className="text-[10px] text-muted-foreground">Счёт: {tennisForecastScore(latest)}{scoreChanged && previous ? ` · изменение: ${tennisForecastScore(previous)} → ${tennisForecastScore(latest)}` : ""}</div>
-                    <div className="text-[10px] text-muted-foreground">
-                      Рейтинг тура: {rankA?.rank ? `${rankA.tour?.toUpperCase()} #${rankA.rank}` : "A неизвестен"} / {rankB?.rank ? `${rankB.tour?.toUpperCase()} #${rankB.rank}` : "B неизвестен"}
-                      {strengthComponents?.length ? ` · компоненты: ${strengthComponents.map((item) => item.name).join(", ")}` : " · рейтинг/форма не подтверждены PIT"}
-                    </div>
-                    {baselinePlayers && <div className="text-[10px] text-muted-foreground">
-                      Elo/Glicko: {baselinePlayers.a?.available ? `${Math.round(baselinePlayers.a.elo || 1500)} / ${Math.round(baselinePlayers.a.glicko || 1500)}±${Math.round(baselinePlayers.a.rd || 350)} (${baselinePlayers.a.matches || 0})` : "A нет PIT snapshot"}
-                      {" · "}{baselinePlayers.b?.available ? `${Math.round(baselinePlayers.b.elo || 1500)} / ${Math.round(baselinePlayers.b.glicko || 1500)}±${Math.round(baselinePlayers.b.rd || 350)} (${baselinePlayers.b.matches || 0})` : "B нет PIT snapshot"}
-                    </div>}
-                    {adjustedRates && <div className="text-[10px] text-muted-foreground">
-                      Подача с поправкой на приём: {percentage(adjustedRates.serve_a)} / {percentage(adjustedRates.serve_b)}
-                      {` · объём за 365 дней: ${Math.round(adjustedRates.serve_points_a_365d || 0)} / ${Math.round(adjustedRates.serve_points_b_365d || 0)} подач, ${Math.round(adjustedRates.return_points_a_365d || 0)} / ${Math.round(adjustedRates.return_points_b_365d || 0)} приёмов`}
-                    </div>}
-                    {missingStrength?.length ? <div className="text-[10px] text-muted-foreground">Нет данных: {missingStrength.join(", ")}</div> : null}
-                    {(qualityDelta !== null || latest.quality_reasons?.length) && <div className="text-[10px] text-muted-foreground">
-                      {qualityDelta !== null ? `Качество ${Math.round((previous?.data_quality || 0) * 100)}% → ${Math.round(Number(latest.data_quality || 0) * 100)}%` : "Причины качества"}
-                      {latest.quality_reasons?.length ? ` · ${latest.quality_reasons.join(", ")}` : ""}
-                    </div>}
-                    <div className="text-[10px] text-muted-foreground">3 очка: {latest.scenarios?.next_3_points?.slice(0, 3).map((scenario) => `${scenario.path} ${Math.round(scenario.probability * 100)}%`).join(" · ") || "нет данных"}</div>
-                    <div className="text-[10px] text-muted-foreground">2 гейма: {latest.scenarios?.next_2_games?.slice(0, 3).map((scenario) => `${scenario.path} ${Math.round(scenario.probability * 100)}%`).join(" · ") || "нет данных"}</div>
-                  </div>
-                  <div className="text-right text-[11px] tabular-nums">
-                    {typeof matchProbability === "number" ? <>
-                      <div>{playerA}: {percentage(matchProbability)}</div>
-                      <div>{playerB}: {percentage(1 - matchProbability)}</div>
-                    </> : <div className="text-muted-foreground">Матч: не рассчитан</div>}
-                    <div className="text-muted-foreground">Сет {percentage(latest.probabilities.current_set_a)}</div>
-                    <div className="text-muted-foreground">Гейм {percentage(latest.probabilities.next_game_a)}</div>
-                    <div className="text-muted-foreground">Качество {Math.round((latest.data_quality || 0) * 100)}%</div>
-                  </div>
-                </div>
-              );
-            })}
+                      <polyline points={points} fill="none" stroke="currentColor" strokeWidth="2" className={side === "a" ? "text-sky-500" : "text-violet-500"} />
+                    </svg>
+                  </div>;
+                };
+                return <div key={model} className="grid grid-cols-2 gap-x-3 rounded border border-border/50 px-2 py-1">
+                  <div className="col-span-2 mb-0.5 text-[10px] font-medium text-foreground">Прогноз модели</div>
+                  {chart(matchRows, "match_a", "Победа в матче")}
+                  {chart(setRows, "current_set_a", currentSetNumber ? `Победа в текущем сете №${currentSetNumber}` : "Победа в текущем сете")}
+                </div>;
+              })}
+            </div> : <div className="text-[10px] text-muted-foreground">Графики появятся после расчёта прогноза.</div>}
+            <div className="mt-1 text-right text-[9px] text-muted-foreground">Графики: вероятность выбранного игрока · слева направо: ход матча</div>
           </div>
         )}
+        </div>
 
         {placedBets.length > 0 && (
           <div className="space-y-1.5">

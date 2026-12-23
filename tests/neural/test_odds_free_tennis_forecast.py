@@ -22,7 +22,6 @@ build_odds_free_feature_vector = _MODULE.build_odds_free_feature_vector
 validate_odds_free_feature_availability = _MODULE.validate_odds_free_feature_availability
 point_in_time_surface = _MODULE.point_in_time_surface
 point_in_time_best_of = _MODULE.point_in_time_best_of
-infer_live_best_of_from_continuation = _MODULE.infer_live_best_of_from_continuation
 ODDS_FREE_FEATURE_SOURCE_GROUPS = _MODULE.ODDS_FREE_FEATURE_SOURCE_GROUPS
 ODDS_FREE_FEATURE_NAMES = _MODULE.ODDS_FREE_FEATURE_NAMES
 ODDS_FREE_FEATURE_VERSION = _MODULE.ODDS_FREE_FEATURE_VERSION
@@ -294,23 +293,6 @@ def test_unknown_format_parse_does_not_infer_best_of_from_score():
     assert state.sets_to_win == 0
 
 
-def test_live_continuation_after_two_sets_proves_best_of_five():
-    from datetime import datetime, timezone
-
-    observed_at = datetime(2026, 1, 1, tzinfo=timezone.utc)
-    state = SimpleNamespace(
-        status="live", observed_at=observed_at,
-        score_detail={},
-        sport_state={"stats": {"sets_a": 2, "sets_b": 1}},
-    )
-    assert infer_live_best_of_from_continuation(state) == (5, observed_at.isoformat())
-    state.sport_state["stats"]["sets_a"] = 1
-    assert infer_live_best_of_from_continuation(state) == (None, None)
-    state.status = "finished"
-    state.sport_state["stats"]["sets_a"] = 2
-    assert infer_live_best_of_from_continuation(state) == (None, None)
-
-
 def test_adapter_score_shape_uses_live_line_instead_of_last_closed_set():
     detail = {
         "sets": [{"games_a": 6, "games_b": 4}],
@@ -493,14 +475,40 @@ def test_completed_match_is_an_absorbing_state_for_both_horizons():
 def test_event_attribute_resolver_uses_latest_version_at_cutoff_and_never_future_value():
     cutoff = datetime(2026, 10, 26, 12, tzinfo=timezone.utc)
     rows = [
-        SimpleNamespace(attribute_name="best_of", available_at=datetime(2026, 10, 26, 10, tzinfo=timezone.utc), id="1"),
-        SimpleNamespace(attribute_name="best_of", available_at=datetime(2026, 10, 26, 13, tzinfo=timezone.utc), id="2"),
-        SimpleNamespace(attribute_name="surface", available_at=datetime(2026, 10, 26, 11, tzinfo=timezone.utc), id="3"),
+        SimpleNamespace(attribute_name="best_of", available_at=datetime(2026, 10, 26, 10, tzinfo=timezone.utc), id="1",
+            source="live_tennis_api", source_record_id="match-1", identity_available_at=datetime(2026, 10, 26, 10, tzinfo=timezone.utc)),
+        SimpleNamespace(attribute_name="best_of", available_at=datetime(2026, 10, 26, 13, tzinfo=timezone.utc), id="2",
+            source="live_tennis_api", source_record_id="match-1", identity_available_at=datetime(2026, 10, 26, 13, tzinfo=timezone.utc)),
+        SimpleNamespace(attribute_name="surface", available_at=datetime(2026, 10, 26, 11, tzinfo=timezone.utc), id="3",
+            source="live_tennis_api", source_record_id="match-1", identity_available_at=datetime(2026, 10, 26, 11, tzinfo=timezone.utc)),
     ]
 
     selected = resolve_event_attribute_observations(rows, cutoff)
 
     assert selected == {"best_of": rows[0], "surface": rows[2]}
+
+
+def test_event_attribute_resolver_rejects_unconfirmed_and_score_derived_facts():
+    cutoff = datetime(2026, 10, 26, 12, tzinfo=timezone.utc)
+    available = datetime(2026, 10, 26, 10, tzinfo=timezone.utc)
+    rows = [
+        {"id": "legacy", "attribute_name": "best_of", "available_at": available,
+         "source": "live_tennis_api", "source_record_id": "match-1", "identity_available_at": None},
+        {"id": "score", "attribute_name": "best_of", "available_at": available,
+         "source": "fonbet_score_invariant", "source_record_id": "event-1"},
+        {"id": "result", "attribute_name": "best_of", "available_at": available,
+         "source": "fonbet_official_result", "source_record_id": "event-1"},
+        {"id": "unknown-source", "attribute_name": "surface", "available_at": available,
+         "source": "legacy_metadata_projection_v1", "source_record_id": "event-1",
+         "source_content_hash": "a" * 64, "raw_object_key": f"fonbet/tennis/{'a' * 64}.json"},
+        {"id": "unarchived-explicit", "attribute_name": "surface", "available_at": available,
+         "source": "fonbet_explicit_metadata", "source_record_id": "event-1"},
+        {"id": "identity-late", "attribute_name": "surface", "available_at": available,
+         "source": "live_tennis_api", "source_record_id": "match-1",
+         "identity_available_at": datetime(2026, 10, 26, 13, tzinfo=timezone.utc)},
+    ]
+
+    assert resolve_event_attribute_observations(rows, cutoff) == {}
 
 
 def test_name_only_serve_logs_are_not_used_without_identity_provenance():

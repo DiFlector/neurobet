@@ -1,0 +1,73 @@
+{
+  "catalogs": {
+    "live": {
+      "ambiguous_identity_count": 0,
+      "available": true,
+      "catalog_valid": true,
+      "complete": true,
+      "confirmed_fonbet_pair_count": 0,
+      "content_sha256": [
+        "414ea7b9744ae5d111f76f9aa49cdae5f0b5b0ed483c6913b6878e49da5cfd6c"
+      ],
+      "fuzzy_candidates_used_as_identity": false,
+      "match_count": 12,
+      "observed_at": "2026-11-01T21:02:31.733389+00:00",
+      "raw_object_keys": [
+        "snapshots/external-tennis/live-tennis-api/catalog-live-offset-0/414ea7b9744ae5d111f76f9aa49cdae5f0b5b0ed483c6913b6878e49da5cfd6c.json.gz"
+      ],
+      "unresolved_fuzzy_name_score_bands": {
+        "0.66_to_0.79": 8,
+        "0.80_to_0.94": 2,
+        "0.95_to_1.00": 1,
+        "no_name_candidate": 1
+      },
+      "unresolved_identity_count": 12
+    },
+    "upcoming": {
+      "ambiguous_identity_count": 0,
+      "available": true,
+      "catalog_valid": true,
+      "complete": true,
+      "confirmed_fonbet_pair_count": 7,
+      "content_sha256": [
+        "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e"
+      ],
+      "fuzzy_candidates_used_as_identity": false,
+      "match_count": 191,
+      "observed_at": "2026-11-01T21:02:35.467957+00:00",
+      "raw_object_keys": [
+        "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz"
+      ],
+      "unresolved_fuzzy_name_score_bands": {
+        "0.66_to_0.79": 49,
+        "0.80_to_0.94": 62,
+        "0.95_to_1.00": 21,
+        "no_name_candidate": 52
+      },
+      "unresolved_identity_count": 184
+    }
+  },
+  "generated_at": "2026-11-01T21:06:02.758572+00:00",
+  "identity_policy": "confirmed canonical pair only; fuzzy name candidates are diagnostic",
+  "materialized_event_attributes_last_24h": {
+    "best_of": {
+      "first_available_at": "2026-11-01T01:26:01.184481+00:00",
+      "identity_time_order_valid": 54,
+      "last_available_at": "2026-11-01T21:02:36.877713+00:00",
+      "observations": 57,
+      "observations_before_scheduled_start": 54,
+      "unique_events": 10,
+      "unique_events_before_scheduled_start": 9
+    },
+    "surface": {
+      "first_available_at": "2026-11-01T01:26:01.184481+00:00",
+      "identity_time_order_valid": 60,
+      "last_available_at": "2026-11-01T21:02:36.877713+00:00",
+      "observations": 68,
+      "observations_before_scheduled_start": 58,
+      "unique_events": 12,
+      "unique_events_before_scheduled_start": 9
+    }
+  },
+  "source": "live_tennis_api"
+}

@@ -27,6 +27,11 @@ def load_predictor(checkpoint_path: str):
     if not checkpoint_path or not os.path.exists(checkpoint_path):
         return MLPredictor(checkpoint_path=checkpoint_path)
     payload = joblib.load(checkpoint_path)
+    if (isinstance(payload, dict) and tuple(payload.get("targets") or ()) == ("match", "set")
+            and "models" in payload and "calibrators" in payload):
+        from .independent_singles_combat import IndependentSinglesCombatPredictor
+
+        return IndependentSinglesCombatPredictor(checkpoint_path)
     if is_composite_checkpoint(payload):
         return CompositePredictor(checkpoint_data=payload, checkpoint_path=checkpoint_path)
     predictor = MLPredictor(checkpoint_path=None)

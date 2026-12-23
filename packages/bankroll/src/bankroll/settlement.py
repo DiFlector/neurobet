@@ -28,6 +28,8 @@ class IndexedEvent:
     sport_code: str
     participant_a_name: str
     participant_b_name: str
+    tournament: str
+    start_day: str
     is_live: bool
     status: str
     has_official: bool
@@ -107,6 +109,59 @@ class EventResultMatcher:
         return direct or swapped
 
     @classmethod
+    def _fallback_identity_matches(cls, event_a, event_b, tournament, start_at, result):
+        """Conservative identity for results-feed IDs that differ from live IDs."""
+        if (not cls._same_person(event_a, result.participant_a)
+                or not cls._same_person(event_b, result.participant_b)):
+            return False
+        event_tournament = cls.normalize_name(tournament)
+        result_tournament = cls.normalize_name(result.tournament)
+        # The result title sometimes adds the generic sport prefix only.
+        result_tournament = re.sub(r"^(теннис|tennis)\s+", "", result_tournament)
+        if not event_tournament or event_tournament != result_tournament:
+            return False
+        if isinstance(start_at, datetime):
+            event_day = start_at.date().isoformat()
+        elif isinstance(start_at, str) and start_at:
+            event_day = start_at[:10]
+        else:
+            event_day = None
+        # BaseContract.timestamp is a parse/generation timestamp, not a match
+        # start time. Fallback identity must stay closed until the result
+        # contract carries an explicit source match date.
+        result_time = getattr(result, "match_started_at", None)
+        if isinstance(result_time, str):
+            try:
+                result_time = datetime.fromisoformat(result_time.replace("Z", "+00:00"))
+            except ValueError:
+                result_time = None
+        result_day = result_time.date().isoformat() if isinstance(result_time, datetime) else None
+        return bool(event_day and result_day and event_day == result_day)
+
+    @classmethod
+    def _direct_identity_matches(cls, event_a, event_b, result):
+        """A source-scoped exact ID still must agree with participant ordering."""
+        direct = (cls._same_person(event_a, result.participant_a)
+                  and cls._same_person(event_b, result.participant_b))
+        swapped = (cls._same_person(event_a, result.participant_b)
+                   and cls._same_person(event_b, result.participant_a))
+        # Same Fonbet event IDs can have Russian event names and Latin result
+        # names. Accept that source-scoped identity when names cannot be
+        # compared, but reject a clear A/B reversal.
+        return direct or not swapped
+
+    @classmethod
+    def _same_person(cls, left, right):
+        def key(value):
+            parts = cls.normalize_name(value).split()
+            if len(parts) != 2:
+                return None
+            return (parts[0], parts[-1][0]) if len(parts[-1]) <= 2 else (parts[-1], parts[0][0])
+        if cls.normalize_name(left) == cls.normalize_name(right):
+            return True
+        return key(left) is not None and key(left) == key(right)
+
+    @classmethod
     def _canonical_from_metadata(cls, payload: Any) -> Optional[CanonicalMatchResult]:
         """Best-effort rebuild of CanonicalMatchResult from stored metadata JSON."""
         if not isinstance(payload, dict):
@@ -136,6 +191,10 @@ class EventResultMatcher:
         )
         event = session.execute(stmt).scalars().first()
         if event:
+            if (event.sport_code != result.sport_code
+                    or not cls._direct_identity_matches(
+                        event.participant_a_name or "", event.participant_b_name or "", result)):
+                return None
             return event
 
         candidates_stmt = select(Event).where(
@@ -151,12 +210,10 @@ class EventResultMatcher:
         matched = [
             e
             for e in candidates
-            if cls.participants_match(
-                e.participant_a_name or "",
-                e.participant_b_name or "",
-                result.participant_a,
-                result.participant_b,
-            )
+            if cls._fallback_identity_matches(
+                e.participant_a_name or "", e.participant_b_name or "",
+                (e.metadata_json or {}).get("raw_tournament") or "",
+                e.scheduled_start_at, result)
         ]
         if not matched:
             return None
@@ -187,6 +244,8 @@ class EventResultMatcher:
                 sport_code=event.sport_code or "",
                 participant_a_name=event.participant_a_name or "",
                 participant_b_name=event.participant_b_name or "",
+                tournament=cls.normalize_name((event.metadata_json or {}).get("raw_tournament") or ""),
+                start_day=event.scheduled_start_at.date().isoformat() if event.scheduled_start_at else "",
                 is_live=bool(event.is_live),
                 status=event.status or "",
                 has_official=1 if (event.metadata_json or {}).get("fonbet_official_result") else 0,
@@ -208,17 +267,18 @@ class EventResultMatcher:
         """То же правило, что у find_event_for_result, но по уже загруженному снимку."""
         by_id = index.by_source_id.get(str(result.source_event_id))
         if by_id is not None:
-            return by_id
+            if (by_id.sport_code == result.sport_code
+                    and cls._direct_identity_matches(
+                        by_id.participant_a_name, by_id.participant_b_name, result)):
+                return by_id
+            return None
         candidates = []
         for event in index.by_sport.get(result.sport_code or "", []):
             if not allow_live and (event.is_live or event.status == "live"):
                 continue
-            if cls.participants_match(
-                event.participant_a_name,
-                event.participant_b_name,
-                result.participant_a,
-                result.participant_b,
-            ):
+            if cls._fallback_identity_matches(
+                event.participant_a_name, event.participant_b_name,
+                event.tournament, event.start_day, result):
                 candidates.append(event)
         if not candidates:
             return None

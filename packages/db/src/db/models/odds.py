@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 from typing import Optional, List, Dict, Any
-from sqlalchemy import String, Boolean, Numeric, DateTime, ForeignKey, Index
+from sqlalchemy import String, Boolean, Numeric, DateTime, ForeignKey, Index, desc
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from ..base import Base, TimestampMixin, UUIDPrimaryKeyMixin, utc_now
@@ -66,6 +66,10 @@ class OddsSnapshot(Base):
     __table_args__ = (
         Index("idx_odds_snapshots_event_time", "event_id", "observed_at"),
         Index("idx_odds_snapshots_market_lookup", "event_id", "market_type", "observed_at"),
+        # Live ingestion asks for the most recent row by market_id for every
+        # market. Without this index PostgreSQL scans the full hypertable on
+        # every poll, which stalls both fresh and historical stream consumers.
+        Index("idx_odds_snapshots_market_time", "market_id", desc("observed_at")),
         Index("idx_odds_snapshots_selection", "selection_id", "observed_at"),
     )
 

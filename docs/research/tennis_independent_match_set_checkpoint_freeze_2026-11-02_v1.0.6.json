@@ -1,0 +1,112 @@
+{
+  "kind": "tennis_independent_match_set_checkpoint_freeze_audit",
+  "status": "verified_from_checkpoint_and_deployed_source_manifest",
+  "verified_at_utc": "2026-11-02T13:16:21.159677+00:00",
+  "candidate_model_version_id": "06f05d29-85cb-4b0c-a1f0-54ba42de424d",
+  "candidate_version_tag": "tennis_v1.0.6",
+  "checkpoint_frozen_at": "2026-11-02T12:57:13.368328+00:00",
+  "checkpoint_sha256": "b0e84b4447f61b342dabaf83031975f3f76969534dea273d1b53aa52c6e2488b",
+  "calibrators_pickle_sha256": "2f7cf2cbccc1ff9fea762b8fc0129848300d0c3edfaac23b025cbdc5d95f9b71",
+  "feature_contract_version": "tennis_independent_match_set_v1",
+  "feature_contract_sha256": "fb9eb2f0f08b4487b1293549b2ab1c5a8bf89875bd73752a744efd139e31b098",
+  "training_data_sha256": "a76352dd91bf6eceacaef3144feca56e98744e1fdb34fa1dd516ccbe87742cd4",
+  "development_manifest_sha256": "54ee45d4232231467de361693f76af766e12ed5e94ebaa12845e6bd617dc8cb4",
+  "selection_policy_sha256": "82e5dad5bf5faac20448afe4d6335cba928062e86484eb3dc787de677677e464",
+  "selection_policy": {
+    "protocol_version": "tennis_independent_match_set_selection_v1",
+    "seed": 42,
+    "training_min_unique_matches_per_target": 500,
+    "validation_windows": 4,
+    "validation_min_unique_matches_per_target": 100,
+    "calibration_min_unique_matches_per_target": 100,
+    "whole_match_temporal_split": true,
+    "exclude_labels_after_validation_start": true,
+    "max_states_per_match": 12,
+    "equal_total_match_weight": true,
+    "winner": "mean_match_weighted_brier_both_targets_four_windows",
+    "tie_break": "prefer_lr_then_feature_group_order",
+    "calibration": "sigmoid_on_separate_latest_temporal_block",
+    "future_holdout_min_unique_matches_per_target": 200,
+    "future_holdout_min_shadow_days": 7,
+    "future_holdout_min_paired_snapshots": 100
+  },
+  "pipeline_source_manifest_sha256": "05984051021237bd934679b1eb135ddcab3478f109a004c4be01117fd314c797",
+  "pipeline_source_manifest": {
+    "scripts/research/train_independent_singles.py": "da95c94d55d1ebf3bc35427fbefed20a62bf42e8e4c41253f3851c977fc8891e",
+    "scripts/research/build_match_set_training_examples.py": "5a437b8abe0765ea39332c1bd4cd468f1a26e6fd4bffeb92db1e3c1621e9d869",
+    "packages/contracts/src/contracts/tennis_odds_free.py": "fb9eb2f0f08b4487b1293549b2ab1c5a8bf89875bd73752a744efd139e31b098",
+    "sports/tennis/src/tennis_adapter/odds_free_features.py": "18895b5ffac60f532624b618d7bb7422cfe99911550dfab56d24f5f5da772aea",
+    "sports/tennis/src/tennis_adapter/score_transitions.py": "a1c96b08c221e843e2c870aadb9f2de201832eec8b53c2be7790297c2f687359",
+    "services/neural/app/main.py": "6c22640f38623d1a784298bd7df896cf26ace9ff04627ee2919747db68f1eaca",
+    "services/neural/app/independent_singles_features.py": "9736242a166f5c2c51c9bd917d15538e2ba25e531d763d85175ea3f7108965b3",
+    "services/neural/app/independent_singles_inference.py": "944b2ff3eccde2ad7bca5f5949e2e5ab3ed8659e8a41c3727533cc626b04c5c5",
+    "services/neural/app/independent_singles_combat.py": "356736b52b23416e874c76a45704601aef2573104cd06efcefd5aeb585e9caa2",
+    "services/backend/app/main.py": "6a376d3390a9a546f01c9804febd581f590b7ed3a6421da1926dfe03098e59af",
+    "services/backend/app/match_set_release_metrics.py": "79a5522fa63ce39004b3aa96e2c7d93136198e9f74f1a65b417c8374b610af14"
+  },
+  "selected_candidate": "core:lr",
+  "selected_feature_names": [
+    "sets_a",
+    "sets_b",
+    "games_a",
+    "games_b",
+    "points_a",
+    "points_b",
+    "server_a",
+    "server_b",
+    "server_unknown",
+    "is_tiebreak",
+    "sets_to_win",
+    "match_format_known",
+    "elo_overall_a",
+    "elo_overall_b",
+    "elo_overall_diff",
+    "form_90d_wins_a",
+    "form_90d_wins_b"
+  ],
+  "active_control": {
+    "active_model_version_id": "5b38b880-dfc8-4e2b-a3d9-8526443924dd",
+    "active_model_name": "tennis_independent_boosting",
+    "active_version_tag": "tennis_v1.0.0",
+    "active_checkpoint_sha256": "f5eba43fa32cace16af2c121170253f72306b83a4b475aa44636e083a19a9fbd"
+  },
+  "inference_parity_vs_previous_candidate": {
+    "status": "not_applicable",
+    "note": "The selected candidate changed after explicit availability ablation. It is validated against the frozen development materializer and replay set; previous-candidate parity is not a release criterion."
+  },
+  "cohort_runtime_load": {
+    "registry_created_at": "2026-11-02T12:57:13.377410+00:00",
+    "runtime_loaded_at": "2026-11-02T13:01:20.063445+00:00",
+    "cohort_rule": "first live observation after checkpoint freeze, registry creation and first successful persisted runtime load",
+    "runtime_loaded_at_is_persisted_and_stable_across_restarts": true,
+    "load_or_timestamp_persistence_failure": "candidate is not loaded and events are excluded"
+  },
+  "interpretation": "Development admission passed on the frozen prior-approved dataset. Candidate is registered and loaded as SHADOW; its future holdout began at the persisted runtime load timestamp. The active model remains unchanged; holdout outcomes stay sealed.",
+  "inference_parity_vs_development_materializer": {
+    "status": "passed",
+    "rows_materialized_and_pit_checked": 62185,
+    "replay_matches": 100,
+    "unique_snapshots_replayed": 1189,
+    "max_probability_abs_delta": {
+      "match_a": 0.0,
+      "current_set_a": 0.0
+    },
+    "report": "tennis_independent_match_set_parity_v1.0.6_2026-11-02.json"
+  },
+  "inference_parity_vs_live_cohort": {
+    "status": "passed",
+    "verified_at_utc": "2026-11-02T13:16:03.180367+00:00",
+    "future_cohort_matches": 9,
+    "candidate_forecast_rows_checked": 255,
+    "candidate_rows_with_checkpoint_inference_parity": 255,
+    "active_control_stage_snapshots": 9,
+    "live_materializer_stage_vectors_exact": 9,
+    "maximum_checkpoint_replay_absolute_delta": 0.0,
+    "technical_errors": {},
+    "report": "tennis_independent_match_set_live_parity_v1.0.6_2026-11-02.json",
+    "results_opened": false,
+    "labels_read": false,
+    "odds_read": false,
+    "bankroll_operations_created": 0
+  }
+}

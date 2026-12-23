@@ -6,7 +6,7 @@ import json
 import uuid
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional, Tuple
-from sqlalchemy import select, desc
+from sqlalchemy import select, desc, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
@@ -247,6 +247,12 @@ class TennisPipeline:
 
     def __init__(self, adapter: Optional[TennisSportAdapter] = None):
         self.adapter = adapter or TennisSportAdapter()
+        self._markets = {}
+        self._selections = {}
+
+    def clear_write_cache(self) -> None:
+        self._markets.clear()
+        self._selections.clear()
 
     @staticmethod
     def _official_result_is_definitive(metadata: Optional[Dict[str, Any]]) -> bool:
@@ -283,6 +289,7 @@ class TennisPipeline:
         observed_at: Optional[datetime] = None,
         source_payload_hash: Optional[str] = None,
         source_payload_raw_key: Optional[str] = None,
+        commit: bool = True,
     ) -> Tuple[EventContract, EventStateContract, OddsSnapshotContract, bool]:
         """
         Processes raw tennis payload:
@@ -310,6 +317,22 @@ class TennisPipeline:
             DBEvent.source_event_id == event_contract.source_event_id,
         )
         db_event = session.execute(stmt).scalar_one_or_none()
+        stale_observation = db_event is not None and _is_stale_observation(now, db_event.last_seen_at)
+        if db_event is None or not stale_observation:
+            # Only current observations contend with the live projection. An
+            # older history row is append-only and must not wait behind or
+            # block a fresh score/line update.
+            session.execute(text(
+                "SELECT pg_advisory_xact_lock(hashtext(:source_key), hashtext(:event_key))"
+            ), {"source_key": str(event_contract.source), "event_key": str(event_contract.source_event_id)})
+            db_event = session.execute(
+                # Lock only the mutable projection columns. Forecast inserts
+                # keep an FK KEY SHARE lock on events until their batch ends;
+                # FOR NO KEY UPDATE is compatible with that lock while still
+                # serializing competing score/status writers.
+                stmt.with_for_update(key_share=True).execution_options(populate_existing=True)
+            ).scalar_one_or_none()
+            stale_observation = db_event is not None and _is_stale_observation(now, db_event.last_seen_at)
         incoming_metadata = dict(event_contract.metadata or {})
         archived_source_hash = _sha256_hex(source_payload_hash)
         source_object_verified = _raw_object_matches_hash(archived_source_hash, source_payload_raw_key)
@@ -369,7 +392,8 @@ class TennisPipeline:
             if event_contract.status == "prematch" and (
                 db_event.is_live or terminal or db_event.status == "interrupted"
             ):
-                session.commit()
+                if commit:
+                    session.commit()
                 return event_contract, state_contract, odds_contract, False
 
             if has_definitive and terminal:
@@ -383,7 +407,8 @@ class TennisPipeline:
                     db_event.id,
                     db_event.source_event_id,
                 )
-                session.commit()
+                if commit:
+                    session.commit()
                 return event_contract, state_contract, odds_contract, False
 
             if stale_observation:
@@ -421,7 +446,12 @@ class TennisPipeline:
                     db_event.metadata_json = merge_event_metadata(
                         db_event.metadata_json, incoming_metadata, now
                     )
-                link_match_participants(session, db_event)
+                participant_names_unchanged = (
+                    db_event.participant_a_name == event_contract.participant_a
+                    and db_event.participant_b_name == event_contract.participant_b
+                )
+                if not participant_names_unchanged or db_event.participant_a_id is None or db_event.participant_b_id is None:
+                    link_match_participants(session, db_event)
                 session.flush()
                 logger.debug("Updated existing DBEvent: %s", db_event.id)
 
@@ -431,7 +461,14 @@ class TennisPipeline:
 
         # 3. Insert state snapshot into TimescaleDB hypertable
         raw_score = raw_payload.get("score_state", {}).get("raw_score_string") or raw_payload.get("score")
-        state_snapshot = DBEventStateSnapshot(
+        existing_state_snapshot = session.execute(
+            select(DBEventStateSnapshot.id).where(
+                DBEventStateSnapshot.event_id == db_event.id,
+                DBEventStateSnapshot.observed_at == now,
+            ).limit(1)
+        ).scalar_one_or_none()
+        if existing_state_snapshot is None:
+            state_snapshot = DBEventStateSnapshot(
             observed_at=now,
             event_id=db_event.id,
             source_event_id=db_event.source_event_id,
@@ -447,8 +484,8 @@ class TennisPipeline:
             },
             raw_hash=archived_source_hash,
             raw_object_key=source_payload_raw_key,
-        )
-        session.add(state_snapshot)
+            )
+            session.add(state_snapshot)
         if not stale_observation:
             self._remember_closed_sets(db_event, state_contract)
 
@@ -461,7 +498,8 @@ class TennisPipeline:
         else:
             logger.debug("Odds unchanged (hash=%s). Deduplication applied.", odds_contract.content_hash[:16])
 
-        session.commit()
+        if commit:
+            session.commit()
         return event_contract, state_contract, odds_contract, odds_changed
 
     def _remember_closed_sets(self, db_event, state_contract) -> None:
@@ -503,15 +541,18 @@ class TennisPipeline:
 
     def _persist_market(self, session, db_event, market_contract, now: datetime) -> bool:
         line_value = market_contract.line_value
-        stmt_mkt = select(DBMarket).where(
-            DBMarket.event_id == db_event.id,
-            DBMarket.market_type == market_contract.market_type,
-        )
-        if line_value is None:
-            stmt_mkt = stmt_mkt.where(DBMarket.line_value.is_(None))
-        else:
-            stmt_mkt = stmt_mkt.where(DBMarket.line_value == line_value)
-        db_market = session.execute(stmt_mkt).scalar_one_or_none()
+        market_key = (db_event.id, market_contract.market_type, str(line_value))
+        db_market = self._markets.get(market_key)
+        if db_market is None:
+            stmt_mkt = select(DBMarket).where(
+                DBMarket.event_id == db_event.id,
+                DBMarket.market_type == market_contract.market_type,
+            )
+            if line_value is None:
+                stmt_mkt = stmt_mkt.where(DBMarket.line_value.is_(None))
+            else:
+                stmt_mkt = stmt_mkt.where(DBMarket.line_value == line_value)
+            db_market = session.execute(stmt_mkt).scalar_one_or_none()
         if db_market is None:
             db_market = DBMarket(
                 event_id=db_event.id,
@@ -523,14 +564,18 @@ class TennisPipeline:
             )
             session.add(db_market)
             session.flush()
+        self._markets[market_key] = db_market
 
         selection_models = {}
         for sel in market_contract.selections:
-            stmt_sel = select(DBMarketSelection).where(
-                DBMarketSelection.market_id == db_market.id,
-                DBMarketSelection.outcome == sel.outcome,
-            )
-            db_sel = session.execute(stmt_sel).scalar_one_or_none()
+            selection_key = (db_market.id, sel.outcome)
+            db_sel = self._selections.get(selection_key)
+            if db_sel is None:
+                stmt_sel = select(DBMarketSelection).where(
+                    DBMarketSelection.market_id == db_market.id,
+                    DBMarketSelection.outcome == sel.outcome,
+                )
+                db_sel = session.execute(stmt_sel).scalar_one_or_none()
             if db_sel is None:
                 db_sel = DBMarketSelection(
                     market_id=db_market.id,
@@ -541,6 +586,7 @@ class TennisPipeline:
                 )
                 session.add(db_sel)
                 session.flush()
+            self._selections[selection_key] = db_sel
             selection_models[sel.outcome] = db_sel
 
         clean_hash = f"{market_contract.market_id}:{line_value}:" + ":".join(

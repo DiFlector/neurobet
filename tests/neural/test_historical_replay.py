@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 from contracts import FeatureVector
 
-from app.confirmation import next_watch_action
+from app.confirmation import input_fingerprint, next_watch_action
 from app.replay.bankroll import ReplayBankroll
 from app.replay.engine import ReplayRunner
 
@@ -18,6 +18,62 @@ def test_two_snapshots_commit_and_a_repeat_does_not():
     assert second_action == "unchanged"
     assert third_action == "commit"
     assert third["agree_count"] == 2
+
+
+def test_later_poll_with_identical_input_does_not_advance_confirmation():
+    fingerprint = input_fingerprint("v2", {"games_a": 1, "games_b": 0}, "player_a", {"player_a": 0.8})
+    first_action, first = next_watch_action(
+        None, "t1", "player_a", True, "", required=2, fingerprint=fingerprint,
+    )
+    repeated_action, repeated = next_watch_action(
+        first, "t2", "player_a", True, "", required=2, fingerprint=fingerprint,
+    )
+    assert first_action == "watch"
+    assert repeated_action == "refresh"
+    assert repeated["agree_count"] == 1
+
+    changed = input_fingerprint("v2", {"games_a": 2, "games_b": 0}, "player_a", {"player_a": 0.8})
+    distinct_action, distinct = next_watch_action(
+        repeated, "t3", "player_a", True, "", required=2, fingerprint=changed,
+    )
+    assert distinct_action == "commit"
+    assert distinct["agree_count"] == 2
+
+
+def test_legacy_watch_provenance_is_used_to_detect_repeated_input():
+    fingerprint = input_fingerprint("v2", {"games_a": 1}, "player_a", {"player_a": 0.8})
+    legacy = {
+        "snapshot_at": "t1",
+        "side": "player_a",
+        "agree_count": 1,
+        "decision_eligible": True,
+        "decision_reason": "",
+        "decision_provenance": {
+            "feature_contract_version": "v2",
+            "feature_vector": {"games_a": 1},
+        },
+        "outcomes": [{"outcome": "player_a", "probability": 0.8}],
+    }
+    action, updated = next_watch_action(
+        legacy, "t2", "player_a", True, "", required=2, fingerprint=fingerprint,
+    )
+    assert action == "refresh"
+    assert updated["agree_count"] == 1
+
+
+def test_same_timestamp_score_correction_refreshes_without_adding_confirmation():
+    original = input_fingerprint("v2", {"games_a": 5, "games_b": 4}, "player_a", {"player_a": 0.8})
+    corrected = input_fingerprint("v2", {"games_a": 6, "games_b": 4}, "player_a", {"player_a": 0.8})
+    first_action, first = next_watch_action(
+        None, "t1", "player_a", True, "", required=2, fingerprint=original,
+    )
+    correction_action, correction = next_watch_action(
+        first, "t1", "player_a", True, "", required=2, fingerprint=corrected,
+    )
+    assert first_action == "watch"
+    assert correction_action == "refresh"
+    assert correction["agree_count"] == 1
+    assert correction["input_fingerprint"] == corrected
 
 
 def test_bankruptcy_restores_the_initial_balance():
@@ -61,11 +117,22 @@ class _Builder:
     def build_features(self, event_id, cutoff_time, event_snapshots, odds_snapshots):
         for row in list(event_snapshots) + list(odds_snapshots):
             assert row.observed_at <= cutoff_time
+        latest = event_snapshots[-1] if event_snapshots else None
+        stats = ((getattr(latest, "sport_state", {}) or {}).get("stats", {})
+                 if latest is not None else {})
+        lines = stats.get("set_lines") or []
+        games_a = sum(float(line.get("games_a") or 0) for line in lines)
+        games_b = sum(float(line.get("games_b") or 0) for line in lines)
         return FeatureVector(
             event_id=str(event_id),
             sport_code="tennis",
             feature_cutoff_timestamp=cutoff_time,
-            features={"context_side_a": 0.5},
+            features={
+                "context_side_a": 0.5,
+                "current_period": float(getattr(latest, "current_period", 0) or 0),
+                "games_a": games_a,
+                "games_b": games_b,
+            },
         )
 
 
@@ -99,7 +166,10 @@ class _Predictor:
 
 def _match(event_id, start, winner):
     later = start + timedelta(hours=3)
-    states = [SimpleNamespace(observed_at=start), SimpleNamespace(observed_at=start + timedelta(minutes=5))]
+    states = [
+        _live_state(start, [{"games_a": 0, "games_b": 0, "live": True}]),
+        _live_state(start + timedelta(minutes=5), [{"games_a": 1, "games_b": 0, "live": True}]),
+    ]
     odds = _quotes(start, 1.70, 2.20) + _quotes(start + timedelta(minutes=5), 1.70, 2.20)
     odds += _quotes(later, 9.90, 1.05)
     return SimpleNamespace(
@@ -195,7 +265,7 @@ def test_replay_uses_sets_closed_on_the_snapshot():
     visible.set_winners = {"1": "player_b", "2": "player_b"}
     visible.states = [
         _live_state(start, closed_lines, status="finished"),
-        _live_state(later, closed_lines, status="finished"),
+        _live_state(later, [*closed_lines[:-1], {"games_a": 6, "games_b": 5, "live": False}], status="finished"),
     ]
     visible.odds = _quotes(start, 1.70, 2.20) + _quotes(later, 1.70, 2.20)
     shown = ReplayRunner(_V2Predictor(), _config(), "tennis").run([visible], _Builder())
@@ -245,7 +315,10 @@ def test_replay_watches_the_first_set_and_stakes_the_second():
         {"games_a": 0, "games_b": 0, "live": True},
     ]
     second = _match("m-set2", start, "player_a")
-    second.states = [_live_state(start, lines), _live_state(later, lines)]
+    second.states = [
+        _live_state(start, lines),
+        _live_state(later, [lines[0], {"games_a": 1, "games_b": 0, "live": True}]),
+    ]
     for state in second.states:
         state.current_period = 2
     second.odds = (

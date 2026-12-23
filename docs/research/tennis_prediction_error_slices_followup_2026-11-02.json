@@ -1,0 +1,552 @@
+{
+  "generated_at": "2026-11-01T21:25:44.850507+00:00",
+  "source": "docs/research/tennis_active_decision_replay_followup_2026-11-02.json",
+  "analysis_script": "scripts/research/tennis_prediction_error_slices.py",
+  "baseline_artifact": "docs/research/tennis_live_journal_baseline_followup_2026-11-02.json",
+  "scope": "settled active-checkpoint journal decisions; journal probabilities, PIT replay features as descriptive groups",
+  "settled_decisions": 33,
+  "baseline_decisions": 33,
+  "replay_decisions": 38,
+  "bootstrap": {
+    "method": "whole_match_cluster_bootstrap",
+    "repetitions": 2000,
+    "seed": 20261103
+  },
+  "limitations": [
+    "Groups overlap and small samples produce wide confidence intervals.",
+    "For tiny groups with identical outcomes, the nonparametric bootstrap can yield a degenerate interval; such intervals are descriptive only.",
+    "Legacy decisions without original provenance use reconstructed feature vectors.",
+    "Feature groups are descriptive and do not establish causality or release eligibility."
+  ],
+  "groups": {
+    "after_first_set_provenance:original_vector_selected_first_set_winner": {
+      "decisions": 2,
+      "accuracy": 0.0,
+      "mean_predicted_probability": 0.8699,
+      "observed_win_rate": 0.0,
+      "brier": 0.756988,
+      "log_loss": 2.047265,
+      "unique_matches": 2,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.0,
+          0.0
+        ],
+        "brier": [
+          0.728804,
+          0.785173
+        ],
+        "log_loss": [
+          1.922096,
+          2.172434
+        ]
+      }
+    },
+    "after_first_set_provenance:reconstructed_selected_first_set_winner": {
+      "decisions": 8,
+      "accuracy": 0.25,
+      "mean_predicted_probability": 0.804137,
+      "observed_win_rate": 0.25,
+      "brier": 0.457834,
+      "log_loss": 1.199459,
+      "unique_matches": 8,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.0,
+          0.5
+        ],
+        "brier": [
+          0.257297,
+          0.636614
+        ],
+        "log_loss": [
+          0.690434,
+          1.670175
+        ]
+      }
+    },
+    "after_first_set_relation:selected_first_set_winner": {
+      "decisions": 10,
+      "accuracy": 0.2,
+      "mean_predicted_probability": 0.81729,
+      "observed_win_rate": 0.2,
+      "brier": 0.517665,
+      "log_loss": 1.36902,
+      "unique_matches": 10,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.0,
+          0.5
+        ],
+        "brier": [
+          0.335046,
+          0.669627
+        ],
+        "log_loss": [
+          0.8991,
+          1.774377
+        ]
+      }
+    },
+    "format:unknown": {
+      "decisions": 33,
+      "accuracy": 0.454545,
+      "mean_predicted_probability": 0.787267,
+      "observed_win_rate": 0.454545,
+      "brier": 0.37233,
+      "log_loss": 1.007505,
+      "unique_matches": 23,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.257143,
+          0.666667
+        ],
+        "brier": [
+          0.247182,
+          0.490064
+        ],
+        "log_loss": [
+          0.70641,
+          1.296403
+        ]
+      }
+    },
+    "history:missing_at_least_one_side": {
+      "decisions": 33,
+      "accuracy": 0.454545,
+      "mean_predicted_probability": 0.787267,
+      "observed_win_rate": 0.454545,
+      "brier": 0.37233,
+      "log_loss": 1.007505,
+      "unique_matches": 23,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.272727,
+          0.678571
+        ],
+        "brier": [
+          0.235919,
+          0.484594
+        ],
+        "log_loss": [
+          0.677418,
+          1.286026
+        ]
+      }
+    },
+    "history_state:both_missing": {
+      "decisions": 17,
+      "accuracy": 0.294118,
+      "mean_predicted_probability": 0.789724,
+      "observed_win_rate": 0.294118,
+      "brier": 0.451736,
+      "log_loss": 1.190472,
+      "unique_matches": 11,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.055556,
+          0.6
+        ],
+        "brier": [
+          0.262888,
+          0.598151
+        ],
+        "log_loss": [
+          0.734944,
+          1.558217
+        ]
+      }
+    },
+    "history_state:one_missing": {
+      "decisions": 16,
+      "accuracy": 0.625,
+      "mean_predicted_probability": 0.784656,
+      "observed_win_rate": 0.625,
+      "brier": 0.28796,
+      "log_loss": 0.813102,
+      "unique_matches": 12,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.352941,
+          0.889583
+        ],
+        "brier": [
+          0.112455,
+          0.448984
+        ],
+        "log_loss": [
+          0.379375,
+          1.215343
+        ]
+      }
+    },
+    "market:match_winner": {
+      "decisions": 14,
+      "accuracy": 0.285714,
+      "mean_predicted_probability": 0.7804,
+      "observed_win_rate": 0.285714,
+      "brier": 0.459762,
+      "log_loss": 1.217434,
+      "unique_matches": 14,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.071429,
+          0.5
+        ],
+        "brier": [
+          0.309021,
+          0.598967
+        ],
+        "log_loss": [
+          0.843015,
+          1.578698
+        ]
+      }
+    },
+    "market:set_winner:2": {
+      "decisions": 19,
+      "accuracy": 0.578947,
+      "mean_predicted_probability": 0.792326,
+      "observed_win_rate": 0.578947,
+      "brier": 0.307906,
+      "log_loss": 0.85282,
+      "unique_matches": 19,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.368421,
+          0.789474
+        ],
+        "brier": [
+          0.17582,
+          0.441916
+        ],
+        "log_loss": [
+          0.539528,
+          1.173635
+        ]
+      }
+    },
+    "match_stage:after_first_set": {
+      "decisions": 10,
+      "accuracy": 0.2,
+      "mean_predicted_probability": 0.81729,
+      "observed_win_rate": 0.2,
+      "brier": 0.517665,
+      "log_loss": 1.36902,
+      "unique_matches": 10,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.0,
+          0.5
+        ],
+        "brier": [
+          0.327811,
+          0.672067
+        ],
+        "log_loss": [
+          0.881979,
+          1.78364
+        ]
+      }
+    },
+    "match_stage:other_stage": {
+      "decisions": 4,
+      "accuracy": 0.5,
+      "mean_predicted_probability": 0.688175,
+      "observed_win_rate": 0.5,
+      "brier": 0.315004,
+      "log_loss": 0.838469,
+      "unique_matches": 4,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.0,
+          1.0
+        ],
+        "brier": [
+          0.116902,
+          0.513106
+        ],
+        "log_loss": [
+          0.416975,
+          1.259964
+        ]
+      }
+    },
+    "opponent_history:missing": {
+      "decisions": 30,
+      "accuracy": 0.433333,
+      "mean_predicted_probability": 0.791883,
+      "observed_win_rate": 0.433333,
+      "brier": 0.387031,
+      "log_loss": 1.045682,
+      "unique_matches": 20,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.22563,
+          0.666667
+        ],
+        "brier": [
+          0.245407,
+          0.515504
+        ],
+        "log_loss": [
+          0.704466,
+          1.362401
+        ]
+      }
+    },
+    "opponent_history:present": {
+      "decisions": 3,
+      "accuracy": 0.666667,
+      "mean_predicted_probability": 0.7411,
+      "observed_win_rate": 0.666667,
+      "brier": 0.225315,
+      "log_loss": 0.625735,
+      "unique_matches": 3,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.0,
+          1.0
+        ],
+        "brier": [
+          0.014641,
+          0.519553
+        ],
+        "log_loss": [
+          0.12897,
+          1.275827
+        ]
+      }
+    },
+    "provenance:original_vector": {
+      "decisions": 9,
+      "accuracy": 0.444444,
+      "mean_predicted_probability": 0.800289,
+      "observed_win_rate": 0.444444,
+      "brier": 0.397612,
+      "log_loss": 1.082974,
+      "unique_matches": 7,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.166667,
+          1.0
+        ],
+        "brier": [
+          0.088125,
+          0.60177
+        ],
+        "log_loss": [
+          0.311785,
+          1.600163
+        ]
+      }
+    },
+    "provenance:reconstructed": {
+      "decisions": 24,
+      "accuracy": 0.458333,
+      "mean_predicted_probability": 0.782383,
+      "observed_win_rate": 0.458333,
+      "brier": 0.362849,
+      "log_loss": 0.979204,
+      "unique_matches": 17,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.239952,
+          0.700208
+        ],
+        "brier": [
+          0.219146,
+          0.493089
+        ],
+        "log_loss": [
+          0.64264,
+          1.291702
+        ]
+      }
+    },
+    "selected_history:missing": {
+      "decisions": 20,
+      "accuracy": 0.35,
+      "mean_predicted_probability": 0.78243,
+      "observed_win_rate": 0.35,
+      "brier": 0.417773,
+      "log_loss": 1.105762,
+      "unique_matches": 14,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.125,
+          0.647059
+        ],
+        "brier": [
+          0.24948,
+          0.559288
+        ],
+        "log_loss": [
+          0.704306,
+          1.456555
+        ]
+      }
+    },
+    "selected_history:present": {
+      "decisions": 13,
+      "accuracy": 0.615385,
+      "mean_predicted_probability": 0.794708,
+      "observed_win_rate": 0.615385,
+      "brier": 0.302416,
+      "log_loss": 0.85634,
+      "unique_matches": 9,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.294118,
+          0.923077
+        ],
+        "brier": [
+          0.093485,
+          0.501632
+        ],
+        "log_loss": [
+          0.345375,
+          1.348293
+        ]
+      }
+    },
+    "set2_provenance:original_vector": {
+      "decisions": 6,
+      "accuracy": 0.666667,
+      "mean_predicted_probability": 0.791833,
+      "observed_win_rate": 0.666667,
+      "brier": 0.259646,
+      "log_loss": 0.734689,
+      "unique_matches": 6,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.333333,
+          1.0
+        ],
+        "brier": [
+          0.046319,
+          0.4799
+        ],
+        "log_loss": [
+          0.226246,
+          1.262472
+        ]
+      }
+    },
+    "set2_provenance:reconstructed": {
+      "decisions": 13,
+      "accuracy": 0.538462,
+      "mean_predicted_probability": 0.792554,
+      "observed_win_rate": 0.538462,
+      "brier": 0.33018,
+      "log_loss": 0.907342,
+      "unique_matches": 13,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.307692,
+          0.769231
+        ],
+        "brier": [
+          0.175509,
+          0.492124
+        ],
+        "log_loss": [
+          0.53453,
+          1.293009
+        ]
+      }
+    },
+    "set2_relation:selected_first_set_winner": {
+      "decisions": 18,
+      "accuracy": 0.555556,
+      "mean_predicted_probability": 0.801717,
+      "observed_win_rate": 0.555556,
+      "brier": 0.317128,
+      "log_loss": 0.873936,
+      "unique_matches": 18,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.333333,
+          0.777778
+        ],
+        "brier": [
+          0.1785,
+          0.455626
+        ],
+        "log_loss": [
+          0.545423,
+          1.202631
+        ]
+      }
+    },
+    "set2_relation:selected_other_side": {
+      "decisions": 1,
+      "accuracy": 1.0,
+      "mean_predicted_probability": 0.6233,
+      "observed_win_rate": 1.0,
+      "brier": 0.141903,
+      "log_loss": 0.472727,
+      "unique_matches": 1,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          1.0,
+          1.0
+        ],
+        "brier": [
+          0.141903,
+          0.141903
+        ],
+        "log_loss": [
+          0.472727,
+          0.472727
+        ]
+      }
+    },
+    "tiebreak:no": {
+      "decisions": 31,
+      "accuracy": 0.483871,
+      "mean_predicted_probability": 0.790281,
+      "observed_win_rate": 0.483871,
+      "brier": 0.360944,
+      "log_loss": 0.985273,
+      "unique_matches": 22,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.290207,
+          0.703704
+        ],
+        "brier": [
+          0.227506,
+          0.482024
+        ],
+        "log_loss": [
+          0.658883,
+          1.282522
+        ]
+      }
+    },
+    "tiebreak:yes": {
+      "decisions": 2,
+      "accuracy": 0.0,
+      "mean_predicted_probability": 0.74055,
+      "observed_win_rate": 0.0,
+      "brier": 0.548804,
+      "log_loss": 1.352097,
+      "unique_matches": 2,
+      "whole_match_bootstrap_ci_95": {
+        "accuracy": [
+          0.0,
+          0.0
+        ],
+        "brier": [
+          0.519553,
+          0.578056
+        ],
+        "log_loss": [
+          1.275827,
+          1.428367
+        ]
+      }
+    }
+  }
+}

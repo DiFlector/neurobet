@@ -1,0 +1,45 @@
+{
+  "report": "tennis_odds_free_v3_candidate_live_delivery",
+  "observed_at": "2026-11-01T20:39:26.424161+00:00",
+  "candidate_contract": "tennis_odds_free_v3_candidate",
+  "feature_count": 47,
+  "active_model": "tennis_v1.0.0",
+  "active_feature_contract": "tennis_odds_free_v2",
+  "scope": "latest forecast per event among the most recent 200 persisted forecasts",
+  "vectors": 11,
+  "player_sides": 22,
+  "confirmed_canonical_metric_sides": 2,
+  "confirmed_canonical_metric_side_coverage": 0.090909,
+  "confirmed_surface_events": 0,
+  "feature_missing_counts": {
+    "elo_overall_missing_a": 10,
+    "elo_overall_missing_b": 10,
+    "elo_surface_missing_a": 11,
+    "elo_surface_missing_b": 11,
+    "history_missing_a": 10,
+    "history_missing_b": 10,
+    "form_90d_missing_a": 10,
+    "form_90d_missing_b": 10,
+    "surface_form_missing_a": 11,
+    "surface_form_missing_b": 11,
+    "serve_missing_a": 10,
+    "serve_missing_b": 10,
+    "return_missing_a": 10,
+    "return_missing_b": 10,
+    "rank_missing_a": 10,
+    "rank_missing_b": 11
+  },
+  "pit_guards": [
+    "canonical metric snapshot available_at <= feature cutoff",
+    "confirmed player identity available_at <= feature cutoff",
+    "confirmed canonical alias created_at <= feature cutoff",
+    "ranking available_at <= feature cutoff",
+    "surface observation available_at <= feature cutoff"
+  ],
+  "limitations": [
+    "Live canonical history coverage remains sparse.",
+    "No confirmed surface was available in this sample; surface-specific features remain explicitly missing.",
+    "This diagnostic vector was not consumed by the active model and has no measured quality impact.",
+    "This sample does not open the formal training, holdout, SHADOW, or promotion gates."
+  ]
+}

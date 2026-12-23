@@ -1,0 +1,55 @@
+services:
+  prometheus:
+    restart: "no"
+  redis:
+    restart: "no"
+  postgres:
+    restart: "no"
+  backend:
+    restart: "no"
+  frontend:
+    restart: "no"
+  grafana:
+    restart: "no"
+  llm:
+    restart: "no"
+  neural:
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: '1.00'
+  research-browser:
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+  research-proxy-relay:
+    restart: "no"
+  searxng:
+    restart: "no"
+  flashscore-solver:
+    restart: "no"
+  research:
+    restart: "no"
+  minio:
+    restart: "no"
+  worker:
+    restart: "no"
+  external-tennis-sources:
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+  flashscore-worker:
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.75'
+  bet-manager:
+    restart: "no"
+  collector:
+    restart: "no"

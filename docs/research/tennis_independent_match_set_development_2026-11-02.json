@@ -1,0 +1,138 @@
+{
+  "date_utc": "2026-11-02",
+  "track": "tennis_independent_match_set",
+  "status": "development_passed",
+  "data": {
+    "unique_events": 4796,
+    "match_examples": 4796,
+    "set_examples": 57389,
+    "input_sha256": "a76352dd91bf6eceacaef3144feca56e98744e1fdb34fa1dd516ccbe87742cd4",
+    "development_manifest_sha256": "54ee45d4232231467de361693f76af766e12ed5e94ebaa12845e6bd617dc8cb4",
+    "train_matches_first_fold": 2222,
+    "validation_matches_per_window": [
+      384,
+      383,
+      384,
+      384
+    ],
+    "calibration_matches": 960,
+    "calibration_set_matches": 960
+  },
+  "selection": {
+    "winner": "plus_serve_return:gb",
+    "selected_feature_names": [
+      "sets_a",
+      "sets_b",
+      "games_a",
+      "games_b",
+      "points_a",
+      "points_b",
+      "server_a",
+      "server_b",
+      "server_unknown",
+      "is_tiebreak",
+      "sets_to_win",
+      "match_format_known",
+      "elo_overall_a",
+      "elo_overall_b",
+      "elo_overall_diff",
+      "elo_overall_missing_a",
+      "elo_overall_missing_b",
+      "elo_surface_a",
+      "elo_surface_b",
+      "elo_surface_diff",
+      "elo_surface_missing_a",
+      "elo_surface_missing_b",
+      "history_missing_a",
+      "history_missing_b",
+      "history_matches_a",
+      "history_matches_b",
+      "form_90d_missing_a",
+      "form_90d_missing_b",
+      "form_90d_wins_a",
+      "form_90d_wins_b",
+      "form_90d_matches_a",
+      "form_90d_matches_b",
+      "surface_form_wins_a",
+      "surface_form_wins_b",
+      "surface_form_matches_a",
+      "surface_form_matches_b",
+      "surface_form_missing_a",
+      "surface_form_missing_b",
+      "serve_adjusted_rate_a",
+      "serve_adjusted_rate_b",
+      "serve_sample_points_a",
+      "serve_sample_points_b",
+      "serve_missing_a",
+      "serve_missing_b",
+      "return_adjusted_rate_a",
+      "return_adjusted_rate_b",
+      "return_sample_points_a",
+      "return_sample_points_b",
+      "return_missing_a",
+      "return_missing_b"
+    ],
+    "checkpoint_sha256": "a398f2c817c5ac53fae37ca3ad3cbe5d0fcecc49ac845aeb5c9eddd91b82511b",
+    "checkpoint_frozen_at": "2026-11-02T09:51:44.751244+00:00",
+    "training_admission": "passed"
+  },
+  "registration": {
+    "status": "registered",
+    "version_tag": "tennis_v1.0.0",
+    "model_version_id": "cf35fa2d-eb7e-4515-8a6e-a3816977b8b2",
+    "active_control": {
+      "active_model_version_id": "5b38b880-dfc8-4e2b-a3d9-8526443924dd",
+      "active_model_name": "tennis_independent_boosting",
+      "active_version_tag": "tennis_v1.0.0",
+      "active_checkpoint_sha256": "f5eba43fa32cace16af2c121170253f72306b83a4b475aa44636e083a19a9fbd"
+    }
+  },
+  "future_holdout": {
+    "status": "collecting",
+    "results_opened": false,
+    "release_readiness": "blocked_until_200_matches_per_target_both_classes_7_days_100_pairs_and_settled_strategy_evidence",
+    "must_not_be_interpreted_as_independent_from_shadow": true
+  },
+  "limitations": [
+    "Development folds were used for model/feature selection and are not release evidence.",
+    "The future holdout has not passed minimum sample/age/comparable-pair thresholds; performance results remain closed.",
+    "The shared ordered feature materializer is used by dataset export and live inference. An active-checkpoint replay parity run remains pending.",
+    "PSI and settled strategy ROI remain mandatory future gates.",
+    "Active model was not replaced; no automatic promote.",
+    "Historical v2 control was not retrained on these identical temporal windows; future comparison remains against the frozen active checkpoint."
+  ],
+  "runtime": {
+    "images_built": [
+      "neurobet-neural",
+      "neurobet-backend"
+    ],
+    "services_recreated_and_healthy": true,
+    "backend_health_http": 200,
+    "candidate_loaded_as": "SHADOW",
+    "active_control_loaded_as": "tennis_independent_boosting tennis_v1.0.0",
+    "active_control_sha256_verified": "f5eba43fa32cace16af2c121170253f72306b83a4b475aa44636e083a19a9fbd",
+    "candidate_sha256_verified": "a398f2c817c5ac53fae37ca3ad3cbe5d0fcecc49ac845aeb5c9eddd91b82511b",
+    "shadow_report_at_2026_11_02T10_03_UTC": {
+      "status": "collecting",
+      "results_opened": false,
+      "candidate_forecast_snapshots": 0,
+      "paired_control_snapshots": 0,
+      "settled_strategy_decisions": 0,
+      "release_readiness": "blocked_until_200_matches_per_target_both_classes_7_days_100_pairs_and_settled_strategy_evidence"
+    },
+    "promotion_probes": {
+      "force_promote": "rejected_http_400",
+      "rollback_without_release_evidence": "rejected_http_400"
+    },
+    "bankroll": "no candidate bankroll operation was observed; shadow strategy journal rows are not bankroll entries",
+    "shadow_report_at_2026_11_02T10_12_UTC": {
+      "status": "collecting",
+      "results_opened": false,
+      "candidate_forecast_snapshots": 0,
+      "paired_control_snapshots": 0,
+      "settled_strategy_decisions": 0,
+      "collection_errors": 0,
+      "interpretation": "No eligible new future match has been recorded yet; zero errors reported."
+    }
+  }
+}

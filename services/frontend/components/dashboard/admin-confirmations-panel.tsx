@@ -140,9 +140,17 @@ export function AdminConfirmationsPanel({ onPendingCountChange }: { onPendingCou
   }, [status, kind, offset, onPendingCountChange]);
 
   React.useEffect(() => {
-    void load(true);
-    const timer = window.setInterval(() => void load(false), 5000);
-    return () => window.clearInterval(timer);
+    let cancelled = false;
+    let timer: number | undefined;
+    const poll = async (initial: boolean) => {
+      await load(initial);
+      if (!cancelled) timer = window.setTimeout(() => void poll(false), 15_000);
+    };
+    void poll(true);
+    return () => {
+      cancelled = true;
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
   }, [load]);
 
   const decide = async (item: ConfirmationItem, decision: "approve" | "reject") => {

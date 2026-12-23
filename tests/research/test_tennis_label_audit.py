@@ -30,7 +30,8 @@ from tennis_label_audit import (_utc_result_time, _validate_feature_availability
                                 _materialize_odds_free_feature_values,
                                 _doubles_subdiscipline,
                                 _read_saved_snapshot_cohort, _indexed_result_snapshot_evidence,
-                                _select_pre_result_snapshot, _event_state_source_evidence)
+                                _select_pre_result_snapshot, _event_state_source_evidence,
+                                _exclude_exact_fonbet_point_conflicts)
 
 
 def test_identity_resolution_uses_latest_decision_available_at_snapshot():
@@ -480,6 +481,50 @@ def test_known_source_server_must_agree_and_duplicate_states_remain_ambiguous():
     signature = _source_point_key(item, external_home_is_a=True)
     assert _snapshot_matches_source_point((1, (2, 3), (2, 1), 0, False), signature) is True
     assert _snapshot_matches_source_point((1, (2, 3), (2, 1), 1, False), signature) is False
+
+
+def test_exact_fonbet_point_transition_excludes_conflicting_pbp_label_and_skips_repeats():
+    event_id = "event-1"
+    before_at = datetime(2026, 10, 19, 10, tzinfo=timezone.utc)
+    repeated_at = before_at + timedelta(seconds=5)
+    after_at = before_at + timedelta(seconds=10)
+    before = (3, (3, 3), (0, 0), 0, False)
+    after = (3, (3, 3), (1, 0), 0, False)
+    provenance = {("point", "example"): {
+        "target": "point", "fonbet_event_id": event_id, "snapshot_id": "s1",
+        "snapshot_observed_at": before_at.isoformat(), "label": 1,
+        "point_version_id": "v1", "point_index": 0,
+    }}
+    snapshots = {event_id: [(before, "s1", before_at),
+                            (before, "s2", repeated_at), (after, "s3", after_at)]}
+
+    kept, conflicts = _exclude_exact_fonbet_point_conflicts(provenance, snapshots)
+
+    assert kept == {}
+    assert len(conflicts) == 1
+    assert conflicts[0]["next_snapshot_id"] == "s3"
+    assert conflicts[0]["fonbet_transition_label"] == 0
+
+
+def test_exact_fonbet_point_audit_does_not_infer_across_score_correction_or_jump():
+    event_id = "event-1"
+    at = datetime(2026, 10, 19, 10, tzinfo=timezone.utc)
+    before = (1, (2, 2), (0, 0), 0, False)
+    jump = (1, (2, 2), (2, 0), 0, False)
+    next_before = (1, (2, 2), (2, 0), 0, False)
+    after = (1, (2, 2), (2, 1), 0, False)
+    provenance = {("point", "example"): {
+        "target": "point", "fonbet_event_id": event_id, "snapshot_id": "s1",
+        "snapshot_observed_at": at.isoformat(), "label": 1,
+    }}
+    snapshots = {event_id: [(before, "s1", at), (jump, "s2", at + timedelta(seconds=1)),
+                            (next_before, "s3", at + timedelta(seconds=2)),
+                            (after, "s4", at + timedelta(seconds=3))]}
+
+    kept, conflicts = _exclude_exact_fonbet_point_conflicts(provenance, snapshots)
+
+    assert kept == provenance
+    assert conflicts == []
 
 
 def test_official_set_scores_are_accepted_without_external_pbp():

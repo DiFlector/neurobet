@@ -6,6 +6,7 @@ STREAM_FONBET_EVENTS = "fonbet.events"
 STREAM_FONBET_STATE = "fonbet.state"
 STREAM_FONBET_ODDS = "fonbet.odds"
 STREAM_FONBET_RESULTS = "fonbet.results"
+STREAM_FONBET_RECOVERY = "fonbet.raw.recovery"
 
 STREAM_FEATURES_READY = "features.ready"
 STREAM_ML_PREDICTIONS = "ml.predictions"

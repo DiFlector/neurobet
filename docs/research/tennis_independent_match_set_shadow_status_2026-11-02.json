@@ -1,0 +1,79 @@
+{
+  "captured_at_utc": "2026-11-02T12:07:20.018773+00:00",
+  "technical_report": {
+    "status": "collecting",
+    "results_opened": false,
+    "candidate_version_tag": "tennis_v1.0.0",
+    "future_holdout_unique_matches": 23,
+    "future_holdout_labeled_matches": {
+      "match": 7,
+      "set": 7
+    },
+    "future_holdout_both_classes": {
+      "match": true,
+      "set": true
+    },
+    "future_holdout_paired_control_snapshots": 57,
+    "future_holdout_paired_matches": 22,
+    "active_control_snapshot_coverage": {
+      "expected_active_control_snapshots": 57,
+      "candidate_snapshots_at_same_stages_and_times": 57,
+      "missing_candidate_snapshots": 0,
+      "coverage": 1.0,
+      "tracking_overflow": false
+    },
+    "future_cohort_eligible_events": 23,
+    "candidate_forecast_snapshots": 2492,
+    "collection_errors": 17,
+    "future_holdout_settled_strategy_decisions": 3,
+    "shadow_observation_days": 0.094,
+    "first_forecast_at": "2026-11-02T11:20:00.531967+00:00",
+    "release_readiness": "blocked_until_200_matches_per_target_7_days_100_pairs_both_classes_and_settled_strategy_evidence",
+    "collection_error_context": {
+      "lifetime_error_count": 17,
+      "latest_recorded_error_at_utc": "2026-11-02T11:23:00.877151+00:00",
+      "new_errors_observed_after_latest_recorded_error": false,
+      "evidence": "neural logs through 2026-11-02T12:07:36 UTC had no new match/set collection exception; candidate forecasts and paired coverage continued to increase"
+    }
+  },
+  "live_parity_audit": {
+    "status": "passed",
+    "verified_at": "2026-11-02T12:06:58.817703+00:00",
+    "candidate_model_version_id": "cf35fa2d-eb7e-4515-8a6e-a3816977b8b2",
+    "candidate_checkpoint_sha256": "a398f2c817c5ac53fae37ca3ad3cbe5d0fcecc49ac845aeb5c9eddd91b82511b",
+    "active_control_model_version_id": "5b38b880-dfc8-4e2b-a3d9-8526443924dd",
+    "active_control_checkpoint_sha256": "f5eba43fa32cace16af2c121170253f72306b83a4b475aa44636e083a19a9fbd",
+    "future_cohort_matches": 23,
+    "candidate_forecast_rows_checked": 2455,
+    "candidate_rows_with_checkpoint_inference_parity": 2455,
+    "active_control_stage_snapshots": 57,
+    "matching_candidate_stage_snapshots": 57,
+    "missing_candidate_stage_snapshots": 0,
+    "live_materializer_stage_vectors_rebuilt": 57,
+    "live_materializer_stage_vectors_exact": 57,
+    "maximum_checkpoint_replay_absolute_delta": 0.0,
+    "technical_errors": {},
+    "results_opened": false,
+    "labels_read": false,
+    "odds_read": false,
+    "bankroll_operations_created": 0
+  },
+  "checkpoint_freeze_audit": {
+    "status": "verified_from_frozen_artifact_and_pre_freeze_trainer_source",
+    "freeze_audit_sha256": "3a461212db73f0c44555c80781835748e7ec571247f10de70eac5ace1853cfc6",
+    "checkpoint_sha256": "a398f2c817c5ac53fae37ca3ad3cbe5d0fcecc49ac845aeb5c9eddd91b82511b",
+    "calibrators_pickle_sha256": "402bc4f19f2509f91f3aad25f07d96ac4a9b7ccb15f67d75b880babf86ddba1e",
+    "feature_contract_sha256": "bb88b4b678feda742d88ff5d2d9cfbc677ab21c5d22b4a23b96bd79b92c4bab4",
+    "selection_policy_sha256": "451b645246dd553e89c09e5e2ef480cb889ac5370263eececab079c4aef7e957",
+    "trainer_source_sha256": "54a44bd3213da2e4a0167435c535437ce3950ba790884a4ba3ba4d5770e05284",
+    "active_control_checkpoint_sha256": "f5eba43fa32cace16af2c121170253f72306b83a4b475aa44636e083a19a9fbd",
+    "checkpoint_frozen_at": "2026-11-02T09:51:44.751244+00:00"
+  },
+  "interpretation": {
+    "candidate_results_opened": false,
+    "release_readiness": "blocked_until_200_matches_per_target_7_days_100_pairs_both_classes_and_settled_strategy_evidence",
+    "note": "Будущий holdout и SHADOW являются одной когортой. Качество остаётся закрытым до всех порогов; текущие технические счётчики не доказывают улучшение прогноза.",
+    "candidate_checkpoint_unchanged": true,
+    "bankroll_operations_created": 0
+  }
+}

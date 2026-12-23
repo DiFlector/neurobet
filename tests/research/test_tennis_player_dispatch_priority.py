@@ -6,6 +6,7 @@ from app.main import (
     app,
     _profile_status_after_preemption,
     _external_history_cache_job_filters,
+    _player_refresh_profile_projection,
     _player_refresh_claim_progress,
     _tennis_player_dispatch_priority,
     _tennis_stale_running_job_filter,
@@ -113,6 +114,56 @@ def test_preempted_profile_uses_cached_stale_status_or_pending_without_metrics()
 
     assert _profile_status_after_preemption(Profile(3)) == "stale"
     assert _profile_status_after_preemption(Profile(0)) == "pending"
+
+
+def test_blocked_name_mismatch_does_not_leave_profile_running_or_retry_identity():
+    class Profile:
+        metrics_version = 0
+        history_match_count = 0
+        sync_status = "running"
+
+    class Job:
+        status = "blocked"
+        last_error = "SEARCH_CANDIDATES_REJECTED_BY_NAME"
+
+    assert _player_refresh_profile_projection(Profile(), Job()) == (
+        "not_found", "SEARCH_CANDIDATES_REJECTED_BY_NAME",
+    )
+
+
+def test_backed_off_retry_preserves_cached_history_as_stale():
+    class Profile:
+        metrics_version = 3
+        history_match_count = 42
+        sync_status = "running"
+
+    class Job:
+        status = "retry"
+        last_error = "SEARCH_COMPLETED_NO_MATCH"
+
+    assert _player_refresh_profile_projection(Profile(), Job()) == (
+        "stale", "SEARCH_COMPLETED_NO_MATCH",
+    )
+
+
+def test_identity_confirmation_and_queued_states_remain_distinct():
+    class Profile:
+        metrics_version = 0
+        history_match_count = 0
+        sync_status = "pending"
+
+    class ConfirmationJob:
+        status = "waiting_confirmation"
+        last_error = None
+
+    class QueuedJob:
+        status = "queued"
+        last_error = None
+
+    assert _player_refresh_profile_projection(Profile(), ConfirmationJob()) == (
+        "identity_confirmation_required", "IDENTITY_CONFIRMATION_REQUIRED",
+    )
+    assert _player_refresh_profile_projection(Profile(), QueuedJob()) == ("running", None)
 
 
 def test_reclaiming_player_job_preserves_nonempty_page_checkpoint():

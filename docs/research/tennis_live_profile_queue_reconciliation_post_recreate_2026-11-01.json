@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-11-01T20:53:02.624976+00:00",
+  "mode": "apply",
+  "scope": "single live tennis participants last seen within the configured freshness window",
+  "live_age_seconds": 90,
+  "changes": [],
+  "fresh_live_events": 11,
+  "fresh_live_participants": 22,
+  "summary": {
+    "candidates": 0,
+    "applied": 0,
+    "status_changes": {}
+  }
+}

@@ -257,11 +257,15 @@ def _assigned(text: str) -> tuple:
 
 def model_commits_market(model_name: str, version_tag: str, market: str) -> bool:
     """The named match line registers only the match. The named set line registers only sets."""
+    if model_name == "tennis_independent_match_set":
+        return market == "match_winner" or str(market or "").startswith("set_winner:")
     policy = load_tennis_policy()
     name = str(model_name or "")
     text = str(market or "")
     match_name = _assigned(policy.match_model)[0]
     set_name = _assigned(policy.set_model)[0]
+    if (name, str(version_tag or "")) == _assigned(policy.match_model) == _assigned(policy.set_model):
+        return text == "match_winner" or text == "set_winner" or text.startswith("set_winner:")
     if name == "tennis_market_offset_boosting" and str(version_tag) == "tennis_v4.0.0":
         return text == "match_winner" or text == "set_winner" or text.startswith("set_winner:")
     if text == "match_winner":

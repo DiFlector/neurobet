@@ -1121,7 +1121,7 @@ def get_flashscore_tennis_import_status() -> Dict[str, Any]:
 
 
 class TennisPreparationRequest(BaseModel):
-    event_ids: List[uuid.UUID] = Field(..., min_length=1, max_length=1000)
+    event_ids: List[uuid.UUID] = Field(..., min_length=1, max_length=100)
 
 
 class TennisProfileResolution(BaseModel):
@@ -1462,7 +1462,7 @@ def _prepare_one_player(participant_id, participant_name: str, attempt_token: st
     from db.models import Participant, TennisPlayerMetricSnapshot, TennisPlayerProfile
     from tennis_adapter.player_metrics import digest_metrics, empty_metrics
     from db.tennis_confirmations import upsert_manual_confirmation
-    from .player_profiles import seed_profile_from_archive
+    from .player_profiles import has_unmaterialized_external_results, seed_profile_from_archive
 
     importer = FlashscoreTennisImporter()
     had_cached_metrics = False
@@ -1528,9 +1528,13 @@ def _prepare_one_player(participant_id, participant_name: str, attempt_token: st
                 partial_cached_history = fresh_partial_history_coverage(
                     session, participant_id, as_of=datetime.now(timezone.utc)
                 )
-                if profile.metrics_version <= 0 or cached_history is None:
+                external_materialization_due = has_unmaterialized_external_results(
+                    session, participant, profile
+                )
+                if profile.metrics_version <= 0 or cached_history is None or external_materialization_due:
                     # Existing profiles predate the capability ledger; seed
-                    # them once after a fresh batch projection is available.
+                    # them in this worker, not while event preparation holds
+                    # player locks and waits for the full archive scan.
                     seed_profile_from_archive(session, participant, profile)
                     session.commit()
                     cached_history = fresh_coverage(
@@ -2015,7 +2019,6 @@ async def prepare_tennis_event_players(request: TennisPreparationRequest) -> Dic
         enqueue_player_refresh,
         has_unmaterialized_external_results,
         resolve_participant,
-        seed_profile_from_archive,
     )
     from .player_data_coverage import source_capability_enabled
     from .tennis_doubles import parse_doubles_side, classify_doubles_discipline, event_discipline_source_facts
@@ -2024,12 +2027,6 @@ async def prepare_tennis_event_players(request: TennisPreparationRequest) -> Dic
     outcomes: dict[str, Any] = {}
     prevented_flashscore_by_source: dict[str, int] = {}
     with SessionLocal() as session:
-        # Serialize overlapping event batches across the API and Flashscore
-        # worker processes. Lock each refresh job before touching its profile,
-        # matching the order used by the refresh worker's completion path.
-        session.execute(text(
-            "SELECT pg_advisory_xact_lock(hashtext('neurobet:tennis-player-preparation'))"
-        ))
         events = session.query(Event).filter(Event.id.in_(request.event_ids), Event.sport_code == "tennis").all()
         league_ids = {event.league_id for event in events if event.league_id is not None}
         league_names = (dict(session.query(League.id, League.name).filter(League.id.in_(league_ids)).all())
@@ -2125,6 +2122,12 @@ async def prepare_tennis_event_players(request: TennisPreparationRequest) -> Dic
                 if participant is None:
                     sides.append({"status": "participant_unlinked", "name": name})
                     continue
+                # Serialize only this participant's preparation with its admin
+                # decision and refresh enqueue. A global batch lock made a
+                # slow archive projection block every unrelated confirmation.
+                session.execute(text("SELECT pg_advisory_xact_lock(hashtext(:key))"), {
+                    "key": f"confirmation-subject:flashscore:player_profile:{participant.id}"
+                })
                 profile, job = _load_locked_player_profile_state(
                     session, participant.id, TennisPlayerRefreshJob, TennisPlayerProfile
                 )
@@ -2150,25 +2153,14 @@ async def prepare_tennis_event_players(request: TennisPreparationRequest) -> Dic
                 partial_history_coverage = fresh_partial_history_coverage(
                     session, participant.id, as_of=now
                 )
-                if profile.metrics_version <= 0 or history_coverage is None:
-                    seed_profile_from_archive(session, participant, profile)
-                    history_coverage = fresh_coverage(
-                        session, participant.id, as_of=now, capability="match_history"
-                    )
-                    partial_history_coverage = fresh_partial_history_coverage(
-                        session, participant.id, as_of=now
-                    )
+                archive_materialization_due = profile.metrics_version <= 0 or history_coverage is None
                 # Complete TML coverage can predate a fresh result projection
-                # from an external source. Materialize its confirmed canonical
-                # facts before deciding whether any Flashscore history is needed.
-                if has_unmaterialized_external_results(session, participant, profile):
-                    seed_profile_from_archive(session, participant, profile)
-                    history_coverage = fresh_coverage(
-                        session, participant.id, as_of=now, capability="match_history"
-                    )
-                    partial_history_coverage = fresh_partial_history_coverage(
-                        session, participant.id, as_of=now
-                    )
+                # from an external source. Detect it here, then materialize in
+                # the durable refresh worker rather than inside this request's
+                # transaction.
+                external_materialization_due = has_unmaterialized_external_results(
+                    session, participant, profile
+                )
                 flashscore_fresh = bool(
                     source_capability_enabled("flashscore", "match_history")
                     and
@@ -2217,13 +2209,15 @@ async def prepare_tennis_event_players(request: TennisPreparationRequest) -> Dic
                     flashscore_last_success_at=profile.last_success_at,
                     identity_confirmation_required=(profile.sync_status == "identity_confirmation_required"),
                     attempt_recent=attempt_recent,
-                ) or needs_pbp_identity
+                ) or needs_pbp_identity or archive_materialization_due or external_materialization_due
                 job_active = bool(job and job.status in {"queued", "running", "waiting_confirmation"}
                                   and (job.status in {"queued", "waiting_confirmation"}
                                        or (job.lease_until and job.lease_until > now)))
                 if ((history_coverage or partial_history_coverage) and job
                         and job.status in {"queued", "retry", "running", "blocked"}
-                        and not needs_pbp_identity and getattr(job, "requested_reason", None) != "recent_pbp_match_search"):
+                        and not needs_pbp_identity and not archive_materialization_due
+                        and not external_materialization_due
+                        and getattr(job, "requested_reason", None) != "recent_pbp_match_search"):
                     # Alternative history can appear after a Flashscore job
                     # was queued or claimed. Revoke its fencing token and
                     # close the obsolete work item before another source call
@@ -2253,8 +2247,10 @@ async def prepare_tennis_event_players(request: TennisPreparationRequest) -> Dic
                     profile.sync_status = "available" if history_coverage else "partial"
                     profile.sync_error = None if history_coverage else "PARTIAL_HISTORY_COVERAGE"
                 if needs_refresh and (not attempt_recent or identity_query_changed or identity_retry_due
-                                      or identity_matcher_update_due) and not job_active:
-                    if has_stored_history and not needs_pbp_identity:
+                                      or identity_matcher_update_due or archive_materialization_due
+                                      or external_materialization_due) and not job_active:
+                    if (has_stored_history and not needs_pbp_identity
+                            and not archive_materialization_due and not external_materialization_due):
                         # A stale snapshot remains useful; background providers
                         # refresh it. Do not turn every new match into another
                         # Flashscore profile search/scrape.
@@ -2263,6 +2259,8 @@ async def prepare_tennis_event_players(request: TennisPreparationRequest) -> Dic
                     else:
                         refresh_job = enqueue_player_refresh(
                             session, participant.id,
+                            "external_archive_materialization" if external_materialization_due else
+                            "archive_profile_seed" if archive_materialization_due else
                             "doubles_roster_identity" if is_doubles else
                             "pbp_identity_query_changed" if identity_query_changed else
                             "identity_matcher_updated" if identity_matcher_update_due else
@@ -2279,9 +2277,9 @@ async def prepare_tennis_event_players(request: TennisPreparationRequest) -> Dic
                             # of the ordinary no-match cooldown.
                             refresh_job.next_run_at = now
                             refresh_job.updated_at = now
-                        if refresh_job.status != "waiting_confirmation":
-                            profile.sync_status = "running"
-                            profile.last_attempt_at = now
+                        profile.sync_status, profile.sync_error = _player_refresh_profile_projection(
+                            profile, refresh_job
+                        )
                 elif job_active and job.status != "waiting_confirmation" and usable_history_source is None:
                     profile.sync_status = "running"
                 key = str(participant.id)
@@ -2593,6 +2591,32 @@ def _tennis_stale_running_job_filter(job_model, eligible_ids: set[Any], now: dat
 def _profile_status_after_preemption(profile) -> str:
     """Keep a revoked archive refresh from leaving the cached profile stuck as running."""
     return "stale" if int(getattr(profile, "metrics_version", 0) or 0) > 0 else "pending"
+
+
+def _player_refresh_profile_projection(profile, job) -> tuple[str, str | None]:
+    """Keep profile state aligned with the durable queue without defeating retry or identity gates."""
+    status = str(getattr(job, "status", "") or "")
+    error = getattr(job, "last_error", None)
+    if status in {"queued", "running"}:
+        return "running", None
+    if status == "waiting_confirmation":
+        return "identity_confirmation_required", error or "IDENTITY_CONFIRMATION_REQUIRED"
+
+    has_cached_history = (
+        int(getattr(profile, "metrics_version", 0) or 0) > 0
+        and int(getattr(profile, "history_match_count", 0) or 0) > 0
+    )
+    if has_cached_history:
+        return "stale", error
+    if str(error or "").upper() in {
+        "SEARCH_COMPLETED_NO_MATCH",
+        "SEARCH_CANDIDATES_REJECTED_BY_NAME",
+        "NO_ALTERNATIVE_PROFILE_DATA",
+    }:
+        return "not_found", error
+    if status in {"retry", "blocked", "failed"}:
+        return "pending", error
+    return str(getattr(profile, "sync_status", "pending") or "pending"), error
 
 
 def _player_refresh_claim_progress(progress: dict[str, Any] | None, attempt: int,

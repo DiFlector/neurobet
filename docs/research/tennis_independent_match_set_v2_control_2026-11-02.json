@@ -1,0 +1,431 @@
+{
+  "algorithm": "gb",
+  "candidate_cache_rows": 57389,
+  "candidate_checkpoint_sha256": "a398f2c817c5ac53fae37ca3ad3cbe5d0fcecc49ac845aeb5c9eddd91b82511b",
+  "candidate_counts": {
+    "distinct_states": 57389,
+    "read_match": 4796,
+    "read_set": 57389,
+    "selected_states": 57389
+  },
+  "candidate_examples": "/app/models/checkpoints/tennis_independent_match_set_examples_2026-11-02.jsonl",
+  "candidate_examples_sha256": "a76352dd91bf6eceacaef3144feca56e98744e1fdb34fa1dd516ccbe87742cd4",
+  "candidate_feature_contract": "tennis_independent_match_set_v1",
+  "candidate_manifest_sha256": "e29257a42338881078a62b68243e08427ed375cb52257397a7505970dd685699",
+  "candidate_winner": "plus_serve_return:gb",
+  "common_exact_event_matches": 3775,
+  "common_exact_event_snapshots": 17733,
+  "kind": "same_window_historical_v2_control",
+  "methodology": "For each frozen candidate fold, retrain the v2 contract and the frozen candidate algorithm on matching train event IDs, PIT label cutoffs, and exact common snapshot IDs; pair validation predictions at those same snapshots. No calibration, old holdout, or future cohort is used for model selection.",
+  "overall": {
+    "match": {
+      "accuracy_delta_candidate_minus_v2": 0.00540175557056044,
+      "both_classes": true,
+      "brier_delta_95_ci": [
+        -0.0027400011372551714,
+        -0.00021385860581916993
+      ],
+      "brier_delta_candidate_minus_v2": -0.0014667798025342627,
+      "candidate": {
+        "accuracy": 0.9405806887238353,
+        "brier": 0.10947228775424338,
+        "log_loss": 0.38906363808465444,
+        "matches": 1481,
+        "units": 1481
+      },
+      "log_loss_delta_candidate_minus_v2": -0.0024753677691372045,
+      "v2_control": {
+        "accuracy": 0.9351789331532748,
+        "brier": 0.11093906755677764,
+        "log_loss": 0.39153900585379164,
+        "matches": 1481,
+        "units": 1481
+      }
+    },
+    "set": {
+      "accuracy_delta_candidate_minus_v2": -0.0025883412108936854,
+      "both_classes": true,
+      "brier_delta_95_ci": [
+        -0.0013457572289981845,
+        0.0001585584672993967
+      ],
+      "brier_delta_candidate_minus_v2": -0.0005864615213008184,
+      "candidate": {
+        "accuracy": 0.8229799684897591,
+        "brier": 0.12581180286000435,
+        "log_loss": 0.3921743491460892,
+        "matches": 1481,
+        "units": 3325
+      },
+      "log_loss_delta_candidate_minus_v2": -0.0016788582969711752,
+      "v2_control": {
+        "accuracy": 0.8255683097006528,
+        "brier": 0.12639826438130516,
+        "log_loss": 0.39385320744306035,
+        "matches": 1481,
+        "units": 3325
+      }
+    }
+  },
+  "pairing_integrity": {
+    "label_availability_gaps": {
+      "match": 6,
+      "set": 48
+    },
+    "label_conflicts": {
+      "match": 0,
+      "set": 3
+    },
+    "matched_snapshot_time_mismatches": 0,
+    "matched_state_vector_mismatches": 1,
+    "max_label_availability_gap_seconds": {
+      "match": 689920.7425620556,
+      "set": 1415888.5396249294
+    },
+    "one_sided_labels": {
+      "match": 0,
+      "set": 0
+    }
+  },
+  "scope_limit": "Previously inspected development folds only; this is not future holdout, active-vs-candidate release evidence, or a new independent confirmation.",
+  "seed": 42,
+  "status": "development_control_complete",
+  "target_names": [
+    "match",
+    "set"
+  ],
+  "v2_cache_identity": {
+    "input": "/tmp/tennis_full_census_checked.jsonl",
+    "mtime_ns": 1793256500677898520,
+    "schema": 1,
+    "size": 2214446721,
+    "states_per_match": 32
+  },
+  "v2_cache_rows": 120150,
+  "v2_dataset_cache": "/app/models/checkpoints/experiments/independent_singles_20261101/dataset_cache.joblib",
+  "v2_dataset_cache_sha256": "4a3b5c3e8e98676de6936f2c389f24de3ecf9e19ddd1fd13fdfc60a98167c84a",
+  "v2_feature_contract": "tennis_odds_free_v2",
+  "verified_at": "2026-11-02T10:41:26.585679+00:00",
+  "windows": [
+    {
+      "common_train_snapshots": 10622,
+      "common_validation_snapshots": 1804,
+      "fold": 1,
+      "status": "passed",
+      "train": {
+        "candidate": {
+          "match": {
+            "class_a_win_rows": 5160,
+            "matches": 2216,
+            "rows": 10085
+          },
+          "set": {
+            "class_a_win_rows": 5068,
+            "matches": 2168,
+            "rows": 9936
+          }
+        },
+        "v2": {
+          "match": {
+            "class_a_win_rows": 5160,
+            "matches": 2216,
+            "rows": 10085
+          },
+          "set": {
+            "class_a_win_rows": 5068,
+            "matches": 2168,
+            "rows": 9936
+          }
+        }
+      },
+      "train_event_ids": 2294,
+      "validation": {
+        "match": {
+          "accuracy_delta_candidate_minus_v2": 0.0,
+          "both_classes": true,
+          "brier_delta_candidate_minus_v2": 0.0015622536659998243,
+          "candidate": {
+            "accuracy": 0.9583333333333334,
+            "brier": 0.10336718919803613,
+            "log_loss": 0.3768644965784917,
+            "matches": 384,
+            "units": 384
+          },
+          "label_conflicts": 0,
+          "log_loss_delta_candidate_minus_v2": 0.003933215727715544,
+          "paired_snapshots": 1780,
+          "v2_control": {
+            "accuracy": 0.9583333333333334,
+            "brier": 0.1018049355320363,
+            "log_loss": 0.37293128085077615,
+            "matches": 384,
+            "units": 384
+          }
+        },
+        "set": {
+          "accuracy_delta_candidate_minus_v2": 0.0013020833333332593,
+          "both_classes": true,
+          "brier_delta_candidate_minus_v2": -0.0004489818048608596,
+          "candidate": {
+            "accuracy": 0.8441840277777778,
+            "brier": 0.11625852880307379,
+            "log_loss": 0.36856636892394,
+            "matches": 384,
+            "units": 881
+          },
+          "label_conflicts": 0,
+          "log_loss_delta_candidate_minus_v2": -0.0014278455076103813,
+          "paired_snapshots": 1804,
+          "v2_control": {
+            "accuracy": 0.8428819444444445,
+            "brier": 0.11670751060793465,
+            "log_loss": 0.3699942144315504,
+            "matches": 384,
+            "units": 881
+          }
+        }
+      },
+      "validation_event_ids": 384
+    },
+    {
+      "common_train_snapshots": 12426,
+      "common_validation_snapshots": 1846,
+      "fold": 2,
+      "status": "passed",
+      "train": {
+        "candidate": {
+          "match": {
+            "class_a_win_rows": 6258,
+            "matches": 2639,
+            "rows": 12125
+          },
+          "set": {
+            "class_a_win_rows": 6199,
+            "matches": 2611,
+            "rows": 12070
+          }
+        },
+        "v2": {
+          "match": {
+            "class_a_win_rows": 6258,
+            "matches": 2639,
+            "rows": 12125
+          },
+          "set": {
+            "class_a_win_rows": 6199,
+            "matches": 2611,
+            "rows": 12070
+          }
+        }
+      },
+      "train_event_ids": 2678,
+      "validation": {
+        "match": {
+          "accuracy_delta_candidate_minus_v2": 0.007853403141361293,
+          "both_classes": true,
+          "brier_delta_candidate_minus_v2": -0.0030156683866560674,
+          "candidate": {
+            "accuracy": 0.9136125654450262,
+            "brier": 0.11438506003589698,
+            "log_loss": 0.39827033956011043,
+            "matches": 382,
+            "units": 382
+          },
+          "label_conflicts": 0,
+          "log_loss_delta_candidate_minus_v2": -0.0050954209103785675,
+          "paired_snapshots": 1839,
+          "v2_control": {
+            "accuracy": 0.9057591623036649,
+            "brier": 0.11740072842255304,
+            "log_loss": 0.403365760470489,
+            "matches": 382,
+            "units": 382
+          }
+        },
+        "set": {
+          "accuracy_delta_candidate_minus_v2": -0.010907504363001808,
+          "both_classes": true,
+          "brier_delta_candidate_minus_v2": -0.0009577679622083946,
+          "candidate": {
+            "accuracy": 0.8241710296684118,
+            "brier": 0.1226267351566116,
+            "log_loss": 0.38367965420023725,
+            "matches": 382,
+            "units": 849
+          },
+          "label_conflicts": 0,
+          "log_loss_delta_candidate_minus_v2": -0.0026555584053174486,
+          "paired_snapshots": 1846,
+          "v2_control": {
+            "accuracy": 0.8350785340314136,
+            "brier": 0.12358450311882,
+            "log_loss": 0.3863352126055547,
+            "matches": 382,
+            "units": 849
+          }
+        }
+      },
+      "validation_event_ids": 382
+    },
+    {
+      "common_train_snapshots": 14272,
+      "common_validation_snapshots": 1921,
+      "fold": 3,
+      "status": "passed",
+      "train": {
+        "candidate": {
+          "match": {
+            "class_a_win_rows": 7285,
+            "matches": 3058,
+            "rows": 14156
+          },
+          "set": {
+            "class_a_win_rows": 7213,
+            "matches": 3021,
+            "rows": 14063
+          }
+        },
+        "v2": {
+          "match": {
+            "class_a_win_rows": 7285,
+            "matches": 3058,
+            "rows": 14156
+          },
+          "set": {
+            "class_a_win_rows": 7213,
+            "matches": 3021,
+            "rows": 14063
+          }
+        }
+      },
+      "train_event_ids": 3060,
+      "validation": {
+        "match": {
+          "accuracy_delta_candidate_minus_v2": 0.01041666666666663,
+          "both_classes": true,
+          "brier_delta_candidate_minus_v2": -0.0035624726803534235,
+          "candidate": {
+            "accuracy": 0.9322916666666666,
+            "brier": 0.11328364004731034,
+            "log_loss": 0.39685079687792985,
+            "matches": 384,
+            "units": 384
+          },
+          "label_conflicts": 0,
+          "log_loss_delta_candidate_minus_v2": -0.007212162470191075,
+          "paired_snapshots": 1913,
+          "v2_control": {
+            "accuracy": 0.921875,
+            "brier": 0.11684611272766376,
+            "log_loss": 0.4040629593481209,
+            "matches": 384,
+            "units": 384
+          }
+        },
+        "set": {
+          "accuracy_delta_candidate_minus_v2": 0.0013020833333333703,
+          "both_classes": true,
+          "brier_delta_candidate_minus_v2": -0.00024204535674168803,
+          "candidate": {
+            "accuracy": 0.8059895833333334,
+            "brier": 0.13642588469553804,
+            "log_loss": 0.42022165337542533,
+            "matches": 384,
+            "units": 850
+          },
+          "label_conflicts": 0,
+          "log_loss_delta_candidate_minus_v2": -0.0007766669456822917,
+          "paired_snapshots": 1921,
+          "v2_control": {
+            "accuracy": 0.8046875,
+            "brier": 0.13666793005227973,
+            "log_loss": 0.4209983203211076,
+            "matches": 384,
+            "units": 850
+          }
+        }
+      },
+      "validation_event_ids": 384
+    },
+    {
+      "common_train_snapshots": 16193,
+      "common_validation_snapshots": 1540,
+      "fold": 4,
+      "status": "passed",
+      "train": {
+        "candidate": {
+          "match": {
+            "class_a_win_rows": 8253,
+            "matches": 3392,
+            "rows": 15822
+          },
+          "set": {
+            "class_a_win_rows": 8149,
+            "matches": 3346,
+            "rows": 15698
+          }
+        },
+        "v2": {
+          "match": {
+            "class_a_win_rows": 8253,
+            "matches": 3392,
+            "rows": 15822
+          },
+          "set": {
+            "class_a_win_rows": 8149,
+            "matches": 3346,
+            "rows": 15698
+          }
+        }
+      },
+      "train_event_ids": 3444,
+      "validation": {
+        "match": {
+          "accuracy_delta_candidate_minus_v2": 0.0030211480362537513,
+          "both_classes": true,
+          "brier_delta_candidate_minus_v2": -0.0007620285871263871,
+          "candidate": {
+            "accuracy": 0.9607250755287009,
+            "brier": 0.10646358549881799,
+            "log_loss": 0.38355681451403384,
+            "matches": 331,
+            "units": 331
+          },
+          "label_conflicts": 0,
+          "log_loss_delta_candidate_minus_v2": -0.0013910976713504275,
+          "paired_snapshots": 1540,
+          "v2_control": {
+            "accuracy": 0.9577039274924471,
+            "brier": 0.10722561408594437,
+            "log_loss": 0.38494791218538427,
+            "matches": 331,
+            "units": 331
+          }
+        },
+        "set": {
+          "accuracy_delta_candidate_minus_v2": -0.002014098690835908,
+          "both_classes": true,
+          "brier_delta_candidate_minus_v2": -0.00071700217953935,
+          "candidate": {
+            "accuracy": 0.8167170191339375,
+            "brier": 0.12825695595883346,
+            "log_loss": 0.39682774204807025,
+            "matches": 331,
+            "units": 745
+          },
+          "label_conflicts": 0,
+          "log_loss_delta_candidate_minus_v2": -0.001889525815463755,
+          "paired_snapshots": 1540,
+          "v2_control": {
+            "accuracy": 0.8187311178247734,
+            "brier": 0.1289739581383728,
+            "log_loss": 0.398717267863534,
+            "matches": 331,
+            "units": 745
+          }
+        }
+      },
+      "validation_event_ids": 331
+    }
+  ]
+}

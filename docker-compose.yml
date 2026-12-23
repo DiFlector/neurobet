@@ -134,6 +134,12 @@ services:
       TENNIS_SOURCE_API_TENNIS_POINT_BY_POINT_ENABLED: ${TENNIS_SOURCE_API_TENNIS_POINT_BY_POINT_ENABLED:-true}
       TENNIS_SOURCE_MATCH_CHARTING_PROJECT_POINT_BY_POINT_ENABLED: ${TENNIS_SOURCE_MATCH_CHARTING_PROJECT_POINT_BY_POINT_ENABLED:-true}
       TENNIS_SOURCE_FLASHSCORE_POINT_BY_POINT_ENABLED: ${TENNIS_SOURCE_FLASHSCORE_POINT_BY_POINT_ENABLED:-true}
+    volumes:
+      - ./models/checkpoints:/app/models/checkpoints:ro
+      - ./services/backend/app/main.py:/app/app/main.py:ro
+      - ./sports/tennis/tennis.cfg:/app/sports/tennis/tennis.cfg:ro
+      - ./sports/tennis/src/tennis_adapter/policy.py:/usr/local/lib/python3.12/site-packages/tennis_adapter/policy.py:ro
+      - ./sports/tennis/src/tennis_adapter/odds_free_replay.py:/usr/local/lib/python3.12/site-packages/tennis_adapter/odds_free_replay.py:ro
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8005}:8000"
     depends_on:
@@ -178,6 +184,8 @@ services:
       - .env
     environment:
       TZ: ${TZ:-UTC}
+    volumes:
+      - ./scripts/recover_fonbet_raw_from_minio.py:/app/recover_fonbet_raw_from_minio.py:ro
     depends_on:
       redis:
         condition: service_healthy
@@ -220,6 +228,9 @@ services:
       - .env
     environment:
       TZ: ${TZ:-UTC}
+    volumes:
+      - ./sports/tennis/tennis.cfg:/app/sports/tennis/tennis.cfg:ro
+      - ./sports/tennis/src/tennis_adapter/policy.py:/usr/local/lib/python3.12/site-packages/tennis_adapter/policy.py:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -263,6 +274,20 @@ services:
       TZ: ${TZ:-UTC}
     volumes:
       - ./models/checkpoints:/app/models/checkpoints
+      - ./services/neural/app/main.py:/app/app/main.py:ro
+      - ./services/neural/app/journal.py:/app/app/journal.py:ro
+      - ./services/neural/app/composite_predictor.py:/app/app/composite_predictor.py:ro
+      - ./services/neural/app/independent_singles_inference.py:/app/app/independent_singles_inference.py:ro
+      - ./services/neural/app/independent_singles_features.py:/app/app/independent_singles_features.py:ro
+      - ./services/neural/app/independent_singles_combat.py:/app/app/independent_singles_combat.py:ro
+      - ./services/neural/app/tennis_forecast.py:/app/app/tennis_forecast.py:ro
+      - ./services/neural/app/context_gate.py:/app/app/context_gate.py:ro
+      - ./services/neural/app/confirmation.py:/app/app/confirmation.py:ro
+      - ./services/neural/app/replay/engine.py:/app/app/replay/engine.py:ro
+      - ./services/neural/app/replay/strategy_search.py:/app/app/replay/strategy_search.py:ro
+      - ./sports/tennis/tennis.cfg:/app/sports/tennis/tennis.cfg:ro
+      - ./sports/tennis/src/tennis_adapter/policy.py:/usr/local/lib/python3.12/site-packages/tennis_adapter/policy.py:ro
+      - ./sports/tennis/src/tennis_adapter/odds_free_replay.py:/usr/local/lib/python3.12/site-packages/tennis_adapter/odds_free_replay.py:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -669,6 +694,12 @@ services:
       - .env
     environment:
       TZ: ${TZ:-UTC}
+    volumes:
+      - ./services/worker/app:/app/app:ro
+      - ./packages/streams/src/streams:/usr/local/lib/python3.12/site-packages/streams:ro
+      - ./sports/tennis/src/tennis_adapter/pipeline.py:/usr/local/lib/python3.12/site-packages/tennis_adapter/pipeline.py:ro
+      - ./sports/tennis/tennis.cfg:/app/sports/tennis/tennis.cfg:ro
+      - ./sports/tennis/src/tennis_adapter/policy.py:/usr/local/lib/python3.12/site-packages/tennis_adapter/policy.py:ro
     depends_on:
       postgres:
         condition: service_healthy

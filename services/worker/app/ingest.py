@@ -44,6 +44,7 @@ def should_reconcile_live_board(payload: Dict[str, Any], *, current_snapshot: bo
 def persist_fonbet_snapshot(
     payload: Dict[str, Any], observed_at: datetime | None = None,
     source_payload_hash: str | None = None, source_payload_raw_key: str | None = None,
+    *, batch_commit: bool = False, enroll_research: bool = True,
 ) -> int:
     """
     Upsert tennis events from a collector snapshot.
@@ -81,18 +82,36 @@ def persist_fonbet_snapshot(
             if sport_code != "tennis":
                 continue
             try:
-                pipeline.process_and_persist(
-                    session, raw, observed_at=snapshot_at,
-                    source_payload_hash=source_payload_hash,
-                    source_payload_raw_key=source_payload_raw_key,
-                )
+                if batch_commit:
+                    # Isolate a malformed event without discarding earlier
+                    # rows from this feed batch; commit once after the batch.
+                    with session.begin_nested():
+                        pipeline.process_and_persist(
+                            session, raw, observed_at=snapshot_at,
+                            source_payload_hash=source_payload_hash,
+                            source_payload_raw_key=source_payload_raw_key,
+                            commit=False,
+                        )
+                else:
+                    pipeline.process_and_persist(
+                        session, raw, observed_at=snapshot_at,
+                        source_payload_hash=source_payload_hash,
+                        source_payload_raw_key=source_payload_raw_key,
+                    )
                 seen_ids.append(source_event_id)
                 persisted += 1
             except Exception as exc:
-                session.rollback()
+                pipeline.clear_write_cache()
+                if not batch_commit:
+                    session.rollback()
                 logger.exception("Failed to persist event %s: %s", source_event_id, exc)
 
-        if seen_ids:
+        # Commit the source projection separately from optional research
+        # enrollment, so a research failure can never undo saved match history.
+        if batch_commit and seen_ids:
+            session.commit()
+
+        if seen_ids and enroll_research:
             try:
                 event_ids = [row[0] for row in session.query(Event.id).filter(
                     Event.source == "fonbet", Event.source_event_id.in_(seen_ids)
@@ -143,6 +162,8 @@ def persist_fonbet_snapshot(
                     "missing from live snapshot for >90s.",
                     awaiting,
                 )
+        elif batch_commit and not seen_ids:
+            session.commit()
 
     logger.info("Persisted %d tennis events from Fonbet snapshot.", persisted)
     return persisted

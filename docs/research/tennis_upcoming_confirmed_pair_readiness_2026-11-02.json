@@ -1,0 +1,698 @@
+{
+  "catalog_complete": true,
+  "catalog_content_sha256": [
+    "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e"
+  ],
+  "catalog_match_count": 191,
+  "catalog_observed_at": "2026-11-01T21:02:35.467957+00:00",
+  "confirmed_pair_count": 7,
+  "events": [
+    {
+      "confirmed_source_player_names": [
+        "Lilli Tagger",
+        "Elsa Jacquemot"
+      ],
+      "event_attributes": {
+        "best_of": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-11-01T04:08:20.016075+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213107",
+          "value": 3
+        },
+        "surface": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-11-01T04:08:20.016075+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213107",
+          "value": "hard"
+        }
+      },
+      "fonbet_event_id": "be6f9702-c2fb-4883-af7c-4288b6422c5e",
+      "fonbet_participant_ids": [
+        "0ddb338c-b414-451c-b8f6-2e7df00357c6",
+        "bfd139de-dab1-48a4-912b-a2497cf41606"
+      ],
+      "fonbet_source_event_id": "69507037",
+      "fonbet_status_at_audit": "prematch",
+      "live_tennis_api_match_id": "213107",
+      "participants": [
+        {
+          "active_v2_available_at": "2026-11-01T03:48:28.264172+00:00",
+          "active_v2_snapshot_id": "6f2eb737-873e-4164-a669-ae77d26c581e",
+          "canonical_available_at": null,
+          "canonical_snapshot_id": null,
+          "confirmed_flashscore_id": null,
+          "history_matches": 236,
+          "history_present": true,
+          "identity_available_at": null,
+          "missingness_reasons": [],
+          "name": "Жакмо Э",
+          "participant_id": "0ddb338c-b414-451c-b8f6-2e7df00357c6",
+          "ranking": null,
+          "recent_90d_matches": 13,
+          "serve_observed": true,
+          "serve_points": 3031.0,
+          "side": "a",
+          "source_watermark": "2026-10-31T00:00:00+00:00"
+        },
+        {
+          "active_v2_available_at": "2026-11-01T03:35:02.283128+00:00",
+          "active_v2_snapshot_id": "a89a38f2-fd16-4065-80b3-4409449e358a",
+          "canonical_available_at": "2026-11-01T21:02:33.018328+00:00",
+          "canonical_snapshot_id": "0d7b53d7-0d92-465b-aa53-38b70c826349",
+          "confirmed_flashscore_id": "UT72lXiG",
+          "history_matches": 208,
+          "history_present": true,
+          "identity_available_at": "2026-10-21T01:51:01.375292+00:00",
+          "missingness_reasons": [],
+          "name": "Таггер Л",
+          "participant_id": "bfd139de-dab1-48a4-912b-a2497cf41606",
+          "ranking": {
+            "available_at": "2026-10-30T00:08:36.948240+00:00",
+            "parser_version": "live_tennis_player_profile_v2",
+            "points": 1091.0,
+            "rank": 53,
+            "ranking_date": null,
+            "ranking_status": "ranked",
+            "source": "live_tennis_api_official",
+            "source_content_hash": "e64f6dfb17dad902cbcb198d4d16584b3e553e4f2d1970dab566bffe6c6dddf4",
+            "source_ref": "snapshots/external-tennis/live-tennis-api/official-ranking-516b2977-89ac-53f1-a17d-9f90d4eae3e5/e64f6dfb17dad902cbcb198d4d16584b3e553e4f2d1970dab566bffe6c6dddf4.json.gz",
+            "source_url": "https://api.livetennisapi.com/api/public/v1/players/643",
+            "tour": "wta"
+          },
+          "recent_90d_matches": 31,
+          "serve_observed": true,
+          "serve_points": 3252.0,
+          "side": "b",
+          "source_watermark": "2026-10-31T00:00:00+00:00"
+        }
+      ],
+      "scheduled_start_at": "2026-11-02T04:30:00+00:00"
+    },
+    {
+      "confirmed_source_player_names": [
+        "Polina Kudermetova",
+        "Harriet Dart"
+      ],
+      "event_attributes": {
+        "best_of": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-10-31T18:21:37.700040+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213106",
+          "value": 3
+        },
+        "surface": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-10-31T18:21:37.700040+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213106",
+          "value": "hard"
+        }
+      },
+      "fonbet_event_id": "3c8aa1b3-e854-429c-96d4-5698a99bf506",
+      "fonbet_participant_ids": [
+        "21825b52-613c-4526-841f-75ea3f96b8fe",
+        "ed91d864-990a-4886-99fa-5e1081499c63"
+      ],
+      "fonbet_source_event_id": "69504411",
+      "fonbet_status_at_audit": "prematch",
+      "live_tennis_api_match_id": "213106",
+      "participants": [
+        {
+          "active_v2_available_at": "2026-11-01T15:58:22.083375+00:00",
+          "active_v2_snapshot_id": "de14221b-1ce5-4ec9-9e47-cfeeb50e23bc",
+          "canonical_available_at": "2026-11-01T21:02:33.018328+00:00",
+          "canonical_snapshot_id": "e15787bc-98d3-41c9-ae2f-56c8bd2d56cf",
+          "confirmed_flashscore_id": "h6Lq4OGA",
+          "history_matches": 287,
+          "history_present": true,
+          "identity_available_at": "2026-10-24T10:42:12.932323+00:00",
+          "missingness_reasons": [],
+          "name": "Дарт Х",
+          "participant_id": "21825b52-613c-4526-841f-75ea3f96b8fe",
+          "ranking": {
+            "available_at": "2026-11-01T01:22:18.564206+00:00",
+            "parser_version": "live_tennis_player_profile_v2",
+            "points": 661.0,
+            "rank": 115,
+            "ranking_date": null,
+            "ranking_status": "ranked",
+            "source": "live_tennis_api_official",
+            "source_content_hash": "6797c0154ba805e2a03ebf7bac7df413041c994c6309882093f761ea934f0b23",
+            "source_ref": "snapshots/external-tennis/live-tennis-api/official-ranking-081b0316-8ddc-52ac-a630-91dfe77fff1c/6797c0154ba805e2a03ebf7bac7df413041c994c6309882093f761ea934f0b23.json.gz",
+            "source_url": "https://api.livetennisapi.com/api/public/v1/players/760",
+            "tour": "wta"
+          },
+          "recent_90d_matches": 15,
+          "serve_observed": true,
+          "serve_points": 3040.0,
+          "side": "a",
+          "source_watermark": "2026-10-31T00:00:00+00:00"
+        },
+        {
+          "active_v2_available_at": "2026-10-30T19:48:22.490372+00:00",
+          "active_v2_snapshot_id": "9facbad0-e613-4666-b3e5-721361510b9f",
+          "canonical_available_at": "2026-11-01T14:31:03.632365+00:00",
+          "canonical_snapshot_id": "17c1c54f-dfdd-4211-b23f-921d4784fff6",
+          "confirmed_flashscore_id": "8O9jYpK8",
+          "history_matches": 220,
+          "history_present": true,
+          "identity_available_at": "2026-10-23T20:10:17.562427+00:00",
+          "missingness_reasons": [],
+          "name": "Кудерметова П",
+          "participant_id": "ed91d864-990a-4886-99fa-5e1081499c63",
+          "ranking": {
+            "available_at": "2026-11-01T01:22:18.950622+00:00",
+            "parser_version": "live_tennis_player_profile_v2",
+            "points": 813.0,
+            "rank": 91,
+            "ranking_date": null,
+            "ranking_status": "ranked",
+            "source": "live_tennis_api_official",
+            "source_content_hash": "d2dc8ad321f906a4229a975bc2168baffebab89eb3244f31fbbffd6b370e8155",
+            "source_ref": "snapshots/external-tennis/live-tennis-api/official-ranking-340cd9f6-372e-5a3c-9744-a19e8e7ae6c8/d2dc8ad321f906a4229a975bc2168baffebab89eb3244f31fbbffd6b370e8155.json.gz",
+            "source_url": "https://api.livetennisapi.com/api/public/v1/players/251",
+            "tour": "wta"
+          },
+          "recent_90d_matches": 8,
+          "serve_observed": true,
+          "serve_points": 4062.0,
+          "side": "b",
+          "source_watermark": "2026-10-27T09:05:00+00:00"
+        }
+      ],
+      "scheduled_start_at": "2026-11-02T04:30:00+00:00"
+    },
+    {
+      "confirmed_source_player_names": [
+        "Santiago De La Fuente",
+        "Ryo Tabata"
+      ],
+      "event_attributes": {
+        "best_of": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-11-01T19:42:25.755676+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213861",
+          "value": 3
+        },
+        "surface": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-11-01T19:42:25.755676+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213861",
+          "value": "clay"
+        }
+      },
+      "fonbet_event_id": "eea78684-1c67-41c3-a29f-c28af397d49c",
+      "fonbet_participant_ids": [
+        "178bd330-5531-4666-ae28-37c36c878780",
+        "7f9b089f-f430-4b77-b854-99d3424fc49b"
+      ],
+      "fonbet_source_event_id": "69550447",
+      "fonbet_status_at_audit": "prematch",
+      "live_tennis_api_match_id": "213861",
+      "participants": [
+        {
+          "active_v2_available_at": "2026-11-01T13:00:11.160030+00:00",
+          "active_v2_snapshot_id": "b7451f72-184a-43fa-abc2-ae8e1e85c665",
+          "canonical_available_at": "2026-11-01T21:02:33.018328+00:00",
+          "canonical_snapshot_id": "2142136c-12cb-41f8-b5cd-4d7d3e500a0d",
+          "confirmed_flashscore_id": "xMEO3dkb",
+          "history_matches": 266,
+          "history_present": true,
+          "identity_available_at": "2026-11-01T12:58:35.332118+00:00",
+          "missingness_reasons": [],
+          "name": "Де Ла Фуэнте С",
+          "participant_id": "178bd330-5531-4666-ae28-37c36c878780",
+          "ranking": {
+            "available_at": "2026-11-01T19:42:25.755676+00:00",
+            "parser_version": "live_tennis_player_profile_v2",
+            "points": 45.0,
+            "rank": 712,
+            "ranking_date": null,
+            "ranking_status": "ranked",
+            "source": "live_tennis_api_official",
+            "source_content_hash": "b870936d0821ec47fa0cd6375a277afdcdc07dbbda64eaa670964bc64952c30a",
+            "source_ref": "snapshots/external-tennis/live-tennis-api/profile-178bd330-5531-4666-ae28-37c36c878780-351/b870936d0821ec47fa0cd6375a277afdcdc07dbbda64eaa670964bc64952c30a.json.gz",
+            "source_url": "https://api.livetennisapi.com/api/public/v1/players/351",
+            "tour": "atp"
+          },
+          "recent_90d_matches": 16,
+          "serve_observed": true,
+          "serve_points": 1588.0,
+          "side": "a",
+          "source_watermark": "2026-10-12T20:40:00+00:00"
+        },
+        {
+          "active_v2_available_at": "2026-11-01T12:33:45.524346+00:00",
+          "active_v2_snapshot_id": null,
+          "canonical_available_at": "2026-11-01T21:02:33.018328+00:00",
+          "canonical_snapshot_id": "77110a4a-4683-4ef2-a56b-9aa96a9611bb",
+          "confirmed_flashscore_id": "U5FLD1gn",
+          "history_matches": 16,
+          "history_present": true,
+          "identity_available_at": "2026-11-01T12:24:59.700176+00:00",
+          "missingness_reasons": [],
+          "name": "Табата Р",
+          "participant_id": "7f9b089f-f430-4b77-b854-99d3424fc49b",
+          "ranking": {
+            "available_at": "2026-11-01T01:27:58.274319+00:00",
+            "parser_version": "live_tennis_player_profile_v2",
+            "points": 24.0,
+            "rank": 934,
+            "ranking_date": null,
+            "ranking_status": "ranked",
+            "source": "live_tennis_api_official",
+            "source_content_hash": "9fab192faddb914495394a8d9c7fe58e4d75da77b79525b8e7cb0e31b5d558a8",
+            "source_ref": "snapshots/external-tennis/live-tennis-api/profile-7f9b089f-f430-4b77-b854-99d3424fc49b-630/9fab192faddb914495394a8d9c7fe58e4d75da77b79525b8e7cb0e31b5d558a8.json.gz",
+            "source_url": "https://api.livetennisapi.com/api/public/v1/players/630",
+            "tour": "atp"
+          },
+          "recent_90d_matches": 0,
+          "serve_observed": true,
+          "serve_points": 970.0,
+          "side": "b",
+          "source_watermark": "2026-07-27T00:00:00+00:00"
+        }
+      ],
+      "scheduled_start_at": "2026-11-02T14:00:00+00:00"
+    },
+    {
+      "confirmed_source_player_names": [
+        "Alycia Parks",
+        "Alexandra Eala"
+      ],
+      "event_attributes": {
+        "best_of": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-10-30T09:34:58.512878+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213041",
+          "value": 3
+        },
+        "surface": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-10-30T09:34:58.512878+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213041",
+          "value": "hard"
+        }
+      },
+      "fonbet_event_id": "3870f67d-aeec-4828-ae3f-b6d7105ff2e2",
+      "fonbet_participant_ids": [
+        "fe228837-33ea-44b2-9260-896111518e88",
+        "f789aff5-4793-46c2-9543-bc3e724f0010"
+      ],
+      "fonbet_source_event_id": "69499221",
+      "fonbet_status_at_audit": "prematch",
+      "live_tennis_api_match_id": "213041",
+      "participants": [
+        {
+          "active_v2_available_at": "2026-11-01T03:42:37.511911+00:00",
+          "active_v2_snapshot_id": "08ee9247-cabf-41f0-9b9b-06a8dadfdde1",
+          "canonical_available_at": "2026-11-01T21:02:33.018328+00:00",
+          "canonical_snapshot_id": "7964239f-5183-4671-bb18-1d69914d6210",
+          "confirmed_flashscore_id": "Uwhd6a1e",
+          "history_matches": 717,
+          "history_present": true,
+          "identity_available_at": "2026-10-21T13:18:27.803440+00:00",
+          "missingness_reasons": [],
+          "name": "Паркс А",
+          "participant_id": "fe228837-33ea-44b2-9260-896111518e88",
+          "ranking": {
+            "available_at": "2026-10-26T08:12:33.370141+00:00",
+            "parser_version": "live_tennis_player_profile_v2",
+            "points": 985.0,
+            "rank": 64,
+            "ranking_date": null,
+            "ranking_status": "ranked",
+            "source": "live_tennis_api_official",
+            "source_content_hash": "2aca484c175168b02568a5fde97094619030ca164eb6aa19d9432bf0bc5e2dfa",
+            "source_ref": "snapshots/external-tennis/live-tennis-api/official-ranking-f9ac1e00-fb08-5b05-9d91-7ffc7781f83c/2aca484c175168b02568a5fde97094619030ca164eb6aa19d9432bf0bc5e2dfa.json.gz",
+            "source_url": "https://api.livetennisapi.com/api/public/v1/players/41",
+            "tour": "wta"
+          },
+          "recent_90d_matches": 32,
+          "serve_observed": true,
+          "serve_points": 5200.0,
+          "side": "a",
+          "source_watermark": "2026-10-30T04:15:00+00:00"
+        },
+        {
+          "active_v2_available_at": "2026-10-31T10:18:16.675881+00:00",
+          "active_v2_snapshot_id": "879c7ff2-e047-4cad-870d-cc6af1db2f80",
+          "canonical_available_at": "2026-11-01T14:31:03.632365+00:00",
+          "canonical_snapshot_id": "553b9a5a-3db2-4153-a417-ddbc54e88351",
+          "confirmed_flashscore_id": "ppu9X7PH",
+          "history_matches": 588,
+          "history_present": true,
+          "identity_available_at": "2026-10-22T09:57:12.408088+00:00",
+          "missingness_reasons": [],
+          "name": "Эала А",
+          "participant_id": "f789aff5-4793-46c2-9543-bc3e724f0010",
+          "ranking": {
+            "available_at": "2026-11-01T01:22:19.564366+00:00",
+            "parser_version": "live_tennis_player_profile_v2",
+            "points": 2241.0,
+            "rank": 19,
+            "ranking_date": null,
+            "ranking_status": "ranked",
+            "source": "live_tennis_api_official",
+            "source_content_hash": "60563516a94c12fcaa36031bc09ec71c92e09bdc3f1efa20bb15747cd7ebdb03",
+            "source_ref": "snapshots/external-tennis/live-tennis-api/official-ranking-45b775dd-7305-5ba9-bd51-67c69691b808/60563516a94c12fcaa36031bc09ec71c92e09bdc3f1efa20bb15747cd7ebdb03.json.gz",
+            "source_url": "https://api.livetennisapi.com/api/public/v1/players/62",
+            "tour": "wta"
+          },
+          "recent_90d_matches": 25,
+          "serve_observed": true,
+          "serve_points": 5215.0,
+          "side": "b",
+          "source_watermark": "2026-10-30T08:05:00+00:00"
+        }
+      ],
+      "scheduled_start_at": "2026-11-02T02:00:00+00:00"
+    },
+    {
+      "confirmed_source_player_names": [
+        "Paula Badosa",
+        "Elena Pridankina"
+      ],
+      "event_attributes": {
+        "best_of": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-11-01T09:19:04.647138+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213794",
+          "value": 3
+        },
+        "surface": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-11-01T09:19:04.647138+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213794",
+          "value": "hard"
+        }
+      },
+      "fonbet_event_id": "1beb89de-45b5-4779-9d45-57631dd2f7c2",
+      "fonbet_participant_ids": [
+        "7cd28e90-ebc9-466e-9f05-9ce83d1b7258",
+        "03fe0018-522e-4457-bec3-aa8aebbe97c5"
+      ],
+      "fonbet_source_event_id": "69533216",
+      "fonbet_status_at_audit": "prematch",
+      "live_tennis_api_match_id": "213794",
+      "participants": [
+        {
+          "active_v2_available_at": "2026-11-01T03:43:06.543077+00:00",
+          "active_v2_snapshot_id": "bbc3abdd-7337-4e84-bd2d-04af5fdd7161",
+          "canonical_available_at": "2026-11-01T21:02:33.018328+00:00",
+          "canonical_snapshot_id": "c0612c69-e921-477e-897c-138377829f46",
+          "confirmed_flashscore_id": "KYbF10KE",
+          "history_matches": 157,
+          "history_present": true,
+          "identity_available_at": "2026-10-24T05:40:14.239301+00:00",
+          "missingness_reasons": [],
+          "name": "Приданкина Е",
+          "participant_id": "7cd28e90-ebc9-466e-9f05-9ce83d1b7258",
+          "ranking": {
+            "available_at": "2026-11-01T09:19:04.647138+00:00",
+            "parser_version": "live_tennis_player_profile_v2",
+            "points": 408.0,
+            "rank": 190,
+            "ranking_date": null,
+            "ranking_status": "ranked",
+            "source": "live_tennis_api_official",
+            "source_content_hash": "6a0fd08637ed4b81ecf4965840e68960305fe471e39f58eab3755fec43c25f0f",
+            "source_ref": "snapshots/external-tennis/live-tennis-api/profile-7cd28e90-ebc9-466e-9f05-9ce83d1b7258-681/6a0fd08637ed4b81ecf4965840e68960305fe471e39f58eab3755fec43c25f0f.json.gz",
+            "source_url": "https://api.livetennisapi.com/api/public/v1/players/681",
+            "tour": "wta"
+          },
+          "recent_90d_matches": 14,
+          "serve_observed": true,
+          "serve_points": 2178.0,
+          "side": "a",
+          "source_watermark": "2026-10-31T00:00:00+00:00"
+        },
+        {
+          "active_v2_available_at": "2026-11-01T03:26:19.711388+00:00",
+          "active_v2_snapshot_id": "867feb07-cc4f-4d6a-ae3a-1247a9b804fd",
+          "canonical_available_at": "2026-11-01T21:02:33.018328+00:00",
+          "canonical_snapshot_id": "e723ccc1-1962-4ff9-872e-dc7c37745f71",
+          "confirmed_flashscore_id": "Wl76rX3I",
+          "history_matches": 657,
+          "history_present": true,
+          "identity_available_at": "2026-10-21T13:18:41.530761+00:00",
+          "missingness_reasons": [],
+          "name": "Бадоса П",
+          "participant_id": "03fe0018-522e-4457-bec3-aa8aebbe97c5",
+          "ranking": {
+            "available_at": "2026-10-28T08:32:40.419843+00:00",
+            "parser_version": "live_tennis_player_profile_v2",
+            "points": 1023.0,
+            "rank": 61,
+            "ranking_date": null,
+            "ranking_status": "ranked",
+            "source": "live_tennis_api_official",
+            "source_content_hash": "c8dad0b325b350b65a53ef8b80e7ba85d0157354c5c8c3939a4cfd6bcd34249f",
+            "source_ref": "snapshots/external-tennis/live-tennis-api/profile-03fe0018-522e-4457-bec3-aa8aebbe97c5-452/c8dad0b325b350b65a53ef8b80e7ba85d0157354c5c8c3939a4cfd6bcd34249f.json.gz",
+            "source_url": "https://api.livetennisapi.com/api/public/v1/players/452",
+            "tour": "wta"
+          },
+          "recent_90d_matches": 27,
+          "serve_observed": true,
+          "serve_points": 4626.0,
+          "side": "b",
+          "source_watermark": "2026-10-30T05:10:00+00:00"
+        }
+      ],
+      "scheduled_start_at": "2026-11-03T02:00:00+00:00"
+    },
+    {
+      "confirmed_source_player_names": [
+        "Elsa Jacquemot",
+        "Lucrezia Stefanini"
+      ],
+      "event_attributes": {
+        "best_of": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-11-01T15:23:02.522847+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213842",
+          "value": 3
+        },
+        "surface": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-11-01T15:23:02.522847+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213842",
+          "value": "hard"
+        }
+      },
+      "fonbet_event_id": "fa03d2b3-39b6-46c2-a708-c68a709cb49d",
+      "fonbet_participant_ids": [
+        "0ddb338c-b414-451c-b8f6-2e7df00357c6",
+        "07316b8a-9285-441f-9da4-b1257aff554b"
+      ],
+      "fonbet_source_event_id": "69543432",
+      "fonbet_status_at_audit": "prematch",
+      "live_tennis_api_match_id": "213842",
+      "participants": [
+        {
+          "active_v2_available_at": "2026-11-01T03:48:28.264172+00:00",
+          "active_v2_snapshot_id": "6f2eb737-873e-4164-a669-ae77d26c581e",
+          "canonical_available_at": null,
+          "canonical_snapshot_id": null,
+          "confirmed_flashscore_id": null,
+          "history_matches": 236,
+          "history_present": true,
+          "identity_available_at": null,
+          "missingness_reasons": [],
+          "name": "Жакмо Э",
+          "participant_id": "0ddb338c-b414-451c-b8f6-2e7df00357c6",
+          "ranking": null,
+          "recent_90d_matches": 13,
+          "serve_observed": true,
+          "serve_points": 3031.0,
+          "side": "a",
+          "source_watermark": "2026-10-31T00:00:00+00:00"
+        },
+        {
+          "active_v2_available_at": "2026-10-29T11:37:43.763254+00:00",
+          "active_v2_snapshot_id": "e5ccb695-606b-49d6-ba38-44f7a5ef4699",
+          "canonical_available_at": null,
+          "canonical_snapshot_id": null,
+          "confirmed_flashscore_id": null,
+          "history_matches": 204,
+          "history_present": true,
+          "identity_available_at": null,
+          "missingness_reasons": [],
+          "name": "Стефанини Л",
+          "participant_id": "07316b8a-9285-441f-9da4-b1257aff554b",
+          "ranking": null,
+          "recent_90d_matches": 5,
+          "serve_observed": true,
+          "serve_points": 2330.0,
+          "side": "b",
+          "source_watermark": "2026-10-27T10:10:00+00:00"
+        }
+      ],
+      "scheduled_start_at": "2026-11-03T05:30:00+00:00"
+    },
+    {
+      "confirmed_source_player_names": [
+        "Sumit Nagal",
+        "Georgii Kravchenko"
+      ],
+      "event_attributes": {
+        "best_of": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-10-31T21:03:09.921251+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213251",
+          "value": 3
+        },
+        "surface": {
+          "available_at": "2026-11-01T21:02:36.877713+00:00",
+          "effective_available_at": "2026-11-01T21:02:36.877713+00:00",
+          "identity_available_at": "2026-10-31T21:03:09.921251+00:00",
+          "raw_object_key": "snapshots/external-tennis/live-tennis-api/catalog-upcoming-offset-0/4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e.json.gz",
+          "source": "live_tennis_api",
+          "source_content_hash": "4ed0ab6739b0330dce1182f8842d16098c814924e26697dd436b903814b3808e",
+          "source_record_id": "213251",
+          "value": "hard"
+        }
+      },
+      "fonbet_event_id": "7c25eb17-6aa6-40eb-a6eb-0b58fbc016e2",
+      "fonbet_participant_ids": [
+        "f2ccfbd2-5980-4f1c-9207-b31dcf4d6500",
+        "c34e241d-1080-48f6-a867-fc14fffcbd58"
+      ],
+      "fonbet_source_event_id": "69521197",
+      "fonbet_status_at_audit": "prematch",
+      "live_tennis_api_match_id": "213251",
+      "participants": [
+        {
+          "active_v2_available_at": "2026-10-25T18:15:58.455307+00:00",
+          "active_v2_snapshot_id": "d635a0f3-0bdc-44d9-b135-affa84eb95b7",
+          "canonical_available_at": "2026-11-01T21:02:33.018328+00:00",
+          "canonical_snapshot_id": "3d65bb36-98d4-431a-9ba5-8ef526b65bc6",
+          "confirmed_flashscore_id": "46aHbwDc",
+          "history_matches": 0,
+          "history_present": false,
+          "identity_available_at": "2026-10-21T12:52:57.840737+00:00",
+          "missingness_reasons": [
+            "active_v2_snapshot_stale",
+            "serve_volume_unobserved"
+          ],
+          "name": "Нагал С",
+          "participant_id": "f2ccfbd2-5980-4f1c-9207-b31dcf4d6500",
+          "ranking": {
+            "available_at": "2026-10-31T21:03:09.921251+00:00",
+            "parser_version": "live_tennis_player_profile_v2",
+            "points": 207.0,
+            "rank": 269,
+            "ranking_date": null,
+            "ranking_status": "ranked",
+            "source": "live_tennis_api_official",
+            "source_content_hash": "18e711bd621e12c3b5f33ac09e1e54bbdae30f8f451c84284a10352e9e22b6b0",
+            "source_ref": "snapshots/external-tennis/live-tennis-api/profile-f2ccfbd2-5980-4f1c-9207-b31dcf4d6500-396/18e711bd621e12c3b5f33ac09e1e54bbdae30f8f451c84284a10352e9e22b6b0.json.gz",
+            "source_url": "https://api.livetennisapi.com/api/public/v1/players/396",
+            "tour": "atp"
+          },
+          "recent_90d_matches": 0,
+          "serve_observed": false,
+          "serve_points": 0.0,
+          "side": "a",
+          "source_watermark": "2026-10-23T00:00:00+00:00"
+        },
+        {
+          "active_v2_available_at": "2026-11-01T03:35:01.312463+00:00",
+          "active_v2_snapshot_id": "acb9c7a9-576c-4c90-aa22-7af0e86bfb3e",
+          "canonical_available_at": "2026-11-01T21:02:33.018328+00:00",
+          "canonical_snapshot_id": "74a5041c-947b-40ed-8dc3-3c2cfbfaac2c",
+          "confirmed_flashscore_id": "4hA6NLxd",
+          "history_matches": 332,
+          "history_present": true,
+          "identity_available_at": "2026-10-30T05:42:34.874307+00:00",
+          "missingness_reasons": [],
+          "name": "Кравченко Г",
+          "participant_id": "c34e241d-1080-48f6-a867-fc14fffcbd58",
+          "ranking": {
+            "available_at": "2026-10-30T14:57:27.196639+00:00",
+            "parser_version": "live_tennis_player_profile_v2",
+            "points": 178.0,
+            "rank": 305,
+            "ranking_date": null,
+            "ranking_status": "ranked",
+            "source": "live_tennis_api_official",
+            "source_content_hash": "3814aed7c7d9a01ffbd09756289ec37feb88a07289fb95865915165723269bd8",
+            "source_ref": "snapshots/external-tennis/live-tennis-api/profile-c34e241d-1080-48f6-a867-fc14fffcbd58-1050/3814aed7c7d9a01ffbd09756289ec37feb88a07289fb95865915165723269bd8.json.gz",
+            "source_url": "https://api.livetennisapi.com/api/public/v1/players/1050",
+            "tour": "atp"
+          },
+          "recent_90d_matches": 17,
+          "serve_observed": true,
+          "serve_points": 1580.0,
+          "side": "b",
+          "source_watermark": "2026-10-31T12:20:00+00:00"
+        }
+      ],
+      "scheduled_start_at": "2026-11-02T09:00:00+00:00"
+    }
+  ],
+  "generated_at": "2026-11-01T21:22:28.296101+00:00",
+  "identity_policy": "only pairs already confirmed by the source resolver; no fuzzy matching",
+  "read_only": true,
+  "scope": "latest identity-confirmed Live Tennis API upcoming catalog",
+  "summary": {
+    "events": 7,
+    "format_known": 7,
+    "participant_denominator": 14,
+    "players_with_active_v2_history": 13,
+    "players_with_confirmed_flashscore_identity": 11,
+    "players_with_observed_serve": 13,
+    "surface_known": 7
+  }
+}

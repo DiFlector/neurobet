@@ -1,0 +1,93 @@
+{
+  "kind": "tennis_independent_match_set_preliminary_cohort_retirement_audit",
+  "verified_at_utc": "2026-11-02T13:02:24.811421Z",
+  "results_opened_for_any_preliminary_cohort": false,
+  "bankroll_operations_created": 0,
+  "cohorts": [
+    {
+      "model_version_id": "cf35fa2d-eb7e-4515-8a6e-a3816977b8b2",
+      "version_tag": "tennis_v1.0.0",
+      "status": "RETIRED",
+      "technical_snapshot_at_2026_11_02T12_07Z": {
+        "eligible_matches": 23,
+        "labeled_match": 7,
+        "labeled_set": 7,
+        "paired_matches": 22,
+        "paired_snapshots": 57,
+        "candidate_snapshots": 2492,
+        "settled_strategy_decisions": 3
+      },
+      "reason": "Frozen checkpoint/source and release-evaluator code were not a single immutable pipeline throughout cohort collection; this cohort is retained only for technical audit and is not release evidence."
+    },
+    {
+      "model_version_id": "f1e81f33-b069-4342-8e7f-8323c6e9b96a",
+      "version_tag": "tennis_v1.0.1",
+      "status": "RETIRED",
+      "technical_snapshot": {
+        "eligible_matches": 1,
+        "candidate_forecasts": 7,
+        "paired_control_snapshots": 0,
+        "collection_errors": 0,
+        "results_opened": false
+      },
+      "reason": "Registry registration preceded successful neural load; active emitted an initial set-start control snapshot before candidate was loaded, causing permanent missing coverage for that event.",
+      "technical_snapshot_scope": "latest read before retirement, not a final retirement-time count",
+      "technical_snapshot_timestamp_utc": "2026-11-02T12:24:00Z (approximate; API capture was during active accumulation)"
+    },
+    {
+      "model_version_id": "a353fd2c-b32e-41c6-b5eb-dc888a6bfeca",
+      "version_tag": "tennis_v1.0.2",
+      "status": "RETIRED",
+      "technical_snapshot": {
+        "candidate_forecasts": 0,
+        "results_opened": false
+      },
+      "reason": "Runtime-load persistence implementation exposed a detached ORM-row startup failure; no holdout observations were used."
+    },
+    {
+      "model_version_id": "576eafce-1fc3-4c8e-b3b8-ff96613c962d",
+      "version_tag": "tennis_v1.0.3",
+      "status": "RETIRED",
+      "technical_snapshot": {
+        "eligible_events": 0,
+        "candidate_forecasts": 0,
+        "collection_errors": 1,
+        "results_opened": false
+      },
+      "reason": "A stale active-path failure for an event whose first live observation predated runtime load was incorrectly counted as a candidate collection error; the fixed implementation scopes errors to eligible cohort events."
+    },
+    {
+      "model_version_id": "fdeeb553-aeda-4307-a960-90a58161dd4f",
+      "version_tag": "tennis_v1.0.4",
+      "status": "RETIRED",
+      "technical_snapshot": {
+        "eligible_events": 3,
+        "candidate_forecast_rows": 141,
+        "collection_errors": 0,
+        "model_journal_rows": 0,
+        "results_opened": false
+      },
+      "reason": "Retired after audit found release age was based on registry creation rather than persisted successful runtime load, and cohort membership still had a registration-time fallback when runtime metadata was absent. No outcome or quality report was opened; this evaluator/runtime source change requires a fresh checkpoint and future cohort."
+    },
+    {
+      "model_version_id": "02bdbaa3-0a7a-4c92-8215-c2417489b575",
+      "version_tag": "tennis_v1.0.5",
+      "status": "RETIRED",
+      "technical_snapshot": {
+        "runtime_loaded_at": null,
+        "candidate_forecast_rows": 0,
+        "model_journal_rows": 0,
+        "results_opened": false
+      },
+      "reason": "Candidate was registered but never loaded into neural. Subsequent cohort-boundary and feature-ablation implementation changed its checkpoint-bound pipeline source; it was retired before any future observations or outcomes."
+    }
+  ],
+  "current_candidate": {
+    "model_version_id": "06f05d29-85cb-4b0c-a1f0-54ba42de424d",
+    "version_tag": "tennis_v1.0.6",
+    "runtime_loaded_at": "2026-11-02T13:01:20.063445+00:00",
+    "holdout_results_opened": false,
+    "candidate_forecast_rows_at_verification": 0
+  },
+  "policy": "All prior forecast and audit records remain preserved. Retired cohorts are technical audit only and are not release evidence. Current future holdout inclusion begins after freeze, registration and successful persisted runtime load; outcome or confidence does not determine inclusion."
+}

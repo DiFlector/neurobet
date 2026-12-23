@@ -1,17 +1,22 @@
 import asyncio
+import hashlib
 import json
 import logging
+import math
 import os
+import random
+import re
 import threading
 import uuid
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from fastapi import FastAPI, HTTPException, Query, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, StreamingResponse
 from pydantic import BaseModel
-from sqlalchemy import and_, asc, case, desc, func, or_, text
+from sqlalchemy import and_, asc, case, desc, exists, func, or_, select, text
 
 from sports_core import registry
 try:
@@ -312,8 +317,19 @@ def get_events(
                 func.row_number().over(partition_by=(TennisPointHistoryVersion.fonbet_event_id),
                     order_by=TennisPointHistoryVersion.retrieved_at.desc()).label("row_number"),
             ).filter(TennisPointHistoryVersion.fonbet_event_id.in_(event_ids)).subquery()
-            point_versions = session.query(TennisPointHistoryVersion).join(ranked_points,
-                ranked_points.c.point_version_id == TennisPointHistoryVersion.id).filter(ranked_points.c.row_number == 1).all()
+            # The event card displays only PBP provenance and quality summary.
+            # Do not materialize the potentially large immutable events_json blob.
+            point_versions = session.query(
+                TennisPointHistoryVersion.id.label("id"),
+                TennisPointHistoryVersion.document_id.label("document_id"),
+                TennisPointHistoryVersion.source_match_id.label("source_match_id"),
+                TennisPointHistoryVersion.fonbet_event_id.label("fonbet_event_id"),
+                TennisPointHistoryVersion.retrieved_at.label("retrieved_at"),
+                TennisPointHistoryVersion.quality_json.label("quality_json"),
+            ).join(
+                ranked_points,
+                ranked_points.c.point_version_id == TennisPointHistoryVersion.id,
+            ).filter(ranked_points.c.row_number == 1).all()
             from db.models import TennisPointDocument
             source_by_document = {row.id: row.source for row in session.query(TennisPointDocument).filter(
                 TennisPointDocument.id.in_([item.document_id for item in point_versions])
@@ -361,6 +377,15 @@ def get_events(
                     ).label("row_number"),
                 )
                 .filter(TennisForecastSnapshot.event_id.in_(event_ids))
+                .filter(or_(
+                    TennisForecastSnapshot.model_name != "tennis_independent_match_set",
+                    exists().where(
+                        ModelVersion.sport_code == "tennis",
+                        ModelVersion.model_name == TennisForecastSnapshot.model_name,
+                        ModelVersion.version_tag == TennisForecastSnapshot.model_version,
+                        ModelVersion.status == "ACTIVE",
+                    ),
+                ))
                 .subquery()
             )
             snapshots = (
@@ -388,6 +413,8 @@ def get_events(
                     "participant_b": e.participant_b_name,
                     "status": e.status,
                     "is_live": e.is_live,
+                    "last_seen_at": e.last_seen_at.isoformat() if e.last_seen_at else None,
+                    "snapshot_age_seconds": max(0.0, (datetime.now(timezone.utc) - (e.last_seen_at.replace(tzinfo=timezone.utc) if e.last_seen_at and e.last_seen_at.tzinfo is None else e.last_seen_at.astimezone(timezone.utc))).total_seconds()) if e.last_seen_at else None,
                     "current_score": e.current_score,
                     "current_period": e.current_period,
                     "scheduled_start_at": e.scheduled_start_at.isoformat() if e.scheduled_start_at else None,
@@ -480,6 +507,8 @@ def get_event_detail(event_id: str) -> Dict[str, Any]:
             "participant_b": evt.participant_b_name,
             "status": evt.status,
             "is_live": evt.is_live,
+            "last_seen_at": evt.last_seen_at.isoformat() if evt.last_seen_at else None,
+            "snapshot_age_seconds": max(0.0, (datetime.now(timezone.utc) - (evt.last_seen_at.replace(tzinfo=timezone.utc) if evt.last_seen_at and evt.last_seen_at.tzinfo is None else evt.last_seen_at.astimezone(timezone.utc))).total_seconds()) if evt.last_seen_at else None,
             "current_score": evt.current_score,
             "current_period": evt.current_period,
             "scheduled_start_at": evt.scheduled_start_at.isoformat() if evt.scheduled_start_at else None,
@@ -545,7 +574,9 @@ def get_event_tennis_forecasts(
     except ValueError:
         raise HTTPException(status_code=400, detail="Invalid event UUID")
     with SessionLocal() as session:
-        query = session.query(TennisForecastSnapshot).filter(TennisForecastSnapshot.event_id == event_uuid)
+        query = _hide_unreleased_match_set_forecasts(
+            session.query(TennisForecastSnapshot).filter(TennisForecastSnapshot.event_id == event_uuid)
+        )
         if model_name:
             query = query.filter(TennisForecastSnapshot.model_name == model_name)
         total = query.count()
@@ -565,7 +596,9 @@ def get_latest_tennis_forecast(event_id: str, model_name: Optional[str] = None) 
     except ValueError:
         raise HTTPException(status_code=400, detail="Invalid event UUID")
     with SessionLocal() as session:
-        query = session.query(TennisForecastSnapshot).filter(TennisForecastSnapshot.event_id == event_uuid)
+        query = _hide_unreleased_match_set_forecasts(
+            session.query(TennisForecastSnapshot).filter(TennisForecastSnapshot.event_id == event_uuid)
+        )
         if model_name:
             query = query.filter(TennisForecastSnapshot.model_name == model_name)
         row = query.order_by(
@@ -831,9 +864,11 @@ def get_tennis_player_metrics(participant_id: str) -> Dict[str, Any]:
 def get_event_odds_history(
     event_id: str,
     market_type: Optional[str] = None,
+    line_value: Optional[float] = None,
+    latest: bool = False,
     limit: int = 200,
 ) -> List[Dict[str, Any]]:
-    """Returns chronological odds movement history for an event."""
+    """Returns odds movement history, or the latest rows when requested."""
     if not SessionLocal or not OddsSnapshot:
         return []
 
@@ -846,8 +881,11 @@ def get_event_odds_history(
         q = session.query(OddsSnapshot).filter(OddsSnapshot.event_id == e_uuid)
         if market_type:
             q = q.filter(OddsSnapshot.market_type == market_type)
+        if line_value is not None:
+            q = q.filter(OddsSnapshot.line_value == line_value)
 
-        snapshots = q.order_by(OddsSnapshot.observed_at.asc()).limit(limit).all()
+        order = OddsSnapshot.observed_at.desc() if latest else OddsSnapshot.observed_at.asc()
+        snapshots = q.order_by(order).limit(limit).all()
         return [
             {
                 "id": str(o.id),
@@ -920,6 +958,12 @@ def get_predictions(event_id: Optional[str] = None, limit: int = 50) -> List[Dic
 
     with SessionLocal() as session:
         q = session.query(MLPrediction)
+        hidden_versions = _unreleased_match_set_version_tags(session)
+        if hidden_versions:
+            q = q.filter(~and_(
+                MLPrediction.model_version.in_(hidden_versions),
+                MLPrediction.outcomes_detail["model_name"].astext == "tennis_independent_match_set",
+            ))
         if event_id:
             try:
                 q = q.filter(MLPrediction.event_id == uuid.UUID(event_id))
@@ -982,6 +1026,12 @@ def list_model_bets(
             query = query.filter(ModelBetJournal.market == market)
         if result_status:
             query = query.filter(ModelBetJournal.result_status == result_status)
+        hidden_versions = _unreleased_match_set_version_tags(session)
+        if hidden_versions:
+            query = query.filter(~and_(
+                ModelBetJournal.model_version.in_(hidden_versions),
+                ModelBetJournal.model_name == "tennis_independent_match_set",
+            ))
         rows = query.order_by(ModelBetJournal.decided_at.desc()).limit(min(limit, 500)).all()
         return [
             {
@@ -1860,7 +1910,7 @@ def get_model_versions() -> List[Dict[str, Any]]:
                 "sport_code": m.sport_code,
                 "market": m.market,
                 "status": m.status,
-                "metrics": m.metrics,
+                "metrics": _public_model_metrics(m),
                 "hyperparameters": m.hyperparameters,
                 "display_name": (m.hyperparameters or {}).get("display_label") or m.model_name,
                 "is_composite": (m.hyperparameters or {}).get("kind") == "composite",
@@ -1871,12 +1921,14 @@ def get_model_versions() -> List[Dict[str, Any]]:
 
 
 class ShadowRegisterRequest(BaseModel):
-    version_tag: str
+    version_tag: Optional[str] = None
+    model_version_id: Optional[str] = None
     sport_code: str = "tennis"
 
 
 class ShadowPromoteRequest(BaseModel):
-    shadow_version_tag: str
+    shadow_version_tag: Optional[str] = None
+    model_version_id: Optional[str] = None
     sport_code: str = "tennis"
     force: bool = False
     min_shadow_period_days: Optional[float] = None
@@ -1884,6 +1936,182 @@ class ShadowPromoteRequest(BaseModel):
     max_acceptable_drift_psi: Optional[float] = None
     min_shadow_roi: Optional[float] = None
     max_acceptable_brier_delta: Optional[float] = None
+
+
+def _match_set_superseded_active_models(active_models, policy=None):
+    """Return prior ACTIVE lines replaced by the joint match/set checkpoint."""
+    if policy is None:
+        from tennis_adapter.policy import load_tennis_policy
+
+        policy = load_tennis_policy()
+    superseded_names = {
+        str(getattr(policy, line, "")).split()[0]
+        for line in ("match_model", "set_model")
+        if str(getattr(policy, line, "")).split()
+    }
+    # The deployed independent v2 line may differ from legacy policy names,
+    # but both its match and set heads are replaced by the joint checkpoint.
+    superseded_names.update({
+        row.model_name for row in active_models
+        if str(row.model_name or "").startswith("tennis_independent_")
+    })
+    return [row for row in active_models if row.model_name in superseded_names]
+
+
+def _artifact_sha256(path):
+    try:
+        digest = hashlib.sha256()
+        with Path(path).open("rb") as artifact:
+            for chunk in iter(lambda: artifact.read(1024 * 1024), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
+    except (OSError, TypeError, ValueError):
+        return None
+
+
+def _match_set_future_holdout_ready(target_match_counts, classes_ok, shadow_days,
+                                   paired_snapshot_count, settled_decision_count,
+                                   control_snapshot_coverage_pass,
+                                   runtime_load_confirmed=False):
+    """All evidence thresholds required before exposing paired results."""
+    targets = ("match", "set")
+    return (
+        all(int(target_match_counts.get(target, 0)) >= 200 and bool(classes_ok.get(target))
+            for target in targets)
+        and bool(runtime_load_confirmed)
+        and float(shadow_days) >= 7.0
+        and int(paired_snapshot_count) >= 100
+        and int(settled_decision_count) > 0
+        and bool(control_snapshot_coverage_pass)
+    )
+
+
+def _match_set_shadow_runtime_age_days(runtime_loaded_at, now=None):
+    """Return SHADOW age from the first successful neural load, or None if unverified."""
+    if not runtime_loaded_at:
+        return None
+    try:
+        loaded = (runtime_loaded_at if isinstance(runtime_loaded_at, datetime)
+                  else datetime.fromisoformat(str(runtime_loaded_at).replace("Z", "+00:00")))
+    except (TypeError, ValueError):
+        return None
+    if loaded.tzinfo is None:
+        loaded = loaded.replace(tzinfo=timezone.utc)
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
+    return max(0.0, (current.astimezone(timezone.utc) - loaded.astimezone(timezone.utc)).total_seconds() / 86400.0)
+
+
+def _match_set_result_is_eligible(result):
+    """Only clean, definitive Fonbet finishes can label the future holdout."""
+    if not isinstance(result, dict):
+        return False
+    if str(result.get("status") or "").upper() not in {"FINISHED", "COMPLETED", "ENDED"}:
+        return False
+
+    def flagged(value):
+        if isinstance(value, str):
+            return value.strip().casefold() in {"true", "1", "yes", "y"}
+        return bool(value)
+
+    if flagged(result.get("is_retired")) or flagged(result.get("is_walkover")):
+        return False
+    return result.get("winner") in {"player_a", "player_b"}
+
+
+def _match_set_collection_status(*, candidate_version_tag, eligible_events,
+                                 target_match_counts, classes_ok, paired_snapshots,
+                                 paired_matches, control_snapshot_coverage,
+                                 candidate_snapshots, collection_errors,
+                                 settled_decisions, shadow_days, first_forecast_at,
+                                 eligible_event_tracking_overflow,
+                                 control_snapshot_coverage_pass,
+                                 runtime_load_confirmed=False,
+                                 runtime_loaded_at=None):
+    """Technical-only response while the future cohort remains sealed."""
+    return {
+        "status": "collecting",
+        "results_opened": False,
+        "candidate_version_tag": candidate_version_tag,
+        "future_holdout_unique_matches": int(eligible_events),
+        "future_holdout_labeled_matches": target_match_counts,
+        "future_holdout_both_classes": classes_ok,
+        "future_holdout_paired_control_snapshots": int(paired_snapshots),
+        "future_holdout_paired_matches": int(paired_matches),
+        "active_control_snapshot_coverage": control_snapshot_coverage,
+        "future_cohort_eligible_events": int(eligible_events),
+        "candidate_forecast_snapshots": int(candidate_snapshots),
+        "collection_errors": int(collection_errors),
+        "future_holdout_settled_strategy_decisions": int(settled_decisions),
+        "shadow_observation_days": round(float(shadow_days), 3),
+        "shadow_runtime_loaded_at": runtime_loaded_at,
+        "first_forecast_at": first_forecast_at,
+        "release_readiness": (
+            "blocked_until_shadow_runtime_load_confirmed"
+            if not runtime_load_confirmed else
+            "blocked_until_candidate_covers_every_active_control_snapshot"
+            if eligible_event_tracking_overflow or (
+                control_snapshot_coverage
+                and int(control_snapshot_coverage.get("expected_active_control_snapshots") or 0) > 0
+                and not control_snapshot_coverage_pass
+            ) else
+            "blocked_until_200_matches_per_target_7_days_100_pairs_both_classes_and_settled_strategy_evidence"
+        ),
+    }
+
+
+def _hide_unreleased_match_set_forecasts(query):
+    """Keep the candidate's future-cohort probabilities out of public APIs."""
+    if ModelVersion is None or TennisForecastSnapshot is None:
+        return query.filter(TennisForecastSnapshot.model_name != "tennis_independent_match_set")
+    active_candidate = exists().where(
+        ModelVersion.sport_code == "tennis",
+        ModelVersion.model_name == TennisForecastSnapshot.model_name,
+        ModelVersion.version_tag == TennisForecastSnapshot.model_version,
+        ModelVersion.status == "ACTIVE",
+    )
+    return query.filter(or_(
+        TennisForecastSnapshot.model_name != "tennis_independent_match_set",
+        active_candidate,
+    ))
+
+
+def _public_model_metrics(model):
+    metrics = dict(model.metrics or {})
+    if model.model_name == "tennis_independent_match_set" and model.status == "SHADOW":
+        allowed = ("training_admission", "shadow_readiness", "future_holdout_status", "release_readiness")
+        return {key: metrics[key] for key in allowed if key in metrics}
+    return metrics
+
+
+def _ml_prediction_counts(session):
+    """Count both ML flags in one round trip while retaining per-flag plans."""
+    if MLPrediction is None:
+        return 0, 0
+    active_count = select(func.count(MLPrediction.id)).where(
+        MLPrediction.is_shadow.is_(False)
+    ).scalar_subquery()
+    shadow_count = select(func.count(MLPrediction.id)).where(
+        MLPrediction.is_shadow.is_(True)
+    ).scalar_subquery()
+    active_value, shadow_value = session.execute(select(
+        active_count.label("active_predictions_count"),
+        shadow_count.label("shadow_predictions_count"),
+    )).one()
+    return int(active_value or 0), int(shadow_value or 0)
+
+
+def _unreleased_match_set_version_tags(session):
+    """Version tags whose future-cohort predictions must stay sealed."""
+    if ModelVersion is None:
+        return []
+    candidates = session.query(ModelVersion).filter(
+        ModelVersion.model_name == "tennis_independent_match_set",
+        ModelVersion.status == "SHADOW",
+    ).all()
+    return [row.version_tag for row in candidates
+        if (row.metrics or {}).get("match_set_release", {}).get("status") not in {"passed", "failed"}]
 
 
 @app.get("/api/models/shadow")
@@ -1906,23 +2134,22 @@ def get_shadow_models_status(sport_code: str = "tennis") -> Dict[str, Any]:
             .first()
         )
 
-        active_count = 0
-        shadow_count = 0
-        if MLPrediction:
-            active_count = session.query(func.count(MLPrediction.id)).filter(
-                MLPrediction.is_shadow.is_(False)
-            ).scalar() or 0
-            shadow_count = session.query(func.count(MLPrediction.id)).filter(
-                MLPrediction.is_shadow.is_(True)
-            ).scalar() or 0
+        active_count, shadow_count = _ml_prediction_counts(session)
 
         shadow_period_days = 0.0
         if shadow_model:
             now = datetime.now(timezone.utc)
-            created = shadow_model.created_at
-            if created.tzinfo is None:
-                created = created.replace(tzinfo=timezone.utc)
-            shadow_period_days = round(max(0.0, (now - created).total_seconds() / 86400.0), 2)
+            if shadow_model.model_name == "tennis_independent_match_set":
+                collection = ((shadow_model.metrics or {}).get("match_set_collection") or {})
+                runtime_age = _match_set_shadow_runtime_age_days(
+                    collection.get("runtime_loaded_at"), now
+                )
+                shadow_period_days = round(runtime_age or 0.0, 2)
+            else:
+                created = shadow_model.created_at
+                if created.tzinfo is None:
+                    created = created.replace(tzinfo=timezone.utc)
+                shadow_period_days = round(max(0.0, (now - created).total_seconds() / 86400.0), 2)
 
         return {
             "sport_code": sport_code,
@@ -1931,7 +2158,7 @@ def get_shadow_models_status(sport_code: str = "tennis") -> Dict[str, Any]:
                 "id": str(active_model.id),
                 "version_tag": active_model.version_tag,
                 "model_name": active_model.model_name,
-                "metrics": active_model.metrics,
+                "metrics": _public_model_metrics(active_model),
                 "created_at": active_model.created_at.isoformat(),
             } if active_model else None,
             "shadow_model": {
@@ -1941,7 +2168,7 @@ def get_shadow_models_status(sport_code: str = "tennis") -> Dict[str, Any]:
                 "display_name": (shadow_model.hyperparameters or {}).get("display_label") or shadow_model.model_name,
                 "is_composite": (shadow_model.hyperparameters or {}).get("kind") == "composite",
                 "components": (shadow_model.hyperparameters or {}).get("components") or [],
-                "metrics": shadow_model.metrics,
+                "metrics": _public_model_metrics(shadow_model),
                 "created_at": shadow_model.created_at.isoformat(),
                 "observation_days": shadow_period_days,
             } if shadow_model else None,
@@ -1982,6 +2209,348 @@ def get_shadow_evaluation_report(
 
         active_tag = active_model.version_tag if active_model else "active-baseline"
         shadow_tag = shadow_model.version_tag if shadow_model else "shadow-candidate"
+
+        if shadow_model and shadow_model.model_name == "tennis_independent_match_set":
+            sealed = (shadow_model.metrics or {}).get("match_set_release")
+            if isinstance(sealed, dict) and sealed.get("status") in {"passed", "failed"}:
+                return sealed
+            control = ((shadow_model.metrics or {}).get("candidate_registration") or {}).get("active_control") or {}
+            # Both frozen artifacts are identity-bound for the lifetime of
+            # this cohort. A changed/missing active control or candidate file
+            # invalidates collection and must start a fresh holdout.
+            try:
+                control_id = uuid.UUID(str(control.get("active_model_version_id")))
+                active_control_row = session.query(ModelVersion).filter(ModelVersion.id == control_id).one_or_none()
+                def file_sha256(path):
+                    digest = hashlib.sha256()
+                    with Path(path).open("rb") as artifact:
+                        for chunk in iter(lambda: artifact.read(1024 * 1024), b""):
+                            digest.update(chunk)
+                    return digest.hexdigest()
+                candidate_hash_now = file_sha256(shadow_model.artifact_path)
+                control_hash_now = file_sha256(active_control_row.artifact_path) if active_control_row else None
+                frozen_control_valid = bool(
+                    active_control_row and active_control_row.status == "ACTIVE"
+                    and active_control_row.model_name == control.get("active_model_name")
+                    and active_control_row.version_tag == control.get("active_version_tag")
+                    and control_hash_now == control.get("active_checkpoint_sha256")
+                    and candidate_hash_now == (shadow_model.metrics or {}).get("checkpoint_sha256")
+                )
+            except (OSError, TypeError, ValueError):
+                frozen_control_valid = False
+            if not frozen_control_valid:
+                return {"status": "blocked", "results_opened": False,
+                        "release_readiness": "frozen_candidate_or_active_control_changed",
+                        "collection_errors": int(((shadow_model.metrics or {}).get("match_set_collection") or {}).get("error_count") or 0),
+                        "candidate_version_tag": shadow_model.version_tag}
+            candidate_rows = session.query(TennisForecastSnapshot).filter(
+                TennisForecastSnapshot.model_name == shadow_model.model_name,
+                TennisForecastSnapshot.model_version == shadow_model.version_tag,
+            ).order_by(TennisForecastSnapshot.event_id, TennisForecastSnapshot.observed_at).all()
+            control_query = session.query(TennisForecastSnapshot).filter(
+                TennisForecastSnapshot.model_name == control.get("active_model_name", ""),
+                TennisForecastSnapshot.model_version == control.get("active_version_tag", ""),
+            ) if control.get("active_version_tag") else None
+            registration = (shadow_model.metrics or {}).get("candidate_registration") or {}
+            collection = (shadow_model.metrics or {}).get("match_set_collection") or {}
+            eligible_event_ids = set(map(str, collection.get("eligible_event_keys") or []))
+            eligible_event_tracking_overflow = bool(collection.get("eligible_event_tracking_overflow"))
+            registered_at = shadow_model.created_at
+            if registered_at.tzinfo is None:
+                registered_at = registered_at.replace(tzinfo=timezone.utc)
+            candidate_rows = [row for row in candidate_rows if row.observed_at > registered_at]
+            candidate_event_ids = {row.event_id for row in candidate_rows}
+            cohort_event_ids = eligible_event_ids or {str(event_id) for event_id in candidate_event_ids}
+            control_scope_ids = candidate_event_ids | {
+                uuid.UUID(event_id) for event_id in eligible_event_ids
+                if re.fullmatch(r"[0-9a-fA-F-]{36}", event_id)
+            }
+            if control_query is not None and control_scope_ids:
+                control_query = control_query.filter(TennisForecastSnapshot.event_id.in_(control_scope_ids))
+            # Do not scan the entire active forecast table before the first
+            # future candidate snapshot arrives.
+            control_rows = control_query.all() if control_query is not None and control_scope_ids else []
+            control_rows = [row for row in control_rows if row.observed_at > registered_at]
+
+            def choose_stage_snapshots(forecast_rows):
+                grouped = {}
+                for forecast_row in forecast_rows:
+                    state = (forecast_row.forecast_json or {}).get("state") or {}
+                    try:
+                        set_number = int(state.get("sets_a", 0)) + int(state.get("sets_b", 0)) + 1
+                        games_a, games_b = int(state.get("games_a", 0)), int(state.get("games_b", 0))
+                        games = games_a + games_b
+                    except (TypeError, ValueError):
+                        continue
+                    completed_set = ((max(games_a, games_b) >= 6 and abs(games_a - games_b) >= 2)
+                                     or sorted((games_a, games_b)) == [6, 7])
+                    if completed_set:
+                        continue
+                    grouped.setdefault((forecast_row.event_id, set_number), []).append((forecast_row, games))
+                chosen = {}
+                for (event_id, _set_number), snapshots in grouped.items():
+                    snapshots.sort(key=lambda item: item[0].observed_at)
+                    for stage, minimum_games in (("set_start", 0), ("games_4", 4), ("games_8", 8)):
+                        selected = next((row for row, games in snapshots if games >= minimum_games), None)
+                        if selected is not None:
+                            chosen[(selected.event_id, selected.observed_at)] = (selected, stage)
+                return chosen
+
+            chosen_snapshots = choose_stage_snapshots(candidate_rows)
+            control_chosen_snapshots = choose_stage_snapshots(control_rows)
+            expected_control_keys = {key for key in control_chosen_snapshots if str(key[0]) in cohort_event_ids}
+            candidate_stage_keys = {key for key in chosen_snapshots if str(key[0]) in cohort_event_ids}
+            from .match_set_release_metrics import control_snapshot_coverage, has_complete_control_snapshot_coverage
+            control_snapshot_coverage = control_snapshot_coverage(
+                expected_control_keys, candidate_stage_keys,
+                tracking_overflow=eligible_event_tracking_overflow,
+            )
+            covered_control_keys = expected_control_keys & candidate_stage_keys
+            paired = covered_control_keys
+            observed_dates = [row.observed_at for row in candidate_rows]
+            first_observed = min(observed_dates) if observed_dates else None
+            now = datetime.now(timezone.utc)
+            runtime_loaded_at = collection.get("runtime_loaded_at")
+            runtime_age_days = _match_set_shadow_runtime_age_days(runtime_loaded_at, now)
+            runtime_load_confirmed = runtime_age_days is not None
+            # The formal cohort starts only after the candidate is successfully
+            # loaded in neural. Registry creation alone must not satisfy the
+            # seven-day SHADOW exposure gate.
+            days = runtime_age_days if runtime_age_days is not None else 0.0
+            eligible_events = set()
+            labeled_pairs = {"match": [], "set": []}
+            events = session.query(Event).filter(Event.id.in_(candidate_event_ids)).all() if candidate_event_ids else []
+            event_by_id = {event.id: event for event in events}
+            paired_rows = {key: row for row in control_rows for key in [(row.event_id, row.observed_at)]}
+            pair_by_event = {}
+            for key in paired:
+                pair_by_event.setdefault(key[0], []).append((chosen_snapshots[key][0], paired_rows[key], chosen_snapshots[key][1]))
+            for event_id, rows in pair_by_event.items():
+                event = event_by_id.get(event_id)
+                if event is None or event.source != "fonbet" or not str(event.source_event_id or "").isdigit():
+                    continue
+                meta = event.metadata_json if isinstance(event.metadata_json, dict) else {}
+                candidates = []
+                for observation in meta.get("fonbet_official_result_observations") or []:
+                    if isinstance(observation, dict) and isinstance(observation.get("result"), dict):
+                        candidates.append((observation["result"], observation.get("available_at") or observation["result"].get("available_at")))
+                current_result = meta.get("fonbet_official_result")
+                if isinstance(current_result, dict):
+                    candidates.append((current_result, current_result.get("available_at")))
+                a_name = " ".join(re.findall(r"\w+", str(event.participant_a_name or "").casefold()))
+                b_name = " ".join(re.findall(r"\w+", str(event.participant_b_name or "").casefold()))
+                valid_results = []
+                for result, available_value in candidates:
+                    if str(result.get("source_event_id") or "") != str(event.source_event_id):
+                        continue
+                    ra = " ".join(re.findall(r"\w+", str(result.get("participant_a") or "").casefold()))
+                    rb = " ".join(re.findall(r"\w+", str(result.get("participant_b") or "").casefold()))
+                    if (ra, rb) != (a_name, b_name):
+                        continue
+                    try:
+                        available = datetime.fromisoformat(str(available_value).replace("Z", "+00:00"))
+                        if available.tzinfo is None:
+                            available = available.replace(tzinfo=timezone.utc)
+                    except (TypeError, ValueError):
+                        continue
+                    if all(available > row.observed_at for row, _, _ in rows):
+                        valid_results.append((available, result))
+                if not valid_results:
+                    continue
+                latest_at = max(item[0] for item in valid_results)
+                latest = [result for available, result in valid_results if available == latest_at]
+                semantics = {(str(x.get("status") or "").upper(), x.get("winner"), x.get("final_score") or x.get("score")) for x in latest}
+                if len(semantics) != 1:
+                    continue
+                result = latest[0]
+                if not _match_set_result_is_eligible(result):
+                    continue
+                winner = result["winner"]
+                eligible_events.add(event_id)
+                final_score = str(result.get("final_score") or result.get("score") or "")
+                start_idx, end_idx = final_score.find("("), final_score.rfind(")")
+                set_labels = {}
+                if start_idx >= 0 and end_idx > start_idx:
+                    set_score_text = re.sub(r"\(\s*\d+\s*[-:]\s*\d+\s*\)", "", final_score[start_idx + 1:end_idx])
+                    for index, score_match in enumerate(re.finditer(r"(\d+)\s*[-:]\s*(\d+)", set_score_text), 1):
+                        left, right = int(score_match.group(1)), int(score_match.group(2))
+                        high, low = max(left, right), min(left, right)
+                        regular_set = high in (6, 7) and (high - low >= 2 if high == 6 else low >= 5)
+                        match_tiebreak = high >= 10 and high - low >= 2
+                        if regular_set or match_tiebreak:
+                            set_labels[index] = int(left > right)
+                for candidate, active, stage in rows:
+                    state = (candidate.forecast_json or {}).get("state") or {}
+                    quality = (candidate.forecast_json or {}).get("data_quality_detail") or {}
+                    feature_values = quality.get("feature_vector") or {}
+                    missingness = {
+                        "history_missing": any(float(feature_values.get(name, 1) or 0) >= 0.5
+                                               for name in ("history_missing_a", "history_missing_b")),
+                        "serve_return_missing": any(float(feature_values.get(name, 1) or 0) >= 0.5
+                                                     for name in ("serve_missing_a", "serve_missing_b",
+                                                                  "return_missing_a", "return_missing_b")),
+                        "surface_unknown": float(feature_values.get("surface_known", 0) or 0) < 0.5,
+                        "ranking_missing": any(float(feature_values.get(name, 1) or 0) >= 0.5
+                                               for name in ("rank_missing_a", "rank_missing_b")),
+                    }
+                    try:
+                        set_no = int(state.get("sets_a", 0)) + int(state.get("sets_b", 0)) + 1
+                        pa = float(((candidate.forecast_json or {}).get("probabilities") or {}).get("match_a"))
+                        aa = float(((active.forecast_json or {}).get("probabilities") or {}).get("match_a"))
+                        if 0 <= pa <= 1 and 0 <= aa <= 1:
+                            labeled_pairs["match"].append({"event_id": str(event_id), "unit_id": str(event_id),
+                                "stage": stage, "p_candidate": pa, "p_active": aa,
+                                "y": int(winner == "player_a"), "missingness": missingness})
+                        if set_no in set_labels:
+                            ps = float(((candidate.forecast_json or {}).get("probabilities") or {}).get("current_set_a"))
+                            ass = float(((active.forecast_json or {}).get("probabilities") or {}).get("current_set_a"))
+                            if 0 <= ps <= 1 and 0 <= ass <= 1:
+                                labeled_pairs["set"].append({"event_id": str(event_id),
+                                    "unit_id": f"{event_id}:{set_no}", "stage": stage,
+                                    "p_candidate": ps, "p_active": ass, "y": set_labels[set_no],
+                                    "missingness": missingness})
+                    except (TypeError, ValueError):
+                        continue
+            target_match_counts = {target: len({item["event_id"] for item in pairs}) for target, pairs in labeled_pairs.items()}
+            classes_ok = {target: {item["y"] for item in pairs} == {0, 1} for target, pairs in labeled_pairs.items()}
+            journal_query = session.query(ModelBetJournal).filter(
+                ModelBetJournal.model_name == shadow_model.model_name,
+                ModelBetJournal.model_version == shadow_model.version_tag,
+                ModelBetJournal.is_shadow.is_(True),
+                ModelBetJournal.result_status.in_(["won", "lost"]),
+                ModelBetJournal.event_id.in_(eligible_events),
+            ) if ModelBetJournal is not None and eligible_events else None
+            journal_rows = journal_query.all() if journal_query is not None else []
+            counterfactual_stakes = []
+            for row in journal_rows:
+                try:
+                    odds = float(row.bookmaker_odds)
+                    if odds > 1:
+                        counterfactual_stakes.append(odds - 1.0 if row.result_status == "won" else -1.0)
+                except (TypeError, ValueError):
+                    continue
+            control_snapshot_coverage_pass = has_complete_control_snapshot_coverage(control_snapshot_coverage)
+            thresholds_met = _match_set_future_holdout_ready(
+                target_match_counts, classes_ok, days, len(paired), len(counterfactual_stakes),
+                control_snapshot_coverage_pass, runtime_load_confirmed,
+            )
+            if not thresholds_met:
+                return _match_set_collection_status(
+                    candidate_version_tag=shadow_model.version_tag,
+                    eligible_events=collection.get("eligible_event_count") or len(cohort_event_ids),
+                    target_match_counts=target_match_counts,
+                    classes_ok=classes_ok,
+                    paired_snapshots=len(paired),
+                    paired_matches=len({event_id for event_id, _ in paired}),
+                    control_snapshot_coverage=control_snapshot_coverage,
+                    candidate_snapshots=len(candidate_rows),
+                    collection_errors=((shadow_model.metrics or {}).get("match_set_collection") or {}).get("error_count") or 0,
+                    settled_decisions=len(counterfactual_stakes),
+                    shadow_days=days,
+                    first_forecast_at=first_observed.isoformat() if first_observed else None,
+                    eligible_event_tracking_overflow=eligible_event_tracking_overflow,
+                    control_snapshot_coverage_pass=control_snapshot_coverage_pass,
+                    runtime_load_confirmed=runtime_load_confirmed,
+                    runtime_loaded_at=runtime_loaded_at,
+                )
+            # Once the common future cohort is large enough, open it exactly
+            # once and persist a checkpoint-bound report. Bootstrap samples are
+            # drawn by whole event, so snapshots from one match stay together.
+            from .match_set_release_metrics import (
+                aggregate_units, calibration_by_match, match_weighted_scores,
+                missingness_slices, paired_match_bootstrap, stage_units,
+            )
+
+            metrics = {}
+            for target, pairs in labeled_pairs.items():
+                units = aggregate_units(pairs)
+                candidate_score = match_weighted_scores(units, "p_candidate")
+                active_score = match_weighted_scores(units, "p_active")
+                stage_scores = {}
+                for stage in ("set_start", "games_4", "games_8"):
+                    stage_rows = [item for item in pairs if item["stage"] == stage]
+                    if stage_rows:
+                        stage_target_units = stage_units(pairs, stage)
+                        stage_scores[stage] = {
+                            "snapshots": len(stage_rows),
+                            "matches": len({row["event_id"] for row in stage_target_units}),
+                            "candidate": match_weighted_scores(stage_target_units, "p_candidate"),
+                            "active": match_weighted_scores(stage_target_units, "p_active"),
+                        }
+                calibration_bins = calibration_by_match(units)
+                deltas = paired_match_bootstrap(units, iterations=10000, seed=42)
+                slices = {}
+                for name, slice_units in missingness_slices(pairs).items():
+                    if slice_units:
+                        slices[name] = {
+                            "snapshots": sum(row["snapshots"] for row in slice_units),
+                            "candidate": match_weighted_scores(slice_units, "p_candidate"),
+                            "active": match_weighted_scores(slice_units, "p_active"),
+                        }
+                metrics[target] = {
+                    "matches": len({r["event_id"] for r in units}),
+                    "target_units": len(units), "paired_snapshots": len(pairs),
+                    "both_classes": len({r["y"] for r in units}) == 2,
+                    "candidate": candidate_score, "active": active_score,
+                    "brier_delta_candidate_minus_active": candidate_score["brier"] - active_score["brier"],
+                    "brier_delta_95_ci": [deltas[249], deltas[9749]],
+                    "accuracy_delta": candidate_score["accuracy"] - active_score["accuracy"],
+                    "log_loss_delta": candidate_score["log_loss"] - active_score["log_loss"],
+                    "by_stage": stage_scores,
+                    "calibration_bins": calibration_bins,
+                    "by_missingness": slices,
+                }
+                # PSI compares the paired candidate and active probability
+                # distributions on the same future states.
+                bins = 10
+                def bin_counts(key):
+                    counts = [0] * bins
+                    for item in pairs:
+                        index = min(bins - 1, max(0, int(item[key] * bins)))
+                        counts[index] += 1
+                    return counts
+                candidate_counts, active_counts = bin_counts("p_candidate"), bin_counts("p_active")
+                psi = 0.0
+                for c_count, a_count in zip(candidate_counts, active_counts):
+                    c_share = max(c_count / len(pairs), 1e-6)
+                    a_share = max(a_count / len(pairs), 1e-6)
+                    psi += (c_share - a_share) * math.log(c_share / a_share)
+                metrics[target]["psi"] = psi
+            counterfactual_roi = sum(counterfactual_stakes) / len(counterfactual_stakes) if counterfactual_stakes else None
+            all_metrics_pass = all(v["accuracy_delta"] > 0 and v["brier_delta_95_ci"][1] < 0
+                                   and v["log_loss_delta"] <= 0
+                                   and v["brier_delta_candidate_minus_active"] <= max_acceptable_brier_delta
+                                   for v in metrics.values())
+            psi_pass = all(v["psi"] <= 0.25 for v in metrics.values())
+            roi_pass = counterfactual_roi is not None and counterfactual_roi >= 0
+            release_report = {
+                "status": "failed", "results_opened": True, "cohort_note": "future holdout and SHADOW are the same cohort, not independent confirmations",
+                "checkpoint_sha256": (shadow_model.metrics or {}).get("checkpoint_sha256"),
+                "candidate_version_tag": shadow_model.version_tag,
+                "metrics": metrics, "paired_snapshots": len(paired), "shadow_observation_days": round(days, 3),
+                "paired_unique_matches": len({event_id for event_id, _ in paired}),
+                "active_control_snapshot_coverage": control_snapshot_coverage,
+                "future_cohort_eligible_events": int(collection.get("eligible_event_count") or len(cohort_event_ids)),
+                "candidate_forecast_snapshots": len(candidate_rows),
+                "psi": {target: value["psi"] for target, value in metrics.items()},
+                "counterfactual_roi": counterfactual_roi,
+                "counterfactual_settled_decisions": len(counterfactual_stakes),
+                "gates": {"accuracy_up_both_targets": all(v["accuracy_delta"] > 0 for v in metrics.values()),
+                          "paired_brier_ci_below_zero_both_targets": all(v["brier_delta_95_ci"][1] < 0 for v in metrics.values()),
+                          "brier_delta_within_tolerance_both_targets": all(v["brier_delta_candidate_minus_active"] <= max_acceptable_brier_delta for v in metrics.values()),
+                          "candidate_covers_all_active_control_snapshots": control_snapshot_coverage_pass,
+                          "log_loss_not_worse_both_targets": all(v["log_loss_delta"] <= 0 for v in metrics.values()),
+                          "psi_le_0_25": psi_pass, "counterfactual_roi_nonnegative": roi_pass,
+                          "counterfactual_roi_evidence": "unit-stake ROI from settled candidate SHADOW journal decisions" if counterfactual_stakes else "missing settled candidate SHADOW decisions"},
+                "max_acceptable_brier_delta": max_acceptable_brier_delta,
+                "promotion_ready": bool(all_metrics_pass and psi_pass and roi_pass),
+            }
+            release_report["status"] = "passed" if release_report["promotion_ready"] else "failed"
+            current_metrics = dict(shadow_model.metrics or {})
+            current_metrics["match_set_release"] = release_report
+            shadow_model.metrics = current_metrics
+            session.commit()
+            return release_report
 
         config = ShadowConfig(
             active_model_version=active_tag,
@@ -2128,20 +2697,31 @@ def register_shadow_model(req: ShadowRegisterRequest) -> Dict[str, Any]:
         raise HTTPException(status_code=503, detail="Database not available")
 
     with SessionLocal() as session:
-        candidate = (
-            session.query(ModelVersion)
-            .filter(ModelVersion.version_tag == req.version_tag)
-            .first()
-        )
+        query = session.query(ModelVersion).filter(ModelVersion.sport_code == req.sport_code)
+        if req.model_version_id:
+            try:
+                version_id = uuid.UUID(req.model_version_id)
+            except (TypeError, ValueError):
+                raise HTTPException(status_code=422, detail="Invalid model_version_id")
+            candidate = query.filter(ModelVersion.id == version_id).one_or_none()
+        elif req.version_tag:
+            matches = query.filter(ModelVersion.version_tag == req.version_tag).all()
+            if len(matches) > 1:
+                raise HTTPException(status_code=409, detail="Ambiguous version_tag; provide model_version_id")
+            candidate = matches[0] if matches else None
+        else:
+            raise HTTPException(status_code=422, detail="version_tag or model_version_id is required")
         if not candidate:
-            raise HTTPException(status_code=404, detail=f"Model version {req.version_tag} not found")
+            raise HTTPException(status_code=404, detail="Model version not found for sport")
 
-        # Retire any prior shadow models for this sport
-        prior_shadows = (
-            session.query(ModelVersion)
-            .filter(ModelVersion.sport_code == req.sport_code, ModelVersion.status == "SHADOW")
-            .all()
+        # Match/set is an independent line; registering it must not retire a
+        # shadow from point/game, v4, or another tennis experiment.
+        prior_shadow_query = session.query(ModelVersion).filter(
+            ModelVersion.sport_code == req.sport_code, ModelVersion.status == "SHADOW"
         )
+        if candidate.model_name == "tennis_independent_match_set":
+            prior_shadow_query = prior_shadow_query.filter(ModelVersion.model_name == candidate.model_name)
+        prior_shadows = prior_shadow_query.all()
         for p in prior_shadows:
             if p.id != candidate.id:
                 p.status = "RETIRED"
@@ -2152,7 +2732,7 @@ def register_shadow_model(req: ShadowRegisterRequest) -> Dict[str, Any]:
 
         return {
             "status": "success",
-            "message": f"Model {req.version_tag} registered into SHADOW status",
+            "message": f"Model {candidate.version_tag} registered into SHADOW status",
             "version_tag": candidate.version_tag,
             "model_status": candidate.status,
             "created_at": candidate.created_at.isoformat(),
@@ -2169,13 +2749,35 @@ def promote_shadow_model(req: ShadowPromoteRequest) -> Dict[str, Any]:
         raise HTTPException(status_code=503, detail="Database not available")
 
     with SessionLocal() as session:
-        candidate = (
-            session.query(ModelVersion)
-            .filter(ModelVersion.version_tag == req.shadow_version_tag)
-            .first()
-        )
+        query = session.query(ModelVersion).filter(ModelVersion.sport_code == req.sport_code)
+        if req.model_version_id:
+            try:
+                version_id = uuid.UUID(req.model_version_id)
+            except (TypeError, ValueError):
+                raise HTTPException(status_code=422, detail="Invalid model_version_id")
+            candidate = query.filter(ModelVersion.id == version_id).one_or_none()
+        elif req.shadow_version_tag:
+            matches = query.filter(ModelVersion.version_tag == req.shadow_version_tag).all()
+            if len(matches) > 1:
+                raise HTTPException(status_code=409, detail="Ambiguous version_tag; provide model_version_id")
+            candidate = matches[0] if matches else None
+        else:
+            raise HTTPException(status_code=422, detail="shadow_version_tag or model_version_id is required")
         if not candidate:
-            raise HTTPException(status_code=404, detail=f"Candidate model {req.shadow_version_tag} not found")
+            raise HTTPException(status_code=404, detail="Candidate model not found for sport")
+        if candidate.model_name == "tennis_independent_match_set" and req.force:
+            raise HTTPException(status_code=400, detail="force is disabled for tennis match/set release")
+        if candidate.model_name == "tennis_independent_match_set":
+            release = (candidate.metrics or {}).get("match_set_release")
+            expected_hash = (candidate.metrics or {}).get("checkpoint_sha256")
+            actual_hash = _artifact_sha256(candidate.artifact_path)
+            if (not isinstance(release, dict) or release.get("status") != "passed"
+                    or release.get("checkpoint_sha256") != expected_hash
+                    or actual_hash != expected_hash):
+                raise HTTPException(status_code=400, detail={
+                    "error": "MATCH_SET_RELEASE_EVIDENCE_REQUIRED",
+                    "message": "A passed paired future-holdout report bound to this checkpoint is required",
+                })
         if str(candidate.version_tag or "").startswith("test_"):
             raise HTTPException(status_code=400, detail="A test version cannot be promoted")
 
@@ -2186,17 +2788,21 @@ def promote_shadow_model(req: ShadowPromoteRequest) -> Dict[str, Any]:
             )
 
         # Generate evaluation report to verify promotion criteria
-        report_data = get_shadow_evaluation_report(
-            sport_code=req.sport_code,
-            min_shadow_period_days=req.min_shadow_period_days or 7.0,
-            min_shadow_evaluations=req.min_shadow_evaluations or 100,
-            max_acceptable_drift_psi=req.max_acceptable_drift_psi or 0.25,
-            min_shadow_roi=req.min_shadow_roi or 0.0,
-            max_acceptable_brier_delta=req.max_acceptable_brier_delta or 0.02,
-        )
-
-        meets_criteria = report_data.get("meets_promotion_criteria", False)
-        rejection_reasons = report_data.get("promotion_rejection_reasons", [])
+        if candidate.model_name == "tennis_independent_match_set":
+            report_data = release
+            meets_criteria = True
+            rejection_reasons = []
+        else:
+            report_data = get_shadow_evaluation_report(
+                sport_code=req.sport_code,
+                min_shadow_period_days=req.min_shadow_period_days or 7.0,
+                min_shadow_evaluations=req.min_shadow_evaluations or 100,
+                max_acceptable_drift_psi=req.max_acceptable_drift_psi or 0.25,
+                min_shadow_roi=req.min_shadow_roi or 0.0,
+                max_acceptable_brier_delta=req.max_acceptable_brier_delta or 0.02,
+            )
+            meets_criteria = report_data.get("meets_promotion_criteria", False)
+            rejection_reasons = report_data.get("promotion_rejection_reasons", [])
 
         if not meets_criteria and not req.force:
             raise HTTPException(
@@ -2214,11 +2820,42 @@ def promote_shadow_model(req: ShadowPromoteRequest) -> Dict[str, Any]:
             session.query(ModelVersion)
             .filter(
                 ModelVersion.sport_code == req.sport_code,
-                ModelVersion.model_name == candidate.model_name,
                 ModelVersion.status == "ACTIVE",
             )
             .all()
         )
+        if candidate.model_name == "tennis_independent_match_set":
+            # This artifact owns both match and set heads. Once promoted, it
+            # replaces both policy-assigned tennis lines as one atomic change;
+            # keeping either prior line ACTIVE would leave registry state out
+            # of sync with the neural loader's paired selection.
+            active_models = _match_set_superseded_active_models(active_models)
+            rollback_predecessors = []
+            for prior in active_models:
+                prior_hash = _artifact_sha256(prior.artifact_path)
+                if not prior_hash:
+                    raise HTTPException(status_code=400, detail={
+                        "error": "MATCH_SET_ROLLBACK_CHECKPOINT_UNAVAILABLE",
+                        "message": f"Cannot preserve rollback artifact for active model {prior.version_tag}",
+                    })
+                rollback_predecessors.append({
+                    "model_version_id": str(prior.id),
+                    "model_name": prior.model_name,
+                    "version_tag": prior.version_tag,
+                    "market": prior.market,
+                    "artifact_path": prior.artifact_path,
+                    "checkpoint_sha256": prior_hash,
+                })
+            if not rollback_predecessors:
+                raise HTTPException(status_code=400, detail={
+                    "error": "MATCH_SET_ROLLBACK_PREDECESSOR_REQUIRED",
+                    "message": "Cannot promote without preserving the prior active match/set checkpoint(s)",
+                })
+            candidate_metrics = dict(candidate.metrics or {})
+            candidate_metrics["match_set_rollback_predecessors"] = rollback_predecessors
+            candidate.metrics = candidate_metrics
+        else:
+            active_models = [row for row in active_models if row.model_name == candidate.model_name]
         for act in active_models:
             act.status = "RETIRED"
 
@@ -2449,7 +3086,8 @@ def get_odds_free_tennis_strategy_replay(
         forecast_rows = session.query(TennisForecastSnapshot).filter(
             TennisForecastSnapshot.event_id.in_(event_ids),
             TennisForecastSnapshot.observed_at >= since,
-        ).order_by(TennisForecastSnapshot.event_id, TennisForecastSnapshot.model_name,
+        )
+        forecast_rows = _hide_unreleased_match_set_forecasts(forecast_rows).order_by(TennisForecastSnapshot.event_id, TennisForecastSnapshot.model_name,
                    TennisForecastSnapshot.model_version, TennisForecastSnapshot.observed_at,
                    TennisForecastSnapshot.id).all()
         forecast_event_ids = list({row.event_id for row in forecast_rows})
@@ -4557,6 +5195,7 @@ def clear_scheduler_cooldowns_and_cache() -> Dict[str, Any]:
 
 class ModelRollbackRequest(BaseModel):
     sport_code: str = "tennis"
+    model_version_id: Optional[str] = None
     target_version_tag: Optional[str] = None
     reason: Optional[str] = "Manual rollback via Model Control"
 
@@ -4578,14 +5217,62 @@ def rollback_model_version(req: ModelRollbackRequest) -> Dict[str, Any]:
             .first()
         )
 
-        if req.target_version_tag:
-            target = (
+        predecessor_rows = []
+        predecessor_ids = set()
+        predecessor_records = (current_active.metrics or {}).get("match_set_rollback_predecessors") or [] \
+            if current_active and current_active.model_name == "tennis_independent_match_set" else []
+        if predecessor_records:
+            try:
+                predecessor_ids = {uuid.UUID(str(item["model_version_id"])) for item in predecessor_records}
+            except (KeyError, TypeError, ValueError):
+                raise HTTPException(status_code=400, detail={
+                    "error": "MATCH_SET_ROLLBACK_MANIFEST_INVALID",
+                    "message": "Saved prior match/set model identities are invalid",
+                })
+            predecessor_rows = session.query(ModelVersion).filter(
+                ModelVersion.sport_code == req.sport_code,
+                ModelVersion.id.in_(predecessor_ids),
+            ).all()
+            by_id = {row.id: row for row in predecessor_rows}
+            if len(by_id) != len(predecessor_ids):
+                raise HTTPException(status_code=400, detail={
+                    "error": "MATCH_SET_ROLLBACK_PREDECESSOR_MISSING",
+                    "message": "One or more saved prior model versions no longer exist",
+                })
+            for item in predecessor_records:
+                row = by_id[uuid.UUID(str(item["model_version_id"]))]
+                if (row.model_name != item.get("model_name")
+                        or row.version_tag != item.get("version_tag")
+                        or row.artifact_path != item.get("artifact_path")
+                        or _artifact_sha256(row.artifact_path) != item.get("checkpoint_sha256")):
+                    raise HTTPException(status_code=400, detail={
+                        "error": "MATCH_SET_ROLLBACK_CHECKPOINT_CHANGED",
+                        "message": f"Saved prior checkpoint no longer matches model {item.get('version_tag')}",
+                    })
+
+        if req.model_version_id:
+            try:
+                target_id = uuid.UUID(req.model_version_id)
+            except (TypeError, ValueError):
+                raise HTTPException(status_code=422, detail="Invalid model_version_id")
+            target = session.query(ModelVersion).filter(
+                ModelVersion.sport_code == req.sport_code, ModelVersion.id == target_id
+            ).one_or_none()
+            if target is None:
+                raise HTTPException(status_code=404, detail="Target model version not found for sport")
+        elif req.target_version_tag:
+            targets = (
                 session.query(ModelVersion)
                 .filter(ModelVersion.version_tag == req.target_version_tag, ModelVersion.sport_code == req.sport_code)
-                .first()
+                .all()
             )
-            if not target:
+            if len(targets) > 1:
+                raise HTTPException(status_code=409, detail="Ambiguous target_version_tag; provide model_version_id")
+            target = targets[0] if targets else None
+            if target is None:
                 raise HTTPException(status_code=404, detail=f"Target model version '{req.target_version_tag}' not found")
+        elif predecessor_rows:
+            target = max(predecessor_rows, key=lambda row: row.created_at or datetime.min.replace(tzinfo=timezone.utc))
         else:
             target = (
                 session.query(ModelVersion)
@@ -4603,6 +5290,28 @@ def rollback_model_version(req: ModelRollbackRequest) -> Dict[str, Any]:
         if str(target.version_tag or "").startswith("test_"):
             raise HTTPException(status_code=400, detail="A test version cannot become active")
 
+        restore_rows = [target]
+        if current_active and current_active.model_name == "tennis_independent_match_set":
+            if predecessor_rows and target.id in predecessor_ids:
+                restore_rows = predecessor_rows
+            elif target.model_name != "tennis_independent_match_set" \
+                    and not str(target.model_name or "").startswith("tennis_independent_"):
+                raise HTTPException(status_code=400, detail={
+                    "error": "MATCH_SET_ROLLBACK_TARGET_NOT_IN_PREDECESSOR_SET",
+                    "message": "A joint match/set release must restore its complete saved predecessor set; only a prior joint independent line can be restored without that manifest",
+                })
+
+        if target.model_name == "tennis_independent_match_set":
+            release = (target.metrics or {}).get("match_set_release")
+            expected_hash = (target.metrics or {}).get("checkpoint_sha256")
+            actual_hash = _artifact_sha256(target.artifact_path)
+            if (not isinstance(release, dict) or release.get("status") != "passed"
+                    or release.get("checkpoint_sha256") != expected_hash or actual_hash != expected_hash):
+                raise HTTPException(status_code=400, detail={
+                    "error": "MATCH_SET_RELEASE_EVIDENCE_REQUIRED",
+                    "message": "Rollback cannot activate a match/set checkpoint without passed, checkpoint-bound future-holdout evidence",
+                })
+
         if current_active and current_active.id == target.id:
             raise HTTPException(status_code=400, detail="Target model is already the active model")
 
@@ -4611,7 +5320,8 @@ def rollback_model_version(req: ModelRollbackRequest) -> Dict[str, Any]:
             current_active.status = "RETIRED"
             demoted_tag = current_active.version_tag
 
-        target.status = "ACTIVE"
+        for restore in restore_rows:
+            restore.status = "ACTIVE"
         session.commit()
 
         return {
@@ -4619,6 +5329,11 @@ def rollback_model_version(req: ModelRollbackRequest) -> Dict[str, Any]:
             "sport_code": req.sport_code,
             "demoted_version": demoted_tag,
             "restored_active_version": target.version_tag,
+            "restored_active_versions": [
+                {"model_version_id": str(row.id), "model_name": row.model_name,
+                 "version_tag": row.version_tag, "market": row.market}
+                for row in restore_rows
+            ],
             "reason": req.reason,
             "metrics": target.metrics,
             "timestamp": datetime.now(timezone.utc).isoformat(),

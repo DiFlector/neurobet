@@ -3,7 +3,7 @@
 from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 
 
 PLAYER_HISTORY_MAX_AGE = timedelta(days=7)
@@ -37,6 +37,15 @@ def _profile_identity_matches(profile, source_player_id: Optional[str]) -> bool:
         return False
     stored_id = (profile.source_identities or {}).get("flashscore")
     return stored_id is None or stored_id == source_player_id
+
+
+def _metric_snapshot_matches_confirmed_identity(snapshot, profile, source_player_id: Optional[str]) -> bool:
+    """Allow a legacy unscoped snapshot only under an exact confirmed profile ID."""
+    snapshot_source_id = getattr(snapshot, "source_player_id", None)
+    if snapshot_source_id is not None:
+        return bool(source_player_id and snapshot_source_id == source_player_id)
+    identities = getattr(profile, "source_identities", None) or {}
+    return bool(source_player_id and identities.get("flashscore") == source_player_id)
 
 
 def load_player_metric(session, participant_id, cutoff: datetime) -> Optional[dict[str, Any]]:
@@ -106,9 +115,17 @@ def load_player_metric(session, participant_id, cutoff: datetime) -> Optional[di
         TennisPlayerMetricSnapshot.available_at <= cutoff,
     )
     if confirmed_source_id:
-        snapshot_query = snapshot_query.where(
-            TennisPlayerMetricSnapshot.source_player_id == confirmed_source_id
-        )
+        legacy_profile_ids = [
+            row.participant_id for row in metric_profiles
+            if (row.source_identities or {}).get("flashscore") == confirmed_source_id
+        ]
+        identity_filter = TennisPlayerMetricSnapshot.source_player_id == confirmed_source_id
+        if legacy_profile_ids:
+            identity_filter = or_(identity_filter, and_(
+                TennisPlayerMetricSnapshot.source_player_id.is_(None),
+                TennisPlayerMetricSnapshot.participant_id.in_(legacy_profile_ids),
+            ))
+        snapshot_query = snapshot_query.where(identity_filter)
     else:
         snapshot_query = snapshot_query.where(TennisPlayerMetricSnapshot.source_player_id.is_(None))
     snapshot = session.execute(
@@ -117,6 +134,11 @@ def load_player_metric(session, participant_id, cutoff: datetime) -> Optional[di
         .limit(1)
     ).scalars().first()
     metric_owner = next((row for row in metric_profiles if snapshot and row.participant_id == snapshot.participant_id), None)
+    if (snapshot is not None and confirmed_source_id
+            and not _metric_snapshot_matches_confirmed_identity(snapshot, metric_owner or profile,
+                                                                 confirmed_source_id)):
+        snapshot = None
+        metric_owner = None
     if snapshot is None:
         # Some profiles were materialized before their confirmed Flashscore
         # link existed, leaving the immutable snapshot without a source ID.
@@ -141,6 +163,7 @@ def load_player_metric(session, participant_id, cutoff: datetime) -> Optional[di
     available_at = snapshot.available_at if snapshot else metric_owner.metrics_available_at
     profile_metrics_fresh = available_at is not None and _utc(cutoff) - _utc(available_at) <= PLAYER_HISTORY_MAX_AGE
     canonical_player_id = None
+    canonical_identity_available_at = None
     if confirmed_source_id:
         aliases = session.execute(
             select(ExtTennisCanonicalPlayerAlias).where(
@@ -152,6 +175,7 @@ def load_player_metric(session, participant_id, cutoff: datetime) -> Optional[di
         ).scalars().all()
         if aliases:
             canonical_player_id = aliases[0].canonical_player_id
+            canonical_identity_available_at = aliases[0].created_at
     canonical_snapshot = None
     ranking = None
     if canonical_player_id is not None:
@@ -195,6 +219,8 @@ def load_player_metric(session, participant_id, cutoff: datetime) -> Optional[di
         "profile_url": metric_owner.profile_url,
         "metrics": metrics_as_of(metrics, cutoff) if profile_metrics_fresh else {},
         "canonical_player_id": str(canonical_player_id) if canonical_player_id else None,
+        "canonical_identity_available_at": canonical_identity_available_at.isoformat()
+            if canonical_identity_available_at else None,
         "canonical_metric_snapshot_id": str(canonical_snapshot.id) if canonical_snapshot else None,
         "canonical_metrics": canonical_snapshot.metrics_json if canonical_snapshot else {},
         "canonical_metrics_digest": canonical_snapshot.history_digest if canonical_snapshot else None,

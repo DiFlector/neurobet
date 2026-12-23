@@ -1,0 +1,22 @@
+{
+  "kind": "tennis_independent_match_set_candidate_comparison",
+  "status": "development_comparison_passed_candidate_frozen",
+  "candidate_version_tag": "tennis_v1.0.4",
+  "candidate_model_version_id": "fdeeb553-aeda-4307-a960-90a58161dd4f",
+  "candidate_checkpoint_sha256": "03d304ed9f407852e030ccea44dabc943849acafe887aaa29d6b66f9afcb793f",
+  "development_report": "docs/research/tennis_independent_match_set_development_v1.0.4_2026-11-02.json",
+  "selection": "plus_serve_return:gb",
+  "selection_protocol": "mean match-weighted Brier across both targets and four temporal windows; LR wins exact ties",
+  "development_matches": 4796,
+  "training_data_sha256": "a76352dd91bf6eceacaef3144feca56e98744e1fdb34fa1dd516ccbe87742cd4",
+  "development_manifest_sha256": "54ee45d4232231467de361693f76af766e12ed5e94ebaa12845e6bd617dc8cb4",
+  "calibration": "separate chronological block; sigmoid per target",
+  "inference_parity_vs_development_passed_v1_0_1": {
+    "examples": 1000,
+    "max_absolute_probability_delta": 0.0
+  },
+  "checkpoint_patches": {
+    "v1.0.1_to_v1.0.4": "same model weights and calibrators; source/cutoff/error-accounting metadata updated"
+  },
+  "release_interpretation": "No future-holdout quality claim. The active v2 control is used only for the prospective paired SHADOW evaluation."
+}

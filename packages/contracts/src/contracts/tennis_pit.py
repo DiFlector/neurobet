@@ -57,33 +57,60 @@ def validate_feature_source_availability(
 
 
 def resolve_event_attribute_observations(observations: Iterable[Any], as_of: datetime) -> dict[str, Any]:
-    """Choose the newest immutable format/surface observation available at a cutoff."""
+    """Choose the newest supported, identity-safe attribute observation at a cutoff.
+
+    Score-derived and result-derived format labels are diagnostic only: they do
+    not establish the scheduled format. External catalog facts are usable only
+    after both the observation and the event-identity link were available.
+    """
     cutoff = as_of.replace(tzinfo=timezone.utc) if as_of.tzinfo is None else as_of.astimezone(timezone.utc)
     selected: dict[str, Any] = {}
+    selected_at: dict[str, datetime] = {}
+
+    def value(row: Any, key: str) -> Any:
+        return row.get(key) if isinstance(row, dict) else getattr(row, key, None)
+
+    def timestamp(raw: Any) -> datetime | None:
+        if isinstance(raw, str):
+            try:
+                raw = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            except ValueError:
+                return None
+        if not isinstance(raw, datetime):
+            return None
+        return raw.replace(tzinfo=timezone.utc) if raw.tzinfo is None else raw.astimezone(timezone.utc)
+
     for row in observations:
-        name = getattr(row, "attribute_name", None)
-        available = getattr(row, "available_at", None)
-        if isinstance(row, dict):
-            name, available = row.get("attribute_name"), row.get("available_at")
-        if name not in {"best_of", "surface"} or not isinstance(available, datetime):
+        name = value(row, "attribute_name")
+        source = value(row, "source")
+        available = timestamp(value(row, "available_at"))
+        if name not in {"best_of", "surface"} or available is None:
             continue
-        available = available.replace(tzinfo=timezone.utc) if available.tzinfo is None else available.astimezone(timezone.utc)
-        identity_at = row.get("identity_available_at") if isinstance(row, dict) else getattr(row, "identity_available_at", None)
-        if isinstance(identity_at, datetime):
-            identity_at = identity_at.replace(tzinfo=timezone.utc) if identity_at.tzinfo is None else identity_at.astimezone(timezone.utc)
+
+        # These values are inferred from a completed score/result and cannot
+        # establish the match's scheduled format at decision time.
+        if source in {"fonbet_score_invariant", "fonbet_official_result", "official_result"}:
+            continue
+        if source not in {"fonbet_explicit_metadata", "live_tennis_api", "api_tennis"}:
+            continue
+        if not value(row, "source_record_id"):
+            continue
+        if source == "fonbet_explicit_metadata":
+            if not content_addressed_object_matches_hash(
+                value(row, "source_content_hash"), value(row, "raw_object_key")
+            ):
+                continue
+        else:
+            identity_at = timestamp(value(row, "identity_available_at"))
+            if identity_at is None:
+                continue
             available = max(available, identity_at)
         if available > cutoff:
             continue
-        current = selected.get(name)
-        current_at = getattr(current, "available_at", None) if current is not None else None
-        if isinstance(current, dict):
-            current_at = current.get("available_at")
-        if current_at is not None:
-            current_at = current_at.replace(tzinfo=timezone.utc) if current_at.tzinfo is None else current_at.astimezone(timezone.utc)
-        row_id = str(row.get("id", "")) if isinstance(row, dict) else str(getattr(row, "id", ""))
-        current_id = str(current.get("id", "")) if isinstance(current, dict) else str(getattr(current, "id", ""))
-        if current is None or (available, row_id) > (current_at, current_id):
+        row_id = str(value(row, "id") or "")
+        if name not in selected or (available, row_id) > (selected_at[name], str(value(selected[name], "id") or "")):
             selected[name] = row
+            selected_at[name] = available
     return selected
 
 

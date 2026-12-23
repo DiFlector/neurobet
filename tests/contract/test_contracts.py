@@ -140,3 +140,34 @@ if __name__ == "__main__":
     test_odds_and_tennis_value_prediction()
     test_llm_decision_rejection_on_invalid_data()
     print("ALL TESTS PASSED SUCCESSFULLY!")
+def test_match_set_feature_contract_combines_state_and_player_fields():
+    from contracts.tennis_odds_free import (
+        MATCH_SET_FEATURE_NAMES,
+        MATCH_SET_STATE_FEATURE_NAMES,
+        ODDS_FREE_CANDIDATE_FEATURE_NAMES,
+        materialize_match_set_features,
+    )
+
+    state = {name: index for index, name in enumerate(MATCH_SET_STATE_FEATURE_NAMES)}
+    player = {name: index + 100 for index, name in enumerate(ODDS_FREE_CANDIDATE_FEATURE_NAMES)}
+    vector = materialize_match_set_features(state, player)
+
+    assert len(MATCH_SET_FEATURE_NAMES) == 59
+    assert tuple(vector) == MATCH_SET_FEATURE_NAMES
+    assert tuple(vector)[:12] == MATCH_SET_STATE_FEATURE_NAMES
+    assert tuple(vector)[12:] == ODDS_FREE_CANDIDATE_FEATURE_NAMES
+
+
+def test_match_set_feature_contract_fails_closed_on_missing_player_value():
+    import pytest
+    from contracts.tennis_odds_free import (
+        MATCH_SET_STATE_FEATURE_NAMES,
+        ODDS_FREE_CANDIDATE_FEATURE_NAMES,
+        materialize_match_set_features,
+    )
+
+    state = {name: 0 for name in MATCH_SET_STATE_FEATURE_NAMES}
+    player = {name: 0 for name in ODDS_FREE_CANDIDATE_FEATURE_NAMES[:-1]}
+
+    with pytest.raises(ValueError, match="match_set_feature_vector_incomplete"):
+        materialize_match_set_features(state, player)
